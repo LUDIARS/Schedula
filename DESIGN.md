@@ -62,7 +62,6 @@ Actio は JIRA 流に「コア 2 概念 = 予定 (Event) + タスク (Task)」 �
 | **Aedilis** | 施設予約サービス。 Schedula を「カレンダー provider」 として叩く。 予約 confirm → Schedula に event 作成 |
 | **Calicula** | カリキュラム決定の権威。 決定済みカリキュラムを Schedula が consume し、 日次スケジュール / 教室割当に展開 |
 | **Cernere** | 認証。 PASETO V4 / id-cache |
-| **Nuntius** | 予定リマインダーの shadow write |
 | **Google Calendar** | 外部カレンダー双方向連携 |
 
 ## 3. Aedilis 連結インタフェース

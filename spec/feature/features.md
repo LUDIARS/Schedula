@@ -39,7 +39,6 @@ LUDIARS の **予定 (Event) / カレンダー管理基盤**。 2026-05-20 に A
 | GPS Placement | 場所登録 + enter/leave トリガーで webhook 発火 | `/api/placement` |
 | グループ管理 | グループ / メンバー / グループ予定 | `/api/groups` |
 | 通知 | Webhook 通知 | `/api/webhooks` |
-| WebPush | PWA プッシュ通知 (Nuntius プロキシ) | `/api/push` |
 
 ## 共通基盤 (Actio と複製保持)
 

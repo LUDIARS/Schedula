@@ -6,7 +6,6 @@
 |---------|------|
 | `modules/notification/routes.ts` | 通知設定・テンプレート・Webhook 管理の API ルート |
 | `modules/notification/core/event-bus.ts` | インメモリイベントバス（イベント駆動アーキテクチャ） |
-| `modules/notification/core/handler.ts` | イベントハンドリング・通知ディスパッチロジック |
 | `modules/notification/core/template-engine.ts` | テンプレートレンダリング（変数置換・コードブロック） |
 | `modules/notification/channels/platform-dispatcher.ts` | プラットフォーム別配信ルーティング |
 | `modules/notification/channels/webhook/delivery.ts` | 汎用 Webhook 配信（HMAC 署名・リトライ） |
