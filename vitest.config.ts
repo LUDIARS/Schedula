@@ -10,10 +10,7 @@ export default defineConfig({
     // 冷えたモジュールグラフでは既定の 10s を超えるため testTimeout に合わせる。
     hookTimeout: 15000,
     pool: "forks",
-    poolOptions: {
-      forks: {
-        singleFork: true,
-      },
-    },
+    fileParallelism: false,
+    maxWorkers: 1,
   },
 });
