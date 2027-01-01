@@ -45,7 +45,7 @@ JIRA のように、**コア概念 (Event)** を中心に各種プラグイン (
 | 認証 | Cernere (`@ludiars/cernere-id-cache`, `@ludiars/cernere-composite`) |
 | セッション | Redis (ioredis) |
 | SDK | `@ludiars/schedula-sdk` (module declaration) |
-| シークレット管理 | Infisical / AWS SSM (via `@ludiars/cernere-env-cli`) |
+| シークレット管理 | `.env` / Infisical / AWS SSM |
 
 ## プロジェクト構造
 
@@ -82,8 +82,8 @@ Actio/
 │   ├── sdk/              # @ludiars/schedula-sdk (公開)
 │   ├── auth/             # @actio/auth (内部)
 │   ├── id-service/       # @actio/id-service (内部)
-│   ├── id-cache/         # @ludiars/cernere-id-cache (参照)
-│   └── env-cli/          # @ludiars/cernere-env-cli (参照)
+│   ├── id-cache/         # @cernere/id-cache (内部、未使用)
+│   └── env-cli/          # Infisical → .env (scripts/setup.* が使う)
 ├── services/
 │   └── id-service/       # スタンドアロン Identity Service
 ├── frontend/             # React SPA
@@ -121,23 +121,16 @@ npm install
 cd frontend && npm install && cd ..
 ```
 
-### 2. シークレット管理のセットアップ (初回)
+### 2. `.env` の用意
 
 ```bash
-npm run env:setup
+cp .env.example .env
+# .env を編集して値を設定
 ```
 
-対話形式で Infisical または AWS SSM の認証情報を入力します。
+Infisical から作る場合は `bash scripts/setup.sh --no-up` (Windows は `.\scripts\setup.ps1 -NoUp`)。
 
-### 3. デフォルト値を登録
-
-```bash
-npm run env:initialize
-```
-
-`env-cli.config.ts` で定義された環境変数のデフォルトをシークレット管理に登録します。
-
-### 4. 開発環境の起動
+### 3. 開発環境の起動
 
 #### 共有インフラ + 開発サーバー
 
@@ -187,28 +180,16 @@ JWT_SECRET=dev-secret
 
 ## 環境変数管理
 
-環境変数は `@ludiars/cernere-env-cli` + Infisical / AWS SSM で一元管理します。
+環境変数は `.env` で渡します (ひな形は `.env.example`、コミットしない)。
+`npm run dev` と `docker compose` が読みます。
+
+Infisical を使う場合だけ、リポ内の `packages/env-cli` を呼ぶ次の手順で `.env` を作ります
+(既定値は `env-cli.config.ts`)。
 
 | コマンド | 説明 |
 |---------|------|
-| `npm run env:setup` | 対話形式で認証を設定 |
-| `npm run env:initialize` | config のデフォルト値を登録 (未存在のみ) |
-| `npm run env:test` | 接続テスト |
-| `npm run env:list` | シークレット一覧 (値はマスク表示) |
-| `npm run env:get <KEY>` | 指定キーの値を取得 |
-| `npm run env:set <KEY> <VALUE>` | シークレットを作成/更新 |
-| `npm run env:env` | `.env` を生成 |
-| `npm run env:up` | `.env` 一時生成 → Docker 起動 |
-
-### シークレットを使わない場合
-
-`.env.example` をコピーして手動設定:
-
-```bash
-cp .env.example .env
-# .env を編集して値を設定
-docker compose up -d
-```
+| `bash scripts/setup.sh --no-up` | Infisical の認証を設定して `.env` を生成 |
+| `bash scripts/setup.sh --env` | `.env` の再生成だけ |
 
 ## 認証
 

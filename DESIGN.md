@@ -90,7 +90,7 @@ Aedilis ([[../Aedilis/DESIGN.md]] §3.3 / §8) は `CalendarProvider` 抽象の 
 | 認証 | Cernere (`@ludiars/cernere-id-cache` / `-composite`) |
 | セッション | Redis (ioredis) |
 | モジュール SDK | `@ludiars/schedula-sdk` (名が示す通り Schedula が本来の home) |
-| シークレット | Infisical (`@ludiars/cernere-env-cli`) |
+| シークレット | `.env` / Infisical (リポ内の `packages/env-cli`) |
 
 ## 5. ポート
 

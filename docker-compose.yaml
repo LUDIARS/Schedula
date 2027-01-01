@@ -4,7 +4,7 @@
 ##
 ## Usage:
 ##   cd ../infra && docker compose up -d   # 共有インフラ起動
-##   npm run env:up                        # .env 生成 + アプリ起動
+##   npm run env:up                        # アプリ起動 (.env があれば読む)
 ##
 ## 単体運用 (DB/Redis 込み):
 ##   npm run env:up:standalone

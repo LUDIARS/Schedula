@@ -135,17 +135,15 @@ logActivity(userId, user.name, "アクション", "...");  // user.name は lega
 
 ## 環境変数・シークレット管理
 
-`@ludiars/cernere-env-cli` + Infisical で管理する。
+`.env` で渡す (ひな形は `.env.example`)。`npm run dev` と `docker compose` が読む。
+
+Infisical から `.env` を作るときは、リポ内の `packages/env-cli` を呼ぶ次の手順を使う
+(設定ファイル: `env-cli.config.ts`)。Cernere のリポは要らない。
 
 | コマンド | 用途 |
 |---------|------|
-| `npm run env:setup` | Infisical 初回設定 |
-| `npm run env:gen` | .env 生成 |
-| `npm run env:initialize` | デフォルト値を Infisical に登録 |
-| `npm run env:up` | 開発環境起動 (.env 生成 + Docker up) |
-| `npm run env:up:standalone` | All-in-One 起動 (DB 内蔵) |
-
-設定ファイル: `env-cli.config.ts`
+| `bash scripts/setup.sh --no-up` | Infisical 初回設定 + .env 生成 |
+| `bash scripts/setup.sh --env` | .env 生成だけ |
 
 ## Docker Compose
 
