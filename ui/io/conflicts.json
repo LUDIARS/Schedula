@@ -1,0 +1,34 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "conflicts",
+ "title": "重なっている予定",
+ "address": "#conflicts",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"conflict-list","why":"どちらを動かすかを決めるために、重なりを全部見ます。"}],
+ "parts": ["conflict-list"],
+ "reads": [
+  {
+   "op": "calendar.conflicts",
+   "level": "read",
+   "about": "自分の予定とグループの予定が重なっている所",
+   "route": "GET /api/calendar/conflicts",
+   "input": {},
+   "output": {
+    "conflicts[].day": {"type":"integer","text":"整数","required":true},
+    "conflicts[].items": {"type":"array","text":"並び","required":true},
+    "conflicts[].items[].source": {"type":"string","text":"文字","required":true},
+    "conflicts[].items[].title": {"type":"string","text":"文字","required":true},
+    "conflicts[].items[].type": {"type":"string","enum":["personal","group"],"text":"`personal` `group`","required":true},
+    "conflicts[].period": {"type":"integer","text":"整数","required":true}
+   },
+   "empty": ["重なっている予定はありません。"],
+   "errors": {"Authentication required":"ログインしてください。"},
+   "note": "中で失敗した時も、空の並びが返る。",
+   "parts": ["conflict-list"]
+  }
+ ],
+ "acts": [],
+ "links": ["#calendar","#conflicts","#google-calendar","#groups","#plans"]
+}

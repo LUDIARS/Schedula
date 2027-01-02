@@ -1,0 +1,161 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "group",
+ "title": "グループ 1 つ",
+ "address": "#group",
+ "menu": false,
+ "own": false,
+ "state": {"group":""},
+ "needs": [{"part":"group-schedules","why":"毎週いつ集まるかを見ます。"},{"part":"group-events","why":"行事や休日を見ます。"},{"part":"group-members","why":"だれがいて、だれに頼めるかを見ます。"},{"part":"group-modules","why":"グループで使う機能をそろえます。"}],
+ "parts": ["group-events","group-head","group-members","group-modules","group-schedules"],
+ "reads": [
+  {
+   "op": "groups.show",
+   "level": "read",
+   "about": "グループ 1 つの説明、メンバー、予定、使う機能",
+   "route": "GET /api/groups/:id",
+   "input": {"id":{"type":"string","required":true,"from":["{$props.group}"]}},
+   "output": {
+    "group.description": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "group.enabledModules": {"type":"array","text":"文字の並び","required":true},
+    "group.events[].date": {"type":"string","text":"文字","required":true},
+    "group.events[].description": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "group.events[].endDate": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "group.events[].eventType": {"type":"string","enum":["event","holiday","examination_period","custom"],"text":"`event` `holiday` `examination_period` `custom`","required":true},
+    "group.events[].id": {"type":"string","text":"文字","required":true},
+    "group.events[].title": {"type":"string","text":"文字","required":true},
+    "group.id": {"type":"string","text":"文字","required":true},
+    "group.members": {"type":"array","text":"並び","required":true},
+    "group.members[].email": {"type":"string","text":"文字","required":true},
+    "group.members[].name": {"type":"string","text":"文字","required":true},
+    "group.members[].role": {"type":"string","enum":["owner","leader","member"],"text":"`owner` `leader` `member`","required":true},
+    "group.members[].userId": {"type":"string","text":"文字","required":true},
+    "group.name": {"type":"string","text":"文字","required":true},
+    "group.schedules[].date": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "group.schedules[].day": {"type":"integer","text":"整数","required":true},
+    "group.schedules[].id": {"type":"string","text":"文字","required":true},
+    "group.schedules[].period": {"type":"integer","text":"整数","required":true},
+    "group.schedules[].scheduleType": {"type":"string","enum":["recurring","oneshot"],"text":"`recurring` `oneshot`","required":true},
+    "group.schedules[].title": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["まだありません。"],
+   "errors": {"Authentication required":"ログインしてください。","Group not found":"そのグループは見つかりません。ID を確かめてください。","Not a member of this group":"このグループに入っていません。","グループ情報の取得に失敗しました":"グループを読めませんでした。少し待って、もう一度試してください。"},
+   "note": "今の答えは、メンバーの name がいつも Unknown、email がいつも空になる。名前を Schedula の中に持たなくなったのに、ここだけが中の表から取っている。画面の口で、ログインの元 (Cernere) の名前に置き換える。",
+   "parts": ["group-events","group-head","group-members","group-modules","group-schedules"]
+  },
+  {
+   "op": "account.me",
+   "level": "read",
+   "about": "ログインしている人",
+   "route": "GET /api/auth/me",
+   "input": {},
+   "output": {"id":{"type":"string","text":"文字","required":true}},
+   "empty": [],
+   "errors": {"No token provided":"ログインしてください。","User not found":"その人は見つかりません。"},
+   "parts": ["group-members"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "groups.leave",
+   "level": "human",
+   "about": "グループから抜ける",
+   "route": "POST /api/groups/:id/leave",
+   "input": {"id":{"type":"string","required":true,"from":["{$props.group}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Not a member":"このグループに入っていません。"},
+   "note": "オーナーも抜けられる。次のオーナーは決まらない。",
+   "parts": ["group-head"]
+  },
+  {
+   "op": "groups.add-schedule",
+   "level": "write",
+   "about": "毎週の予定か、1 回だけの予定を足す",
+   "route": "POST /api/groups/:id/schedules",
+   "input": {
+    "title": {"type":"string","required":true,"from":["入力欄「題名」"]},
+    "scheduleType": {"type":"string","enum":["recurring","oneshot"],"required":true,"from":["入力欄「種類」"]},
+    "day": {"type":"string","enum":["0","1","2","3","4","5","6"],"required":true,"from":["入力欄「曜日」"]},
+    "period": {"type":"string","enum":["0","1","2","3","4","5","6","7","8","9","10"],"required":true,"from":["入力欄「時限」"]},
+    "date": {"type":"string","required":false,"from":["入力欄「日付」"]},
+    "id": {"type":"string","required":true,"from":["{$props.group}"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {
+    "Authentication required": "ログインしてください。",
+    "Not a member": "このグループに入っていません。",
+    "title, day, period are required": "題名、曜日、時限を入れてください。",
+    "day must be 0-6": "曜日を選び直してください。",
+    "period must be 0-10": "時限を選び直してください。"
+   },
+   "note": "day と period は 0 から数える (月曜が 0、9:30 からが 0)。今の口は数で受けるが、画面の選ぶ欄は文字を返すので、画面の口が数に直して渡す。",
+   "parts": ["group-schedules"]
+  },
+  {
+   "op": "groups.remove-event",
+   "level": "human",
+   "about": "日を決めた予定を消す",
+   "route": "DELETE /api/groups/:id/events/:eventId",
+   "input": {"id":{"type":"string","required":true,"from":["{$props.group}"]},"eventId":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Not a member":"このグループに入っていません。","Event not found":"見つかりません。もう消されています。"},
+   "parts": ["group-events"]
+  },
+  {
+   "op": "groups.add-event",
+   "level": "write",
+   "about": "日を決めた予定を足す",
+   "route": "POST /api/groups/:id/events",
+   "input": {
+    "title": {"type":"string","required":true,"from":["入力欄「題名」"]},
+    "eventType": {"type":"string","enum":["event","holiday","examination_period","custom"],"required":true,"from":["入力欄「種類」"]},
+    "date": {"type":"string","required":true,"from":["入力欄「始まる日」"]},
+    "endDate": {"type":"string","required":false,"from":["入力欄「終わる日」"]},
+    "description": {"type":"string","required":false,"from":["入力欄「説明」"]},
+    "id": {"type":"string","required":true,"from":["{$props.group}"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Not a member":"このグループに入っていません。","title and date are required":"題名と日を入れてください。"},
+   "parts": ["group-events"]
+  },
+  {
+   "op": "groups.set-role",
+   "level": "human",
+   "about": "メンバーの役割を変える",
+   "route": "PUT /api/groups/:id/members/:memberId/role",
+   "input": {
+    "id": {"type":"string","required":true,"from":["{$props.group}"]},
+    "memberId": {"type":"string","required":true,"from":["{userId}"]},
+    "role": {"type":"string","enum":["leader","member"],"required":true,"from":["leader","member"]}
+   },
+   "confirm": true,
+   "output": {},
+   "errors": {
+    "Authentication required": "ログインしてください。",
+    "Group not found": "そのグループは見つかりません。ID を確かめてください。",
+    "グループリーダーまたは管理者のみロールを変更できます": "役割を変えられるのは、管理者と、グループのオーナーかリーダーです。",
+    "role は leader/member のいずれかを指定してください": "役割は、リーダーか一般のどちらかです。",
+    "対象メンバーが見つかりません": "その人は、もうグループにいません。",
+    "オーナーのロールは変更できません": "オーナーの役割は変えられません。"
+   },
+   "parts": ["group-members"]
+  },
+  {
+   "op": "groups.set-modules",
+   "level": "write",
+   "about": "グループで使う機能を決める",
+   "route": "PUT /api/groups/:id/modules",
+   "input": {"enabledModules":{"type":"array","items":{"type":"string"},"required":true,"from":["入力欄「使う物」"]},"id":{"type":"string","required":true,"from":["{$props.group}"]}},
+   "confirm": false,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Permission denied":"変えられるのは、管理者と、グループのオーナーかリーダーです。","enabledModules must be an array":"使う機能を選び直してください。"},
+   "note": "選べる語は calicula、pm、machina、notification、voting、holiday、facility-booking、integrations。ほかの語があると Invalid module IDs で始まる文で断る。",
+   "parts": ["group-modules"]
+  }
+ ],
+ "links": ["#group-invite","#groups","#talk-tasks"]
+}

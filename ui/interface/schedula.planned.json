@@ -1,0 +1,360 @@
+{
+ "format": "ludiars-ui/1",
+ "kind": "operations",
+ "name": "schedula",
+ "contract": "sc-front/1",
+ "operations": {
+  "class-schedules.list": {"level":"read","about":"時間割からグループに入れた予定","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "class-schedules.remove": {"level":"human","about":"グループに入れた予定を 1 つ消す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "class-schedules.remove-label": {"level":"human","about":"同じ札の付いた予定を、まとめて消す","input":{"type":"object","additionalProperties":false,"properties":{"label":{"type":"string"}},"required":["label"]}},
+  "courses.add": {
+   "level": "write",
+   "about": "科目を足す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "name": {"type":"string"},
+     "departmentId": {"type":"string"},
+     "departmentIds": {"type":"array","items":{"type":"string"}},
+     "periods": {"type":"integer"},
+     "instructorId": {"type":["string","null"]},
+     "termId": {"type":["string","null"]}
+    },
+    "required": ["name","departmentId","periods"]
+   }
+  },
+  "courses.list": {"level":"read","about":"科目の一覧","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "courses.remove": {"level":"human","about":"科目を消す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "courses.save": {
+   "level": "write",
+   "about": "科目を直す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {"type":"string"},
+     "name": {"type":"string"},
+     "departmentIds": {"type":"array","items":{"type":"string"}},
+     "periods": {"type":"integer"},
+     "instructorId": {"type":["string","null"]},
+     "termId": {"type":["string","null"]}
+    },
+    "required": ["id","name","departmentIds","periods","instructorId","termId"]
+   }
+  },
+  "database.rows": {"level":"read","about":"表の中身を 1 ページずつ","input":{"type":"object","additionalProperties":false,"properties":{"table":{"type":"string"},"offset":{"type":"integer"}},"required":["table"]}},
+  "database.tables": {"level":"read","about":"データベースの表の名前","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "departments.add": {"level":"write","about":"学科を足す","input":{"type":"object","additionalProperties":false,"properties":{"name":{"type":"string"}},"required":["name"]}},
+  "departments.list": {"level":"read","about":"学科の一覧","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "departments.remove": {"level":"human","about":"学科を消す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "departments.rename": {"level":"write","about":"学科の名前を直す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"},"name":{"type":"string"}},"required":["id","name"]}},
+  "home.schedule": {"level":"read","about":"自分、くり返し、グループ、Google の予定を、今日の分と 1 か月の日ごとの分にまとめた物","input":{"type":"object","additionalProperties":false,"properties":{"month":{"type":"string","maxLength":7}}}},
+  "instructor-hours.fill": {
+   "level": "write",
+   "about": "講師が出られる時限を、1 週間の全部で出られる、または出られないにする",
+   "input": {"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"},"open":{"type":"boolean"}},"required":["id","open"]}
+  },
+  "instructor-hours.save-day": {
+   "level": "write",
+   "about": "講師が出られる時限を、1 つの曜日の分だけ決める",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"id":{"type":"string"},"day":{"type":"string","enum":["0","1","2","3","4","5","6"]},"periods":{"type":"array","items":{"type":"string"}}},
+    "required": ["id","day","periods"]
+   }
+  },
+  "instructor-hours.show": {"level":"read","about":"講師 1 人が授業に出られる曜日と時限","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "instructors.add": {"level":"write","about":"講師を足す","input":{"type":"object","additionalProperties":false,"properties":{"name":{"type":"string"}},"required":["name"]}},
+  "instructors.list": {"level":"read","about":"講師の一覧","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "instructors.remove": {"level":"human","about":"講師を消す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "instructors.rename": {"level":"write","about":"講師の名前を直す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"},"name":{"type":"string"}},"required":["id","name"]}},
+  "menu.list": {"level":"read","about":"メニューに出す画面の一覧と、出しているか","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "menu.switch": {"level":"write","about":"画面をメニューに出すか、隠す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"},"shown":{"type":"boolean"}},"required":["id","shown"]}},
+  "menu.switch-group": {
+   "level": "write",
+   "about": "1 つのまとまりの画面を、まとめて出すか、隠す",
+   "input": {"type":"object","additionalProperties":false,"properties":{"group":{"type":"string"},"shown":{"type":"boolean"}},"required":["group","shown"]}
+  },
+  "myplans.add-slot": {
+   "level": "write",
+   "about": "週の決まりに、1 つの時間を足す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {"type":"string"},
+     "title": {"type":"string","maxLength":200},
+     "day": {"type":"string","enum":["0","1","2","3","4","5","6"]},
+     "startTime": {"type":"string","maxLength":5},
+     "endTime": {"type":"string","maxLength":5}
+    },
+    "required": ["id","title","day","startTime","endTime"]
+   }
+  },
+  "myplans.remove-slot": {
+   "level": "write",
+   "about": "週の決まりから、1 つの時間を外す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"id":{"type":"string"},"day":{"type":"string","enum":["0","1","2","3","4","5","6"]},"startTime":{"type":"string","maxLength":5},"title":{"type":"string","maxLength":200}},
+    "required": ["id","day","startTime","title"]
+   }
+  },
+  "notice-settings.save": {
+   "level": "write",
+   "about": "届け方 1 つの、知らせる事と時刻を決める",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "channel": {"type":"string","enum":["in_app","email","push"]},
+     "enabledEvents": {"type":"array","items":{"type":"string"}},
+     "dayBefore": {"type":"boolean"},
+     "dayBeforeTime": {"type":"string","maxLength":5},
+     "morningOf": {"type":"boolean"},
+     "morningOfTime": {"type":"string","maxLength":5},
+     "before": {"type":"boolean"},
+     "beforeMinutes": {"type":"integer"},
+     "quietHoursStart": {"type":"string","maxLength":5},
+     "quietHoursEnd": {"type":"string","maxLength":5}
+    },
+    "required": ["channel","enabledEvents","dayBefore","dayBeforeTime","morningOf","morningOfTime","before","beforeMinutes","quietHoursStart","quietHoursEnd"]
+   }
+  },
+  "polls.answers": {"level":"read","about":"一人ずつの答えと、自分の前の答え","input":{"type":"object","additionalProperties":false,"properties":{"poll":{"type":"string"}},"required":["poll"]}},
+  "polls.create": {
+   "level": "write",
+   "about": "ログイン無しで使える日程調整を作る",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "title": {"type":"string","maxLength":200},
+     "description": {"type":"string","maxLength":2000},
+     "creatorName": {"type":"string","maxLength":100},
+     "candidates": {"type":"string","maxLength":6000},
+     "deadline": {"type":"string"},
+     "autoFinalize": {"type":"boolean"},
+     "reminders": {"type":"array","items":{"type":"string"}},
+     "calendarOwnerId": {"type":"string"},
+     "calendarGroupId": {"type":"string"}
+    },
+    "required": ["title","candidates","autoFinalize"]
+   }
+  },
+  "polls.save": {
+   "level": "human",
+   "about": "日程調整の題名、締め切り、知らせ方を直す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "poll": {"type":"string"},
+     "title": {"type":"string","maxLength":200},
+     "description": {"type":"string","maxLength":2000},
+     "deadline": {"type":["string","null"]},
+     "autoFinalize": {"type":"boolean"},
+     "reminders": {"type":"array","items":{"type":"string"}}
+    },
+    "required": ["poll","title","description","deadline","autoFinalize","reminders"]
+   }
+  },
+  "polls.save-answer": {
+   "level": "write",
+   "about": "日程調整に答えるか、前の答えを直す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "poll": {"type":"string"},
+     "name": {"type":"string","maxLength":100},
+     "comment": {"type":"string","maxLength":1000},
+     "ok": {"type":"array","items":{"type":"string"}},
+     "maybe": {"type":"array","items":{"type":"string"}}
+    },
+    "required": ["poll","name","ok","maybe"]
+   }
+  },
+  "presence-floors.add": {
+   "level": "write",
+   "about": "WiFi の名前と階の対応を足す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"ssidPattern":{"type":"string","maxLength":64},"floorLabel":{"type":"string","maxLength":64},"buildingLabel":{"type":"string","maxLength":64}},
+    "required": ["ssidPattern","floorLabel"]
+   }
+  },
+  "presence-floors.list": {"level":"read","about":"WiFi の名前と、建物と階の対応","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "presence-floors.remove": {"level":"write","about":"WiFi の名前と階の対応を外す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "presence-floors.save": {
+   "level": "write",
+   "about": "WiFi の名前と階の対応を直す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"id":{"type":"string"},"ssidPattern":{"type":"string","maxLength":64},"floorLabel":{"type":"string","maxLength":64},"buildingLabel":{"type":["string","null"]}},
+    "required": ["id","ssidPattern","floorLabel","buildingLabel"]
+   }
+  },
+  "presence.choice": {"level":"read","about":"居場所を見せるかどうかの、自分の決まり","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "presence.list": {"level":"read","about":"同じグループの人の、いまの居場所","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "presence.post": {
+   "level": "human",
+   "about": "自分の居場所を、グループの人に見せる",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "source": {"type":"string","enum":["manual","wifi"]},
+     "ssid": {"type":"string","maxLength":64},
+     "floorLabel": {"type":"string","maxLength":64},
+     "buildingLabel": {"type":"string","maxLength":64},
+     "comment": {"type":"string","maxLength":280},
+     "minutes": {"type":"integer"}
+    },
+    "required": ["source","minutes"]
+   }
+  },
+  "presence.save-minutes": {"level":"write","about":"ふだん何分見せるかを決める","input":{"type":"object","additionalProperties":false,"properties":{"defaultMinutes":{"type":"integer"}},"required":["defaultMinutes"]}},
+  "presence.switch": {"level":"human","about":"居場所を見せるか、やめる","input":{"type":"object","additionalProperties":false,"properties":{"optIn":{"type":"boolean"}},"required":["optIn"]}},
+  "presence.withdraw": {"level":"write","about":"出した居場所を取り下げる","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "rooms.add": {
+   "level": "write",
+   "about": "教室を足す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"name":{"type":"string"},"capacity":{"type":"integer"},"type":{"type":"string","enum":["classroom","lab","hall","other"]}},
+    "required": ["name","capacity","type"]
+   }
+  },
+  "rooms.list": {"level":"read","about":"教室の一覧","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "rooms.remove": {"level":"human","about":"教室を消す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "rooms.save": {
+   "level": "write",
+   "about": "教室を直す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"id":{"type":"string"},"name":{"type":"string"},"capacity":{"type":"integer"},"type":{"type":"string","enum":["classroom","lab","hall","other"]}},
+    "required": ["id","name","capacity","type"]
+   }
+  },
+  "settings.save": {
+   "level": "human",
+   "about": "Schedula の全体の設定を保存する",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"appName":{"type":"string","maxLength":200},"refreshTokenDays":{"type":"integer"},"accessTokenMinutes":{"type":"integer"}},
+    "required": ["appName","refreshTokenDays","accessTokenMinutes"]
+   }
+  },
+  "settings.show": {"level":"read","about":"Schedula の全体の設定","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "talk-channels.add": {
+   "level": "human",
+   "about": "チャンネルの会話を読み取り始める",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"group":{"type":"string"},"platform":{"type":"string","enum":["slack","discord"]},"channelId":{"type":"string","maxLength":100},"channelName":{"type":"string","maxLength":100}},
+    "required": ["group","platform","channelId","channelName"]
+   }
+  },
+  "talk-channels.list": {"level":"read","about":"会話を読み取るチャンネル","input":{"type":"object","additionalProperties":false,"properties":{"group":{"type":"string"}},"required":["group"]}},
+  "talk-channels.remove": {"level":"human","about":"チャンネルを外す","input":{"type":"object","additionalProperties":false,"properties":{"group":{"type":"string"},"id":{"type":"string"}},"required":["group","id"]}},
+  "talk-channels.switch": {
+   "level": "human",
+   "about": "会話の読み取りを始めるか、止める",
+   "input": {"type":"object","additionalProperties":false,"properties":{"group":{"type":"string"},"id":{"type":"string"},"isActive":{"type":"boolean"}},"required":["group","id","isActive"]}
+  },
+  "talk-tasks.add": {
+   "level": "write",
+   "about": "タスクを手で足す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "group": {"type":"string"},
+     "title": {"type":"string","maxLength":200},
+     "description": {"type":"string","maxLength":2000},
+     "priority": {"type":"string","enum":["low","medium","high","critical"]},
+     "dueDate": {"type":"string"}
+    },
+    "required": ["group","title","priority"]
+   }
+  },
+  "talk-tasks.list": {"level":"read","about":"会話から作ったタスク","input":{"type":"object","additionalProperties":false,"properties":{"group":{"type":"string"},"status":{"type":"string"}},"required":["group"]}},
+  "talk-tasks.remove": {"level":"human","about":"タスクを消す","input":{"type":"object","additionalProperties":false,"properties":{"group":{"type":"string"},"id":{"type":"string"}},"required":["group","id"]}},
+  "talk-tasks.set-status": {
+   "level": "write",
+   "about": "タスクの進み具合を変える",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"group":{"type":"string"},"id":{"type":"string"},"status":{"type":"string","enum":["pending","in_progress","done","cancelled"]}},
+    "required": ["group","id","status"]
+   }
+  },
+  "talk-tasks.show": {"level":"read","about":"タスク 1 つと、変わった記録","input":{"type":"object","additionalProperties":false,"properties":{"group":{"type":"string"},"id":{"type":"string"}},"required":["group","id"]}},
+  "talk-try.read": {"level":"write","about":"文を 1 つ読ませて、タスクになるかを試す","input":{"type":"object","additionalProperties":false,"properties":{"text":{"type":"string","maxLength":2000}},"required":["text"]}},
+  "terms.add": {
+   "level": "write",
+   "about": "学期を足す",
+   "input": {"type":"object","additionalProperties":false,"properties":{"name":{"type":"string"},"startDate":{"type":"string"},"endDate":{"type":"string"}},"required":["name","startDate","endDate"]}
+  },
+  "terms.list": {"level":"read","about":"学期の一覧","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "terms.remove": {"level":"human","about":"学期と、その時間割の置き方を消す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "terms.save": {
+   "level": "write",
+   "about": "学期の名前と期間を直す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"id":{"type":"string"},"name":{"type":"string"},"startDate":{"type":"string"},"endDate":{"type":"string"}},
+    "required": ["id","name","startDate","endDate"]
+   }
+  },
+  "timetable.clear": {"level":"human","about":"学期の時間割を空にする","input":{"type":"object","additionalProperties":false,"properties":{"term":{"type":"string"}},"required":["term"]}},
+  "timetable.decide": {"level":"human","about":"学期の時間割を、自分のくり返しの予定にする","input":{"type":"object","additionalProperties":false,"properties":{"term":{"type":"string"}},"required":["term"]}},
+  "timetable.fill": {
+   "level": "write",
+   "about": "まだ置いていない科目を、自動で置いてみる",
+   "input": {"type":"object","additionalProperties":false,"properties":{"term":{"type":"string"},"strategy":{"type":"string","enum":["spread","compact"]}},"required":["term","strategy"]}
+  },
+  "timetable.place": {
+   "level": "write",
+   "about": "科目を置くか、動かす。相手がいれば入れ替える",
+   "input": {"type":"object","additionalProperties":false,"properties":{"term":{"type":"string"},"course":{"type":"string"},"spot":{"type":"string"}},"required":["term","course","spot"]}
+  },
+  "timetable.publish": {"level":"human","about":"学期の時間割を、学科と同じ名前のグループの予定にする","input":{"type":"object","additionalProperties":false,"properties":{"term":{"type":"string"},"label":{"type":"string"}},"required":["term"]}},
+  "timetable.rebuild": {
+   "level": "write",
+   "about": "学科 1 つの科目を外して、置き直す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"term":{"type":"string"},"department":{"type":"string"},"strategy":{"type":"string","enum":["spread","compact"]}},
+    "required": ["term","department","strategy"]
+   }
+  },
+  "timetable.remove": {"level":"write","about":"科目を時間割から外す","input":{"type":"object","additionalProperties":false,"properties":{"term":{"type":"string"},"course":{"type":"string"}},"required":["term","course"]}},
+  "timetable.show": {"level":"read","about":"学期 1 つの時間割。置いた科目と、まだ置いていない科目","input":{"type":"object","additionalProperties":false,"properties":{"term":{"type":"string"}},"required":["term"]}},
+  "timetable.use": {"level":"write","about":"自動で置いてみた結果を、時間割に入れる","input":{"type":"object","additionalProperties":false,"properties":{"term":{"type":"string"},"tryId":{"type":"string"}},"required":["term","tryId"]}},
+  "votes.create": {
+   "level": "write",
+   "about": "ログインした人どうしの日程調整を作る",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"title":{"type":"string","maxLength":200},"description":{"type":"string","maxLength":2000},"deadline":{"type":"string"},"candidates":{"type":"string","maxLength":6000}},
+    "required": ["title","candidates"]
+   }
+  },
+  "votes.tally": {"level":"read","about":"候補ごとの丸と三角とばつの数と、だれがどう答えたか","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}}
+ }
+}

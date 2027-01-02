@@ -1,0 +1,111 @@
+{
+  "votes.list": {
+    "level": "read",
+    "about": "ログインした人どうしの日程調整の一覧",
+    "route": "GET /api/voting/events",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-voting",
+    "input": {},
+    "output": {
+      "events": [
+        {
+          "id": "text",
+          "title": "text",
+          "description": "text",
+          "createdBy": "text",
+          "deadline": "text?",
+          "status": "=open|closed",
+          "createdAt": "iso",
+          "updatedAt": "iso",
+          "candidates": [{"id": "text", "eventId": "text", "label": "text", "sortOrder": "integer"}]
+        }
+      ]
+    },
+    "errors": [],
+    "note": "グループや人で分かれず、登録した全員の物が返る。 口を持つのは別の部品 (`@ludiars/schedula-module-voting`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/voting/routes.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "votes.show": {
+    "level": "read",
+    "about": "日程調整 1 つの候補と答え",
+    "route": "GET /api/voting/events/:eventId",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-voting",
+    "input": {"id": "text"},
+    "output": {
+      "event": {
+        "id": "text",
+        "title": "text",
+        "description": "text",
+        "createdBy": "text",
+        "deadline": "text?",
+        "status": "=open|closed",
+        "createdAt": "iso",
+        "updatedAt": "iso",
+        "candidates": [{"id": "text", "eventId": "text", "label": "text", "sortOrder": "integer"}]
+      },
+      "summary": {"*": {"ok": "integer", "maybe": "integer", "ng": "integer"}},
+      "responses": {
+        "*": {
+          "*": {
+            "id": "text",
+            "eventId": "text",
+            "candidateId": "text",
+            "userId": "text",
+            "answer": "=ok|maybe|ng",
+            "isAutoReply": "flag",
+            "comment": "text",
+            "createdAt": "iso",
+            "updatedAt": "iso"
+          }
+        }
+      },
+      "respondents": {"*": "text"}
+    },
+    "errors": ["Event not found"],
+    "note": "口を持つのは別の部品 (`@ludiars/schedula-module-voting`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/voting/routes.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "votes.answer": {
+    "level": "write",
+    "about": "候補に丸、三角、ばつで答える",
+    "route": "POST /api/voting/events/:eventId/votes",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-voting",
+    "input": {"id": "text", "votes": [{"candidateId": "text", "answer": "=ok|maybe|ng"}]},
+    "output": {"votes": [{"id": "text", "candidateId": "text", "userId": "text", "answer": "text"}]},
+    "errors": ["Authentication required", "Event not found", "Event is closed", "Voting deadline has passed"],
+    "note": "1 つの候補だけでも送れる。もう答えた候補は書き直す。 口を持つのは別の部品 (`@ludiars/schedula-module-voting`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/voting/routes.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "votes.auto-answer": {
+    "level": "write",
+    "about": "自分の予定を見て、全部の候補に自動で答える",
+    "route": "POST /api/voting/events/:eventId/auto-reply",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-voting",
+    "input": {"id": "text"},
+    "output": {"autoVotes": [{"candidateId": "text", "label": "text", "answer": "text"}], "skipped": ["text"], "message": "text"},
+    "errors": ["Authentication required", "Event not found", "Event is closed"],
+    "note": "「月 1限」のように、曜日と時限か時刻が読める候補だけに答える。自分で答えた物も書き直す。 口を持つのは別の部品 (`@ludiars/schedula-module-voting`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/voting/routes.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "votes.close": {
+    "level": "human",
+    "about": "日程調整を締め切る",
+    "route": "PUT /api/voting/events/:eventId",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-voting",
+    "input": {"id": "text", "status": "=closed"},
+    "output": {"message": "text", "eventId": "text"},
+    "errors": ["Authentication required", "Event not found", "Only the creator can update this event"],
+    "note": "締め切ると、答えた人は変えられなくなる。 口を持つのは別の部品 (`@ludiars/schedula-module-voting`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/voting/routes.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "votes.remove": {
+    "level": "human",
+    "about": "日程調整を、答えごと消す",
+    "route": "DELETE /api/voting/events/:eventId",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-voting",
+    "input": {"id": "text"},
+    "output": {"message": "text", "eventId": "text"},
+    "errors": ["Authentication required", "Event not found", "Only the creator can delete this event"],
+    "note": "口を持つのは別の部品 (`@ludiars/schedula-module-voting`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/voting/routes.ts`) と、`tests/api/` と画面の型から写した。"
+  }
+}

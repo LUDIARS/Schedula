@@ -1,0 +1,7 @@
+{
+  "service": "schedula",
+  "code": "Sc",
+  "name": "Schedula",
+  "backend": "Node",
+  "contract": "sc-front/1"
+}

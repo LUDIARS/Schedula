@@ -1,0 +1,32 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "talk-task-new",
+  "title": "タスクを足す所",
+  "props": {"group": {"type": "text"}},
+  "body": [
+    {
+      "type": "fold",
+      "title": "タスクを足す",
+      "body": [
+        {
+          "type": "form",
+          "fields": [
+            {"name": "title", "label": "題名", "input": "text", "required": true, "max": 200},
+            {"name": "description", "label": "説明", "input": "textarea", "max": 2000},
+            {
+              "name": "priority",
+              "label": "大事さ",
+              "input": "select",
+              "required": true,
+              "value": "medium",
+              "options": [{"value": "low", "label": "低い"}, {"value": "medium", "label": "ふつう"}, {"value": "high", "label": "高い"}, {"value": "critical", "label": "急ぎ"}]
+            },
+            {"name": "dueDate", "label": "締め切り", "input": "date"}
+          ],
+          "submit": {"label": "足す", "op": "talk-tasks.add", "input": {"group": "{$props.group}"}, "done": "足しました。"}
+        }
+      ]
+    }
+  ]
+}

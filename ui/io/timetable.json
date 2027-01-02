@@ -1,0 +1,119 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "timetable",
+ "title": "時間割を見て置く",
+ "address": "#timetable",
+ "menu": false,
+ "own": false,
+ "state": {"term":""},
+ "needs": [{"part":"timetable-grid","why":"1 週間の授業の並びを見ます。"},{"part":"timetable-unplaced","why":"まだ置いていない科目を、置ける所へ置きます。"},{"part":"timetable-placed","why":"置いた科目を動かし、入れ替えます。"}],
+ "parts": ["term-pick","timetable-counts","timetable-grid","timetable-placed","timetable-unplaced"],
+ "reads": [
+  {
+   "op": "terms.list",
+   "level": "read",
+   "about": "学期の一覧",
+   "route": "GET /api/school/m1/terms",
+   "planned": {"route":"GET /api/school/m1/terms","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {},
+   "output": {
+    "terms": {"type":"array","text":"並び","required":true},
+    "terms[].endDate": {"type":"string","text":"文字","required":true},
+    "terms[].id": {"type":"string","text":"文字","required":true},
+    "terms[].name": {"type":"string","text":"文字","required":true},
+    "terms[].startDate": {"type":"string","text":"文字","required":true}
+   },
+   "empty": [],
+   "errors": {"Forbidden":"この操作をする役割がありません。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["term-pick"]
+  },
+  {
+   "op": "timetable.show",
+   "level": "read",
+   "about": "学期 1 つの時間割。置いた科目と、まだ置いていない科目",
+   "route": "GET /api/school/timetable/:termId",
+   "planned": {
+    "route": "GET /api/school/timetable/:termId",
+    "why": "置く計算を、今は画面 (`frontend/src/pages/DataManagementPage.tsx`) がしている。サーバの側に、1 つずつ置く口は無い。今の口は、学期の全部の置き方を 1 度に受けて入れ替える (`/api/m1/terms/:termId/placements`。これも `/api/school/m1` に移り、今の画面からは届かない)。"
+   },
+   "input": {"term":{"type":"string","required":true,"from":["{$props.term}"]}},
+   "output": {
+    "counts.courses": {"type":"integer","text":"整数","required":true},
+    "counts.departments": {"type":"integer","text":"整数","required":true},
+    "counts.instructors": {"type":"integer","text":"整数","required":true},
+    "counts.placed": {"type":"integer","text":"整数","required":true},
+    "counts.unplaced": {"type":"integer","text":"整数","required":true},
+    "counts.unplacedPeriods": {"type":"integer","text":"整数","required":true},
+    "grid[].fri": {"type":"array","text":"文字の並び","required":true},
+    "grid[].mon": {"type":"array","text":"文字の並び","required":true},
+    "grid[].period": {"type":"string","text":"文字","required":true},
+    "grid[].sat": {"type":"array","text":"文字の並び","required":true},
+    "grid[].sun": {"type":"array","text":"文字の並び","required":true},
+    "grid[].thu": {"type":"array","text":"文字の並び","required":true},
+    "grid[].tue": {"type":"array","text":"文字の並び","required":true},
+    "grid[].wed": {"type":"array","text":"文字の並び","required":true},
+    "placed[].day": {"type":"integer","text":"整数","required":true},
+    "placed[].departments": {"type":"array","text":"文字の並び","required":true},
+    "placed[].id": {"type":"string","text":"文字","required":true},
+    "placed[].instructor": {"type":["string","null"],"text":"文字 (空あり)","required":false},
+    "placed[].name": {"type":"string","text":"文字","required":true},
+    "placed[].periods": {"type":"integer","text":"整数","required":true},
+    "placed[].spots": {"type":"array","text":"並び","required":true},
+    "placed[].spots[].label": {"type":"string","text":"文字","required":true},
+    "placed[].spots[].value": {"type":"string","text":"文字","required":true},
+    "placed[].startPeriod": {"type":"integer","text":"整数","required":true},
+    "unplaced[].departments": {"type":"array","text":"文字の並び","required":true},
+    "unplaced[].id": {"type":"string","text":"文字","required":true},
+    "unplaced[].instructor": {"type":["string","null"],"text":"文字 (空あり)","required":false},
+    "unplaced[].name": {"type":"string","text":"文字","required":true},
+    "unplaced[].periods": {"type":"integer","text":"整数","required":true},
+    "unplaced[].spots": {"type":"array","text":"並び","required":true},
+    "unplaced[].spots[].label": {"type":"string","text":"文字","required":true},
+    "unplaced[].spots[].value": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["まだ何も置いていません。","全部置きました。"],
+   "errors": {"Forbidden":"この操作をする役割がありません。","ターム が見つかりません":"その学期は見つかりません。"},
+   "note": "grid は 1 限から 11 限までの行で、曜日ごとに科目の名前を並べる。spots は、その科目を置ける所。講師が出られる時限と、学科と講師の重なりを見て、サーバが出す。同じ長さの科目と入れ替われる所も入れる。value は「曜日-時限」。",
+   "parts": ["timetable-counts","timetable-grid","timetable-placed","timetable-unplaced"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "timetable.place",
+   "level": "write",
+   "about": "科目を置くか、動かす。相手がいれば入れ替える",
+   "route": "PUT /api/school/timetable/:termId/courses/:courseId",
+   "planned": {
+    "route": "PUT /api/school/timetable/:termId/courses/:courseId",
+    "why": "置く計算を、今は画面 (`frontend/src/pages/DataManagementPage.tsx`) がしている。サーバの側に、1 つずつ置く口は無い。今の口は、学期の全部の置き方を 1 度に受けて入れ替える (`/api/m1/terms/:termId/placements`。これも `/api/school/m1` に移り、今の画面からは届かない)。"
+   },
+   "input": {
+    "spot": {"type":"string","required":true,"from":["入力欄「置く所」","入力欄「動かす先」"]},
+    "term": {"type":"string","required":true,"from":["{$props.term}"]},
+    "course": {"type":"string","required":true,"from":["{id}"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {"Forbidden":"この操作をする役割がありません。","その所には置けません":"そこには置けません。講師の出られる時限か、ほかの科目とぶつかっています。","異なるブロックサイズ同士の入れ替えはできません":"コマ数の違う科目とは入れ替えられません。"},
+   "note": "spot は、timetable.show の spots の value。",
+   "parts": ["timetable-placed","timetable-unplaced"]
+  },
+  {
+   "op": "timetable.remove",
+   "level": "write",
+   "about": "科目を時間割から外す",
+   "route": "DELETE /api/school/timetable/:termId/courses/:courseId",
+   "planned": {
+    "route": "DELETE /api/school/timetable/:termId/courses/:courseId",
+    "why": "置く計算を、今は画面 (`frontend/src/pages/DataManagementPage.tsx`) がしている。サーバの側に、1 つずつ置く口は無い。今の口は、学期の全部の置き方を 1 度に受けて入れ替える (`/api/m1/terms/:termId/placements`。これも `/api/school/m1` に移り、今の画面からは届かない)。"
+   },
+   "input": {"term":{"type":"string","required":true,"from":["{$props.term}"]},"course":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": false,
+   "output": {},
+   "errors": {"Forbidden":"この操作をする役割がありません。"},
+   "parts": ["timetable-placed"]
+  }
+ ],
+ "links": ["#hub-school","#timetable","#timetable-auto","#timetable-finish"]
+}

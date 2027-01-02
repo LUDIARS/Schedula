@@ -1,0 +1,15 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "hub-polls",
+ "title": "日程調整",
+ "about": "みんなの都合を聞いて、日を決めます。相手に合わせて 2 つの作り方があります。",
+ "address": "#hub-polls",
+ "menu": true,
+ "own": false,
+ "state": {},
+ "needs": [],
+ "parts": [],
+ "reads": [],
+ "acts": [],
+ "links": ["#poll-new","#vote-new","#votes","/poll/new","/voting"]
+}

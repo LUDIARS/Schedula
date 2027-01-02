@@ -1,0 +1,16 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "help",
+  "title": "ヘルプ",
+  "needs": [{"part": "help-start", "why": "初めての人が、どこを開けばよいかを知ります。"}],
+  "body": [
+    {"type": "part", "part": "help-start"},
+    {"type": "fold", "title": "予定", "body": [{"type": "part", "part": "help-schedule"}]},
+    {"type": "fold", "title": "グループの予定", "body": [{"type": "part", "part": "help-groups"}]},
+    {"type": "fold", "title": "日程調整", "body": [{"type": "part", "part": "help-polls"}]},
+    {"type": "fold", "title": "通知", "body": [{"type": "part", "part": "help-notices"}]},
+    {"type": "fold", "title": "学校の時間割", "body": [{"type": "part", "part": "help-school"}]},
+    {"type": "fold", "title": "管理者の仕事", "body": [{"type": "part", "part": "help-admin"}]}
+  ]
+}

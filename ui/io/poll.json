@@ -1,0 +1,92 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "poll",
+ "title": "日程調整に答える",
+ "about": "配られた住所から開きます。ログインは要りません。",
+ "address": "#poll",
+ "menu": false,
+ "own": false,
+ "state": {"poll":""},
+ "needs": [{"part":"poll-tally","why":"どの日に人が集まりそうかを見ます。"},{"part":"poll-answer","why":"自分の都合を伝えます。"}],
+ "parts": ["poll-answer","poll-head","poll-people","poll-tally"],
+ "reads": [
+  {
+   "op": "polls.show",
+   "level": "read",
+   "about": "日程調整 1 つの候補と、丸と三角とばつの数",
+   "route": "GET /api/public-poll/events/:publicId",
+   "input": {"poll":{"type":"string","required":true,"from":["{$props.poll}"]}},
+   "output": {
+    "candidates": {"type":"array","text":"並び","required":true},
+    "candidates[].id": {"type":"string","text":"文字","required":true},
+    "candidates[].label": {"type":"string","text":"文字","required":true},
+    "candidates[].sortOrder": {"type":"integer","text":"整数","required":true},
+    "event.creatorName": {"type":"string","text":"文字","required":true},
+    "event.deadline": {"type":["string","null"],"text":"ISO 8601 の時刻 (空あり)","required":true},
+    "event.description": {"type":"string","text":"文字","required":true},
+    "event.finalizedCandidateId": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "event.finalizedEndTime": {"type":["string","null"],"text":"ISO 8601 の時刻 (空あり)","required":true},
+    "event.finalizedStartTime": {"type":["string","null"],"text":"ISO 8601 の時刻 (空あり)","required":true},
+    "event.status": {"type":"string","enum":["open","finalized","closed"],"text":"`open` `finalized` `closed`","required":true},
+    "event.title": {"type":"string","text":"文字","required":true},
+    "tally[].candidateId": {"type":"string","text":"文字","required":true},
+    "tally[].maybe": {"type":"integer","text":"整数","required":true},
+    "tally[].ng": {"type":"integer","text":"整数","required":true},
+    "tally[].ok": {"type":"integer","text":"整数","required":true},
+    "tally[].score": {"type":"integer","text":"整数","required":true}
+   },
+   "empty": ["候補がありません。"],
+   "errors": {"見つかりません":"この日程調整は開けません。消されたか、住所が途中で切れています。"},
+   "note": "開く鍵は、ページの住所 (?t=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。 見る人の一人ずつの答えは、候補の番号を名前にした組で返る。",
+   "parts": ["poll-answer","poll-head","poll-tally"]
+  },
+  {
+   "op": "polls.answers",
+   "level": "read",
+   "about": "一人ずつの答えと、自分の前の答え",
+   "route": "GET /api/public-poll/events/:publicId",
+   "planned": {"route":"GET /api/public-poll/events/:publicId","why":"口はあるが、一人の答えを、候補の番号を名前にした組で返す。名前が決まらないので、画面に並べられない。"},
+   "input": {"poll":{"type":"string","required":true,"from":["{$props.poll}"]}},
+   "output": {
+    "mine": {"type":"object","text":"組","required":false},
+    "mine.comment": {"type":"string","text":"文字","required":false},
+    "mine.maybe": {"type":"array","text":"文字の並び","required":false},
+    "mine.name": {"type":"string","text":"文字","required":false},
+    "mine.ok": {"type":"array","text":"文字の並び","required":false},
+    "participants": {"type":"array","text":"並び","required":true},
+    "participants[].answers[].answer": {"type":"string","enum":["ok","maybe","ng"],"text":"`ok` `maybe` `ng`","required":true},
+    "participants[].answers[].candidateId": {"type":"string","text":"文字","required":true},
+    "participants[].answers[].label": {"type":"string","text":"文字","required":true},
+    "participants[].comment": {"type":"string","text":"文字","required":true},
+    "participants[].id": {"type":"string","text":"文字","required":true},
+    "participants[].name": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["まだだれも答えていません。"],
+   "errors": {"見つかりません":"この日程調整は開けません。消されたか、住所が途中で切れています。"},
+   "note": "画面の口が、候補の順の並びに直して渡せば足りる。mine は、このブラウザから答えた人の分。今は答えを直す鍵をブラウザの中 (localStorage) に置いているが、画面の口が cookie (HttpOnly) で持つ。開く鍵は、ページの住所 (?t=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。",
+   "parts": ["poll-answer","poll-people"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "polls.save-answer",
+   "level": "write",
+   "about": "日程調整に答えるか、前の答えを直す",
+   "route": "POST /api/public-poll/events/:publicId/responses",
+   "planned": {"route":"POST /api/public-poll/events/:publicId/responses","why":"口はあるが、全部の候補の答えを組の並びで 1 度に受ける。候補の数だけの欄は、宣言で作れない。"},
+   "input": {
+    "name": {"type":"string","maxLength":100,"required":true,"from":["入力欄「名前」"]},
+    "ok": {"type":"array","items":{"type":"string"},"required":true,"from":["入力欄「行ける日 (○)」"]},
+    "maybe": {"type":"array","items":{"type":"string"},"required":true,"from":["入力欄「分からない日 (△)」"]},
+    "comment": {"type":"string","maxLength":1000,"required":false,"from":["入力欄「ひとこと」"]},
+    "poll": {"type":"string","required":true,"from":["{$props.poll}"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {"見つかりません":"この日程調整は開けません。消されたか、住所が途中で切れています。","この日程調整は締め切られています":"締め切られているので、答えられません。","name は必須です":"名前を入れてください。","回答が見つかりません":"前の答えが見つかりません。新しく答えてください。"},
+   "note": "ok は行ける候補、maybe は分からない候補。どちらにも無い候補は、ばつにする。両方にある候補は ok にする。前に答えたブラウザなら PUT、初めてなら POST を呼ぶ。開く鍵は、ページの住所 (?t=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。",
+   "parts": ["poll-answer"]
+  }
+ ],
+ "links": []
+}

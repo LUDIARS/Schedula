@@ -1,0 +1,13 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "sync-notion",
+  "title": "予定を Notion へ送る",
+  "needs": [{"part": "notion-sync", "why": "つながっているかを確かめて、まとめて送ります。"}, {"part": "notion-target", "why": "どのデータベースに入れるかを決めます。"}],
+  "body": [
+    {"type": "link", "label": "ほかの機能へ戻る", "go": "hub-more"},
+    {"type": "part", "part": "notion-sync"},
+    {"type": "part", "part": "notion-target"},
+    {"type": "part", "part": "notion-logs"}
+  ]
+}

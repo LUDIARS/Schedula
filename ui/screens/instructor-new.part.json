@@ -1,0 +1,13 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "instructor-new",
+  "title": "講師を足す所",
+  "body": [
+    {
+      "type": "form",
+      "fields": [{"name": "name", "label": "講師の名前", "input": "text", "required": true, "hint": "例: 山川 みどり"}],
+      "submit": {"label": "足す", "op": "instructors.add", "done": "足しました。"}
+    }
+  ]
+}

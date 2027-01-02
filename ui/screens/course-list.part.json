@@ -1,0 +1,30 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "course-list",
+  "title": "科目の一覧",
+  "emits": {"open": ["id"]},
+  "reads": {"courses": {"op": "courses.list"}, "departments": {"op": "departments.list"}},
+  "state": {"department": ""},
+  "body": [
+    {
+      "type": "filter",
+      "state": "department",
+      "label": "学科",
+      "as": "select",
+      "all": "全部の学科",
+      "optionsFrom": {"from": "$reads.departments.departments", "value": "{id}", "label": "{name}"}
+    },
+    {
+      "type": "list",
+      "from": "$reads.courses.courses",
+      "key": "id",
+      "title": "{name}",
+      "where": {"path": "departmentId", "is": "{$state.department}"},
+      "empty": "科目はまだありません。",
+      "badges": [{"value": "{periods} コマ"}],
+      "lines": ["学科: {departmentNames|join}", "講師: {instructorName|or:まだ決めていない}", "学期: {termName|or:まだ決めていない}"],
+      "body": [{"type": "link", "label": "直す", "emit": {"event": "open", "with": {"id": "{id}"}}}]
+    }
+  ]
+}

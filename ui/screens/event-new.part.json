@@ -1,0 +1,66 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "event-new",
+  "title": "予定を入れる所",
+  "body": [
+    {
+      "type": "fold",
+      "title": "予定を入れる",
+      "body": [
+        {
+          "type": "form",
+          "fields": [
+            {"name": "title", "label": "題名", "input": "text", "required": true, "hint": "例: 自習、アルバイト、打ち合わせ"},
+            {
+              "name": "day",
+              "label": "曜日",
+              "input": "select",
+              "required": true,
+              "value": "0",
+              "options": [
+                {"value": "0", "label": "月"},
+                {"value": "1", "label": "火"},
+                {"value": "2", "label": "水"},
+                {"value": "3", "label": "木"},
+                {"value": "4", "label": "金"},
+                {"value": "5", "label": "土"},
+                {"value": "6", "label": "日"}
+              ]
+            },
+            {
+              "name": "period",
+              "label": "時限",
+              "input": "select",
+              "required": true,
+              "value": "0",
+              "options": [
+                {"value": "0", "label": "1 限 (9:30–10:30)"},
+                {"value": "1", "label": "2 限 (10:30–11:30)"},
+                {"value": "2", "label": "3 限 (11:30–12:30)"},
+                {"value": "3", "label": "4 限 (12:30–13:30)"},
+                {"value": "4", "label": "5 限 (13:30–14:30)"},
+                {"value": "5", "label": "6 限 (14:30–15:30)"},
+                {"value": "6", "label": "7 限 (15:30–16:30)"},
+                {"value": "7", "label": "8 限 (16:30–17:30)"},
+                {"value": "8", "label": "9 限 (17:30–18:30)"},
+                {"value": "9", "label": "10 限 (18:30–19:30)"},
+                {"value": "10", "label": "11 限 (19:30–20:30)"}
+              ]
+            },
+            {
+              "name": "eventType",
+              "label": "種類",
+              "input": "select",
+              "required": true,
+              "value": "personal",
+              "options": [{"value": "personal", "label": "自分の予定"}, {"value": "event", "label": "学校の行事"}]
+            },
+            {"name": "isPrivate", "label": "自分だけに見えるようにする", "input": "checkbox", "value": true, "blank": false}
+          ],
+          "submit": {"label": "入れる", "op": "calendar.add-event", "look": "main", "done": "入れました。"}
+        }
+      ]
+    }
+  ]
+}

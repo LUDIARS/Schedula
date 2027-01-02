@@ -1,0 +1,8 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "rooms",
+  "title": "教室",
+  "needs": [{"part": "room-list", "why": "授業に使える教室をそろえます。"}, {"part": "room-new", "why": "新しい教室を足します。"}],
+  "body": [{"type": "link", "label": "学校の時間割へ戻る", "go": "hub-school"}, {"type": "part", "part": "room-new"}, {"type": "part", "part": "room-list"}]
+}

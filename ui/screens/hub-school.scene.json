@@ -1,0 +1,45 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "hub-school",
+  "title": "学校の時間割",
+  "about": "学科、講師、科目を登録し、学期ごとの時間割を作ります。管理者だけが使えます。",
+  "body": [
+    {"type": "text", "value": "今の画面は古い口を呼んでいるので、どれも動いていません。口をつなぎ直すまで、下の画面は開いても中身が出ません。", "tone": "warn"},
+    {
+      "type": "fold",
+      "title": "まだ動かない画面",
+      "body": [
+        {
+          "type": "section",
+          "title": "1. 登録する",
+          "body": [
+            {"type": "link", "label": "学科", "go": "departments"},
+            {"type": "link", "label": "講師", "go": "instructors"},
+            {"type": "link", "label": "学期", "go": "terms"},
+            {"type": "link", "label": "科目", "go": "courses"},
+            {"type": "link", "label": "教室", "go": "rooms"}
+          ]
+        },
+        {
+          "type": "section",
+          "title": "2. 時間割を作る",
+          "body": [
+            {"type": "link", "label": "時間割を見て置く", "go": "timetable"},
+            {"type": "link", "label": "自動で置く", "go": "timetable-auto"},
+            {"type": "link", "label": "時間割を予定にする", "go": "timetable-finish"}
+          ]
+        },
+        {"type": "section", "title": "3. 予定にした後", "body": [{"type": "link", "label": "グループに入れた授業", "go": "class-schedules"}]}
+      ]
+    },
+    {
+      "type": "section",
+      "title": "まとめて持ち出す、取り込む",
+      "body": [
+        {"type": "text", "value": "学科、講師、科目、学期を、1 つの JSON のファイルで出し入れします。ファイルを選ぶ所は宣言に無いので、今の画面に残します。"},
+        {"type": "link", "label": "今の画面を開く", "screen": "/data-management"}
+      ]
+    }
+  ]
+}

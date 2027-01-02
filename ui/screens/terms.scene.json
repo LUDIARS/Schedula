@@ -1,0 +1,8 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "terms",
+  "title": "学期",
+  "needs": [{"part": "term-list", "why": "時間割を作る期間を決めます。"}, {"part": "term-new", "why": "次の学期を用意します。"}],
+  "body": [{"type": "link", "label": "学校の時間割へ戻る", "go": "hub-school"}, {"type": "part", "part": "term-new"}, {"type": "part", "part": "term-list"}]
+}

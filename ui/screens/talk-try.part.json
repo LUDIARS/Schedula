@@ -1,0 +1,35 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "talk-try",
+  "title": "文を読ませて試す所",
+  "words": {"priority": {"low": "低い", "medium": "ふつう", "high": "高い", "critical": "急ぎ"}},
+  "body": [
+    {
+      "type": "form",
+      "fields": [{"name": "text", "label": "読ませる文", "input": "textarea", "required": true, "max": 2000, "hint": "例: @山川 ログインの画面の不具合を、今日中に直してください"}],
+      "submit": {
+        "label": "試す",
+        "op": "talk-try.read",
+        "look": "main",
+        "done": [{"when": {"path": "$result.analysis.shouldCreateTask", "is": true}, "value": "タスクになります。"}, "タスクにはなりません。"],
+        "show": [
+          {
+            "type": "detail",
+            "rows": [
+              {"label": "題名", "value": "{$result.analysis.title}"},
+              {"label": "大事さ", "value": "{$result.analysis.priority|words:priority}"},
+              {"label": "担当の手がかり", "value": "{$result.analysis.assigneeHint|or:なし}"},
+              {"label": "締め切りの手がかり", "value": "{$result.analysis.dueDateHint|date|or:なし}"},
+              {"label": "確かさ (1 が最も確か)", "value": "{$result.analysis.confidence}"}
+            ],
+            "when": {"path": "$result.analysis.shouldCreateTask", "is": true}
+          },
+          {"type": "text", "value": "訳: {$result.analysis.reasoning}"},
+          {"type": "text", "value": "終わった事を表す語があります。元のタスクが「終わった」に変わります。", "tone": "soft", "when": {"path": "$result.analysis.isCompletion", "is": true}}
+        ]
+      }
+    },
+    {"type": "text", "value": "試すだけで、タスクは作りません。", "tone": "soft"}
+  ]
+}

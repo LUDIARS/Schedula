@@ -1,0 +1,29 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "google-state",
+  "title": "Google カレンダーとのつながり",
+  "reads": {"google": {"op": "calendar.google-state"}},
+  "body": [
+    {
+      "type": "section",
+      "title": "Google カレンダー",
+      "body": [
+        {"type": "text", "value": "つながっています。{$reads.google.email}", "tone": "good", "when": {"path": "$reads.google.connected", "is": true}},
+        {"type": "text", "value": "つながっていません。つながなくても、予定は手で入れられます。", "tone": "soft", "when": {"path": "$reads.google.connected", "is": false}},
+        {"type": "link", "label": "今の画面で Google とつなぐ", "screen": "/calendar", "when": {"path": "$reads.google.connected", "is": false}},
+        {
+          "type": "action",
+          "label": "つなぎを外す",
+          "op": "calendar.disconnect-google",
+          "input": {},
+          "look": "danger",
+          "confirm": "Google カレンダー ({$reads.google.email}) とのつなぎを外します。Google の予定がここに出なくなります。もう一度つなぐには、Google の許しが要ります。",
+          "done": "外しました。",
+          "screen": "/calendar",
+          "when": {"path": "$reads.google.connected", "is": true}
+        }
+      ]
+    }
+  ]
+}

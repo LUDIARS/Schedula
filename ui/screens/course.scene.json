@@ -1,0 +1,19 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "course",
+  "title": "科目 1 つ",
+  "needs": [{"part": "course-edit", "why": "受ける学科、講師、コマ数を直します。"}],
+  "state": {"course": ""},
+  "body": [
+    {"type": "link", "label": "科目の一覧へ戻る", "go": "courses"},
+    {"type": "text", "value": "一覧から、科目を 1 つ選んでください。", "tone": "soft", "when": {"path": "$state.course", "empty": true}},
+    {
+      "type": "part",
+      "part": "course-edit",
+      "with": {"course": "{$state.course}"},
+      "on": {"removed": {"go": "courses"}},
+      "when": {"path": "$state.course", "empty": false}
+    }
+  ]
+}

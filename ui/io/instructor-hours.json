@@ -1,0 +1,64 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "instructor-hours",
+ "title": "講師が出られる時限",
+ "address": "#instructor-hours",
+ "menu": false,
+ "own": false,
+ "state": {"instructor":""},
+ "needs": [{"part":"instructor-hours","why":"時間割を作る時に、置いてよい所を決めます。"}],
+ "parts": ["instructor-hours"],
+ "reads": [
+  {
+   "op": "instructor-hours.show",
+   "level": "read",
+   "about": "講師 1 人が授業に出られる曜日と時限",
+   "route": "GET /api/school/m1/instructors/:id/availability",
+   "planned": {"route":"GET /api/school/m1/instructors/:id/availability","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {"id":{"type":"string","required":true,"from":["{$props.instructor}"]}},
+   "output": {
+    "count": {"type":"integer","text":"整数","required":true},
+    "days[].day": {"type":"string","enum":["0","1","2","3","4","5","6"],"text":"`0` `1` `2` `3` `4` `5` `6`","required":true},
+    "days[].periods": {"type":"array","text":"文字の並び","required":true},
+    "name": {"type":"string","text":"文字","required":true}
+   },
+   "empty": [],
+   "errors": {"Forbidden":"この操作をする役割がありません。"},
+   "note": "days は月曜から日曜までの 7 つを必ず返す。今の口は、出られる曜日だけを返し、名前と数は付かない。 部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["instructor-hours"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "instructor-hours.fill",
+   "level": "write",
+   "about": "講師が出られる時限を、1 週間の全部で出られる、または出られないにする",
+   "route": "PUT /api/school/m1/instructors/:id/availability",
+   "planned": {"route":"PUT /api/school/m1/instructors/:id/availability","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {"id":{"type":"string","required":true,"from":["{$props.instructor}"]},"open":{"type":"boolean","required":true,"from":["true","false"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Forbidden":"この操作をする役割がありません。","Authentication required":"ログインしてください。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["instructor-hours"]
+  },
+  {
+   "op": "instructor-hours.save-day",
+   "level": "write",
+   "about": "講師が出られる時限を、1 つの曜日の分だけ決める",
+   "route": "PUT /api/school/m1/instructors/:id/availability",
+   "planned": {"route":"PUT /api/school/m1/instructors/:id/availability","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {
+    "periods": {"type":"array","items":{"type":"string"},"required":true,"from":["入力欄「出られる時限」"]},
+    "id": {"type":"string","required":true,"from":["{$props.instructor}"]},
+    "day": {"type":"string","enum":["0","1","2","3","4","5","6"],"required":true,"from":["{day}"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {"Forbidden":"この操作をする役割がありません。","Authentication required":"ログインしてください。"},
+   "note": "今の口は、1 週間の全部を 1 度に受けて入れ替える。画面の口が、ほかの曜日の分を足して渡す。 部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["instructor-hours"]
+  }
+ ],
+ "links": ["#instructors"]
+}

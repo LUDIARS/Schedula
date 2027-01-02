@@ -1,0 +1,83 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "presence-floors",
+ "title": "WiFi の名前と階の対応",
+ "address": "#presence-floors",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"presence-floor-list","why":"WiFi の名前から、何階にいるかが分かるようにします。"}],
+ "parts": ["presence-floor-list"],
+ "reads": [
+  {
+   "op": "presence-floors.list",
+   "level": "read",
+   "about": "WiFi の名前と、建物と階の対応",
+   "route": "GET /api/cocoiru/floor-map",
+   "planned": {"route":"GET /api/cocoiru/floor-map","why":"部品 (`@ludiars/schedula-module-cocoiru`) の名前は `package.json` にあるが、`src/app.ts` が登録していないので、口が無い。画面 (`frontend/src/pages/CocoiruPage.tsx`) だけが残っている。"},
+   "input": {},
+   "output": {
+    "entries[].buildingLabel": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "entries[].floorLabel": {"type":"string","text":"文字","required":true},
+    "entries[].id": {"type":"string","text":"文字","required":true},
+    "entries[].sortOrder": {"type":"integer","text":"整数","required":true},
+    "entries[].ssidPattern": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["対応はまだありません。"],
+   "errors": {"Authentication required":"ログインしてください。"},
+   "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。",
+   "parts": ["presence-floor-list"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "presence-floors.save",
+   "level": "write",
+   "about": "WiFi の名前と階の対応を直す",
+   "route": "PUT /api/cocoiru/floor-map",
+   "planned": {"route":"PUT /api/cocoiru/floor-map","why":"部品 (`@ludiars/schedula-module-cocoiru`) の名前は `package.json` にあるが、`src/app.ts` が登録していないので、口が無い。画面 (`frontend/src/pages/CocoiruPage.tsx`) だけが残っている。"},
+   "input": {
+    "ssidPattern": {"type":"string","maxLength":64,"required":true,"from":["入力欄「WiFi の名前」"]},
+    "floorLabel": {"type":"string","maxLength":64,"required":true,"from":["入力欄「階」"]},
+    "buildingLabel": {"type":["string","null"],"required":true,"from":["入力欄「建物」"]},
+    "id": {"type":"string","required":true,"from":["{id}"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Forbidden":"この操作をする役割がありません。"},
+   "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。",
+   "parts": ["presence-floor-list"]
+  },
+  {
+   "op": "presence-floors.remove",
+   "level": "write",
+   "about": "WiFi の名前と階の対応を外す",
+   "route": "PUT /api/cocoiru/floor-map",
+   "planned": {"route":"PUT /api/cocoiru/floor-map","why":"部品 (`@ludiars/schedula-module-cocoiru`) の名前は `package.json` にあるが、`src/app.ts` が登録していないので、口が無い。画面 (`frontend/src/pages/CocoiruPage.tsx`) だけが残っている。"},
+   "input": {"id":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Forbidden":"この操作をする役割がありません。"},
+   "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。",
+   "parts": ["presence-floor-list"]
+  },
+  {
+   "op": "presence-floors.add",
+   "level": "write",
+   "about": "WiFi の名前と階の対応を足す",
+   "route": "PUT /api/cocoiru/floor-map",
+   "planned": {"route":"PUT /api/cocoiru/floor-map","why":"部品 (`@ludiars/schedula-module-cocoiru`) の名前は `package.json` にあるが、`src/app.ts` が登録していないので、口が無い。画面 (`frontend/src/pages/CocoiruPage.tsx`) だけが残っている。"},
+   "input": {
+    "ssidPattern": {"type":"string","maxLength":64,"required":true,"from":["入力欄「WiFi の名前」"]},
+    "floorLabel": {"type":"string","maxLength":64,"required":true,"from":["入力欄「階」"]},
+    "buildingLabel": {"type":"string","maxLength":64,"required":false,"from":["入力欄「建物」"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Forbidden":"この操作をする役割がありません。"},
+   "note": "今の画面は、全部の対応を 1 度に送って入れ替える。1 つずつ足す口にする。 形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。",
+   "parts": ["presence-floor-list"]
+  }
+ ],
+ "links": ["#presence"]
+}

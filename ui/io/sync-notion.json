@@ -1,0 +1,128 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "sync-notion",
+ "title": "予定を Notion へ送る",
+ "address": "#sync-notion",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"notion-sync","why":"つながっているかを確かめて、まとめて送ります。"},{"part":"notion-target","why":"どのデータベースに入れるかを決めます。"}],
+ "parts": ["notion-logs","notion-sync","notion-target"],
+ "reads": [
+  {
+   "op": "notion.state",
+   "level": "read",
+   "about": "Notion とつながっているか",
+   "route": "GET /api/integrations/notion/status",
+   "input": {},
+   "output": {"connected":{"type":"boolean","text":"真偽","required":true},"databaseId":{"type":["string","null"],"text":"文字 (空あり)","required":true}},
+   "empty": [],
+   "errors": {"Authentication required":"ログインしてください。"},
+   "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/notion.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["notion-sync","notion-target"]
+  },
+  {
+   "op": "calendar.events",
+   "level": "read",
+   "about": "自分で入れた予定と、くり返しから作られた予定",
+   "route": "GET /api/calendar/personal",
+   "input": {},
+   "output": {"events":{"type":"array","text":"並び","required":true}},
+   "empty": [],
+   "errors": {"Authentication required":"ログインしてください。","予定の取得に失敗しました":"予定を読めませんでした。少し待って、もう一度試してください。"},
+   "note": "day と period は 0 から数える (月曜が 0、9:30 からが 0)。",
+   "parts": ["notion-sync"]
+  },
+  {
+   "op": "notion.databases",
+   "level": "read",
+   "about": "送り先に選べる Notion のデータベース",
+   "route": "GET /api/integrations/notion/databases",
+   "input": {},
+   "output": {"databases[].id":{"type":"string","text":"文字","required":true},"databases[].title":{"type":"string","text":"文字","required":true}},
+   "empty": ["選べるデータベースがありません。Notion の側で、つなぎ先に見せてください。"],
+   "errors": {"Authentication required":"ログインしてください。","Notion未連携":"Notion とつながっていません。","Notion APIエラー":"Notion が答えません。少し待って、もう一度試してください。"},
+   "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/notion.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["notion-target"]
+  },
+  {
+   "op": "notion.logs",
+   "level": "read",
+   "about": "Notion へ送った記録",
+   "route": "GET /api/integrations/notion/sync/logs",
+   "input": {},
+   "output": {
+    "logs[].action": {"type":"string","text":"文字","required":true},
+    "logs[].createdAt": {"type":"string","text":"ISO 8601 の時刻","required":true},
+    "logs[].errorMessage": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "logs[].id": {"type":"string","text":"文字","required":true},
+    "logs[].status": {"type":"string","enum":["success","error"],"text":"`success` `error`","required":true}
+   },
+   "empty": ["まだ送っていません。"],
+   "errors": {"Authentication required":"ログインしてください。"},
+   "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/notion.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["notion-logs"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "notion.send-all",
+   "level": "human",
+   "about": "自分の予定を全部 Notion へ送る",
+   "route": "POST /api/integrations/notion/sync/push-all",
+   "input": {},
+   "confirm": true,
+   "output": {
+    "created": {"type":"integer","text":"整数","required":true},
+    "errors": {"type":"integer","text":"整数","required":true},
+    "total": {"type":"integer","text":"整数","required":true},
+    "updated": {"type":"integer","text":"整数","required":true}
+   },
+   "errors": {"Authentication required":"ログインしてください。","Notion DBが未設定です":"送り先のデータベースを、先に決めてください。"},
+   "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/notion.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["notion-sync"]
+  },
+  {
+   "op": "notion.disconnect",
+   "level": "human",
+   "about": "Notion とのつなぎを外す",
+   "route": "POST /api/integrations/notion/disconnect",
+   "input": {},
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。"},
+   "note": "預けた鍵が消える。 口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/notion.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["notion-sync"]
+  },
+  {
+   "op": "notion.choose",
+   "level": "write",
+   "about": "送り先の Notion のデータベースを決める",
+   "route": "PUT /api/integrations/notion/database",
+   "input": {"databaseId":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": false,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","databaseId is required":"送り先を選んでください。","Notion未連携":"Notion とつながっていません。","指定されたNotionデータベースが見つかりません":"その送り先は見つかりません。Notion の側で、つなぎ先に見せてください。"},
+   "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/notion.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["notion-target"]
+  },
+  {
+   "op": "notion.make",
+   "level": "human",
+   "about": "予定を入れるデータベースを Notion に作る",
+   "route": "POST /api/integrations/notion/database/create",
+   "input": {"parentPageId":{"type":"string","required":true,"from":["入力欄「作る場所のページの ID」"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {
+    "Authentication required": "ログインしてください。",
+    "Notion未連携": "Notion とつながっていません。",
+    "parentPageId (作成先のNotionページID) が必要です": "作る場所のページの ID を入れてください。",
+    "Notion DB作成エラー": "Notion に作れませんでした。ページの ID と、つなぎ先に見せているかを確かめてください。"
+   },
+   "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/notion.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["notion-target"]
+  }
+ ],
+ "links": ["#hub-more","/integrations"]
+}

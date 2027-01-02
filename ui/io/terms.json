@@ -1,0 +1,78 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "terms",
+ "title": "学期",
+ "address": "#terms",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"term-list","why":"時間割を作る期間を決めます。"},{"part":"term-new","why":"次の学期を用意します。"}],
+ "parts": ["term-list","term-new"],
+ "reads": [
+  {
+   "op": "terms.list",
+   "level": "read",
+   "about": "学期の一覧",
+   "route": "GET /api/school/m1/terms",
+   "planned": {"route":"GET /api/school/m1/terms","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {},
+   "output": {
+    "terms[].endDate": {"type":"string","text":"文字","required":true},
+    "terms[].id": {"type":"string","text":"文字","required":true},
+    "terms[].name": {"type":"string","text":"文字","required":true},
+    "terms[].startDate": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["学期はまだありません。"],
+   "errors": {"Forbidden":"この操作をする役割がありません。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["term-list"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "terms.add",
+   "level": "write",
+   "about": "学期を足す",
+   "route": "POST /api/school/m1/terms",
+   "planned": {"route":"POST /api/school/m1/terms","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {"name":{"type":"string","required":true,"from":["入力欄「名前」"]},"startDate":{"type":"string","required":true,"from":["入力欄「始まる日」"]},"endDate":{"type":"string","required":true,"from":["入力欄「終わる日」"]}},
+   "confirm": false,
+   "output": {},
+   "errors": {"Forbidden":"この操作をする役割がありません。","Authentication required":"ログインしてください。","name is required":"名前を入れてください。","startDate and endDate are required":"始まる日と終わる日を入れてください。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["term-new"]
+  },
+  {
+   "op": "terms.save",
+   "level": "write",
+   "about": "学期の名前と期間を直す",
+   "route": "PUT /api/school/m1/terms/:id",
+   "planned": {"route":"PUT /api/school/m1/terms/:id","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {
+    "name": {"type":"string","required":true,"from":["入力欄「名前」"]},
+    "startDate": {"type":"string","required":true,"from":["入力欄「始まる日」"]},
+    "endDate": {"type":"string","required":true,"from":["入力欄「終わる日」"]},
+    "id": {"type":"string","required":true,"from":["{id}"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {"Forbidden":"この操作をする役割がありません。","No fields to update":"変わった所がありません。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["term-list"]
+  },
+  {
+   "op": "terms.remove",
+   "level": "human",
+   "about": "学期と、その時間割の置き方を消す",
+   "route": "DELETE /api/school/m1/terms/:id",
+   "planned": {"route":"DELETE /api/school/m1/terms/:id","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {"id":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Forbidden":"この操作をする役割がありません。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["term-list"]
+  }
+ ],
+ "links": ["#hub-school"]
+}

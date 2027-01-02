@@ -1,0 +1,29 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "today-schedule",
+  "title": "今日の予定",
+  "props": {"month": {"type": "text", "default": ""}},
+  "reads": {"schedule": {"op": "home.schedule", "input": {"month": "{$props.month}"}}},
+  "words": {
+    "source": {"personal": "自分", "plan": "くり返し", "myplan": "週の決まり", "group": "グループ", "google": "Google"},
+    "sourceTone": {"personal": "accent", "plan": "accent", "myplan": "warn", "group": "good", "google": "plain"}
+  },
+  "body": [
+    {
+      "type": "section",
+      "title": "今日の予定",
+      "body": [
+        {
+          "type": "list",
+          "from": "$reads.schedule.today.items",
+          "key": "id",
+          "title": "{time} {title}",
+          "badges": [{"value": "{source|words:source}", "tone": "{source|words:sourceTone}"}],
+          "lines": [{"value": "{groupName}", "when": {"path": "groupName", "empty": false}}],
+          "empty": "今日の予定はありません。"
+        }
+      ]
+    }
+  ]
+}

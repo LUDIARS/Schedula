@@ -1,0 +1,17 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "term-new",
+  "title": "学期を足す所",
+  "body": [
+    {
+      "type": "form",
+      "fields": [
+        {"name": "name", "label": "名前", "input": "text", "required": true, "hint": "例: 2027 年度の前期"},
+        {"name": "startDate", "label": "始まる日", "input": "date", "required": true},
+        {"name": "endDate", "label": "終わる日", "input": "date", "required": true}
+      ],
+      "submit": {"label": "足す", "op": "terms.add", "done": "足しました。"}
+    }
+  ]
+}

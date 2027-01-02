@@ -1,0 +1,21 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "talk-channels",
+  "title": "会話を読み取るチャンネル",
+  "needs": [{"part": "talk-channel-list", "why": "どの会話からタスクを作るかを決めます。"}],
+  "state": {"group": ""},
+  "body": [
+    {
+      "type": "row",
+      "body": [
+        {"type": "link", "label": "グループを選ぶ", "go": "groups"},
+        {"type": "link", "label": "タスク", "go": "talk-tasks", "with": {"group": "{$state.group}"}},
+        {"type": "link", "label": "読み取るチャンネル", "go": "talk-channels", "with": {"group": "{$state.group}"}},
+        {"type": "link", "label": "文で試す", "go": "talk-try", "with": {"group": "{$state.group}"}}
+      ]
+    },
+    {"type": "text", "value": "グループの画面から、「会話から作ったタスク」を開いてください。", "tone": "soft", "when": {"path": "$state.group", "empty": true}},
+    {"type": "part", "part": "talk-channel-list", "with": {"group": "{$state.group}"}, "when": {"path": "$state.group", "empty": false}}
+  ]
+}

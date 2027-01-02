@@ -1,0 +1,31 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "notion-logs",
+  "title": "Notion へ送った記録",
+  "reads": {"logs": {"op": "notion.logs"}},
+  "words": {
+    "action": {"sync_push_create": "1 件を新しく入れた", "sync_push_update": "1 件を書き直した", "sync_push_delete": "1 件を消した", "sync_push_all": "まとめて送った"},
+    "status": {"success": "うまくいった", "error": "失敗した"},
+    "statusTone": {"success": "good", "error": "bad"}
+  },
+  "body": [
+    {
+      "type": "section",
+      "title": "送った記録",
+      "body": [
+        {
+          "type": "list",
+          "from": "$reads.logs.logs",
+          "key": "id",
+          "title": "{action|words:action}",
+          "sort": [{"by": "createdAt", "down": true}],
+          "limit": 20,
+          "empty": "まだ送っていません。",
+          "badges": [{"value": "{status|words:status}", "tone": "{status|words:statusTone}"}],
+          "lines": ["{createdAt|datetime}", {"value": "{errorMessage|truncate:200}", "when": {"path": "errorMessage", "empty": false}, "tone": "bad"}]
+        }
+      ]
+    }
+  ]
+}

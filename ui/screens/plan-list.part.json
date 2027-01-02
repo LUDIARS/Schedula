@@ -1,0 +1,84 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "plan-list",
+  "title": "くり返しの一覧",
+  "reads": {"plans": {"op": "calendar.plans"}},
+  "words": {
+    "period": {
+      "0": "1 限 (9:30–10:30)",
+      "1": "2 限 (10:30–11:30)",
+      "2": "3 限 (11:30–12:30)",
+      "3": "4 限 (12:30–13:30)",
+      "4": "5 限 (13:30–14:30)",
+      "5": "6 限 (14:30–15:30)",
+      "6": "7 限 (15:30–16:30)",
+      "7": "8 限 (16:30–17:30)",
+      "8": "9 限 (17:30–18:30)",
+      "9": "10 限 (18:30–19:30)",
+      "10": "11 限 (19:30–20:30)"
+    },
+    "kind": {"personal": "自分の予定", "event": "学校の行事", "school_event": "学校の行事"}
+  },
+  "body": [
+    {
+      "type": "list",
+      "from": "$reads.plans.plans",
+      "key": "id",
+      "title": "{name}",
+      "empty": "くり返しはありません。作ると、選んだ曜日と時限に予定が入ります。",
+      "badges": [
+        {"value": "使っている", "tone": "good", "when": {"path": "isActive", "is": true}},
+        {"value": "止めてある", "tone": "soft", "when": {"path": "isActive", "is": false}},
+        {"value": "{eventType|words:kind}"}
+      ],
+      "lines": ["{startPeriod|words:period} から {duration} コマ", {"value": "{description}", "when": {"path": "description", "empty": false}}],
+      "body": [
+        {
+          "type": "row",
+          "body": [
+            {"type": "text", "value": "月", "tone": "accent", "when": {"path": "days", "has": "0"}},
+            {"type": "text", "value": "火", "tone": "accent", "when": {"path": "days", "has": "1"}},
+            {"type": "text", "value": "水", "tone": "accent", "when": {"path": "days", "has": "2"}},
+            {"type": "text", "value": "木", "tone": "accent", "when": {"path": "days", "has": "3"}},
+            {"type": "text", "value": "金", "tone": "accent", "when": {"path": "days", "has": "4"}},
+            {"type": "text", "value": "土", "tone": "accent", "when": {"path": "days", "has": "5"}},
+            {"type": "text", "value": "日", "tone": "accent", "when": {"path": "days", "has": "6"}}
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "action",
+              "label": "止める",
+              "op": "calendar.switch-plan",
+              "input": {"id": "{id}", "isActive": false},
+              "confirm": "「{name}」を止めます。ここから作られた予定は、全部消えます。使うに戻すと、また作られます。",
+              "done": "止めました。",
+              "when": {"path": "isActive", "is": true}
+            },
+            {
+              "type": "action",
+              "label": "使う",
+              "op": "calendar.switch-plan",
+              "input": {"id": "{id}", "isActive": true},
+              "done": "{$result.generatedEvents} 件の予定を入れました。",
+              "when": {"path": "isActive", "is": false}
+            },
+            {
+              "type": "action",
+              "label": "消す",
+              "op": "calendar.remove-plan",
+              "input": {"id": "{id}"},
+              "look": "danger",
+              "confirm": "くり返し「{name}」と、ここから作られた予定を全部消します。戻せません。",
+              "done": "消しました。",
+              "screen": "/calendar"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

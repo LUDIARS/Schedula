@@ -1,0 +1,50 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "notion-target",
+  "title": "送り先のデータベースを決める所",
+  "reads": {"bases": {"op": "notion.databases"}, "notion": {"op": "notion.state"}},
+  "body": [
+    {
+      "type": "fold",
+      "title": "送り先を決める、替える",
+      "body": [
+        {
+          "type": "list",
+          "from": "$reads.bases.databases",
+          "key": "id",
+          "title": "{title}",
+          "empty": "選べるデータベースがありません。Notion の側で、つなぎ先に見せてください。",
+          "badges": [{"value": "いまの送り先", "tone": "good", "when": {"path": "id", "is": "{$reads.notion.databaseId}"}}],
+          "body": [
+            {
+              "type": "action",
+              "label": "ここへ送る",
+              "op": "notion.choose",
+              "input": {"databaseId": "{id}"},
+              "done": "送り先にしました。",
+              "when": {"path": "id", "not": "{$reads.notion.databaseId}"}
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "新しく作る",
+          "body": [
+            {
+              "type": "form",
+              "fields": [{"name": "parentPageId", "label": "作る場所のページの ID", "input": "text", "required": true, "hint": "Notion のページの住所の、終わりの 32 文字です。"}],
+              "submit": {
+                "label": "作る",
+                "op": "notion.make",
+                "confirm": "Notion のページ ({$input.parentPageId}) の中に、「Schedula 予定」というデータベースを作ります。",
+                "done": "作りました。送り先になっています。",
+                "screen": "/integrations"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

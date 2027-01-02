@@ -1,0 +1,14 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "presence",
+  "title": "いまの居場所",
+  "about": "「いまここにいる」を、見せたい時だけグループの人に見せます。",
+  "needs": [{"part": "presence-list", "why": "だれがどこにいるかを見て、会いに行きます。"}, {"part": "presence-switch", "why": "見せるかどうかを、自分で決めます。"}],
+  "body": [
+    {"type": "row", "body": [{"type": "link", "label": "ほかの機能へ戻る", "go": "hub-more"}, {"type": "link", "label": "WiFi の名前と階の対応", "go": "presence-floors"}]},
+    {"type": "part", "part": "presence-list"},
+    {"type": "part", "part": "presence-switch"},
+    {"type": "part", "part": "presence-post"}
+  ]
+}

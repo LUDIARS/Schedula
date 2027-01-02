@@ -1,0 +1,43 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "poll-manage-head",
+  "title": "作った人が見るあらまし",
+  "own": true,
+  "props": {"poll": {"type": "text"}},
+  "reads": {"poll": {"op": "polls.manage", "input": {"poll": "{$props.poll}"}}},
+  "words": {"status": {"open": "受付中", "finalized": "決まった", "closed": "締め切り"}},
+  "body": [
+    {"type": "text", "value": "{$reads.poll.event.description}", "when": {"path": "$reads.poll.event.description", "empty": false}},
+    {
+      "type": "detail",
+      "rows": [
+        {"label": "題名", "value": "{$reads.poll.event.title}"},
+        {"label": "様子", "value": "{$reads.poll.event.status|words:status}"},
+        {"label": "作った人", "value": "{$reads.poll.event.creatorName}", "when": {"path": "$reads.poll.event.creatorName", "empty": false}},
+        {"label": "答えの締め切り", "value": "{$reads.poll.event.deadline|datetime|or:決めていない}"},
+        {
+          "label": "決まった日時",
+          "value": "{$reads.poll.event.finalizedStartTime|datetime} から {$reads.poll.event.finalizedEndTime|datetime|or:終わりは決めていない}",
+          "when": {"path": "$reads.poll.event.status", "is": "finalized"}
+        }
+      ],
+      "when": {"path": "$reads.poll", "empty": false}
+    },
+    {
+      "type": "section",
+      "title": "配る住所",
+      "body": [{"type": "text", "value": "{$reads.poll.event.viewUrl}"}, {"type": "text", "value": "この住所を知っている人は、だれでも見て答えられます。", "tone": "soft"}],
+      "when": {"path": "$reads.poll", "empty": false}
+    },
+    {
+      "type": "action",
+      "label": "決めた日を取り消し、また受け付ける",
+      "op": "polls.reopen",
+      "input": {"poll": "{$props.poll}"},
+      "confirm": "「{$reads.poll.event.title}」の、決まった日時 ({$reads.poll.event.finalizedStartTime|datetime}) を取り消し、答えをまた受け付けます。取り消した事は、参加する人に知らせません。",
+      "done": "受け付けを始めました。",
+      "when": {"path": "$reads.poll.event.status", "is": "finalized"}
+    }
+  ]
+}

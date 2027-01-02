@@ -1,0 +1,57 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "settings",
+ "title": "設定",
+ "address": "#settings",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"settings-base","why":"アプリの名前と、ログインの長さを決めます。"},{"part":"group-new","why":"新しいグループを用意します。"}],
+ "parts": ["group-new","settings-base","settings-export"],
+ "reads": [
+  {
+   "op": "settings.show",
+   "level": "read",
+   "about": "Schedula の全体の設定",
+   "route": "GET /api/settings",
+   "planned": {"route":"GET /api/settings","why":"口はあるが、「app.name」のように点の入った名前で返す。宣言の道は点で奥へ進むので、指せない。"},
+   "input": {},
+   "output": {"accessTokenMinutes":{"type":"integer","text":"整数","required":true},"appName":{"type":"string","text":"文字","required":true},"refreshTokenDays":{"type":"integer","text":"整数","required":true}},
+   "empty": [],
+   "errors": {"Forbidden":"この操作をする役割がありません。","設定の取得に失敗しました":"設定を読めませんでした。少し待って、もう一度試してください。"},
+   "note": "画面の口が、app.name、session.refreshTokenDays、session.accessTokenMinutes を、点の無い名前に直して渡せば足りる。",
+   "parts": ["settings-base"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "settings.save",
+   "level": "human",
+   "about": "Schedula の全体の設定を保存する",
+   "route": "PUT /api/settings",
+   "planned": {"route":"PUT /api/settings","why":"読む方と同じで、今の口は点の入った名前で受ける。"},
+   "input": {
+    "appName": {"type":"string","maxLength":200,"required":true,"from":["入力欄「アプリの名前」"]},
+    "refreshTokenDays": {"type":"integer","required":true,"from":["入力欄「ログインしたままにする日数」"]},
+    "accessTokenMinutes": {"type":"integer","required":true,"from":["入力欄「ログインの確かめ直しの間 (分)」"]}
+   },
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Forbidden":"この操作をする役割がありません。","settings オブジェクトが必要です":"送った中身を読めませんでした。もう一度試してください。","設定の保存に失敗しました":"設定を保存できませんでした。少し待って、もう一度試してください。"},
+   "note": "日は 1 から 365、分は 5 から 1440。今のソースでは、ログインの 2 つの値を読んで使う所が無く、保存しても長さは変わらない。",
+   "parts": ["settings-base"]
+  },
+  {
+   "op": "groups.create",
+   "level": "write",
+   "about": "グループを作る。作った人がオーナーになる",
+   "route": "POST /api/groups",
+   "input": {"name":{"type":"string","required":true,"from":["入力欄「名前」"]},"description":{"type":"string","required":false,"from":["入力欄「説明」"]}},
+   "confirm": false,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","name is required":"名前を入れてください。"},
+   "parts": ["group-new"]
+  }
+ ],
+ "links": ["#hub-admin","/api/settings/export"]
+}

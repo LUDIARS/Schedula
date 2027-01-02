@@ -1,0 +1,16 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "poll",
+  "title": "日程調整に答える",
+  "about": "配られた住所から開きます。ログインは要りません。",
+  "needs": [{"part": "poll-tally", "why": "どの日に人が集まりそうかを見ます。"}, {"part": "poll-answer", "why": "自分の都合を伝えます。"}],
+  "state": {"poll": ""},
+  "body": [
+    {"type": "text", "value": "配られた住所から開いてください。", "tone": "soft", "when": {"path": "$state.poll", "empty": true}},
+    {"type": "part", "part": "poll-head", "with": {"poll": "{$state.poll}"}, "when": {"path": "$state.poll", "empty": false}},
+    {"type": "part", "part": "poll-tally", "with": {"poll": "{$state.poll}"}, "when": {"path": "$state.poll", "empty": false}},
+    {"type": "part", "part": "poll-answer", "with": {"poll": "{$state.poll}"}, "when": {"path": "$state.poll", "empty": false}},
+    {"type": "part", "part": "poll-people", "with": {"poll": "{$state.poll}"}, "when": {"path": "$state.poll", "empty": false}}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "poll-decide",
+  "title": "日を決める所",
+  "own": true,
+  "props": {"poll": {"type": "text"}},
+  "reads": {"poll": {"op": "polls.manage", "input": {"poll": "{$props.poll}"}}},
+  "body": [
+    {
+      "type": "section",
+      "title": "候補",
+      "body": [
+        {
+          "type": "list",
+          "from": "$reads.poll.candidates",
+          "key": "id",
+          "title": "{label}",
+          "sort": [{"by": "sortOrder"}],
+          "empty": "候補がありません。",
+          "badges": [{"value": "この日に決まった", "tone": "accent", "when": {"path": "id", "is": "{$reads.poll.event.finalizedCandidateId}"}}],
+          "body": [
+            {
+              "type": "list",
+              "from": "$reads.poll.tally",
+              "key": "candidateId",
+              "title": "○ {ok}　△ {maybe}　× {ng}",
+              "where": {"path": "candidateId", "is": "{$up.id}"},
+              "lines": ["行きやすさ {score} 点"]
+            },
+            {
+              "type": "action",
+              "label": "この日に決める",
+              "op": "polls.decide",
+              "input": {"poll": "{$props.poll}", "candidateId": "{id}"},
+              "look": "main",
+              "confirm": [
+                {
+                  "when": {"path": "$reads.poll.event.discordConfigured", "is": true},
+                  "value": "「{$reads.poll.event.title}」を {label} に決めます。答えの受け付けが終わり、Discord に知らせが出ます。"
+                },
+                "「{$reads.poll.event.title}」を {label} に決めます。答えの受け付けが終わります。Discord の送り先が無いので、知らせは出ません。"
+              ],
+              "done": [{"when": {"path": "$result.discordSent", "is": true}, "value": "決めました。Discord に知らせました。"}, "決めました。Discord への知らせは出ていません。"],
+              "when": {"path": "$reads.poll.event.status", "not": "finalized"}
+            }
+          ]
+        },
+        {"type": "text", "value": "点は、○ を 2、△ を 1 と数えます。", "tone": "soft"}
+      ]
+    }
+  ]
+}

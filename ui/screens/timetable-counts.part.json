@@ -1,0 +1,31 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "timetable-counts",
+  "title": "時間割の進み具合",
+  "props": {"term": {"type": "text"}},
+  "reads": {"table": {"op": "timetable.show", "input": {"term": "{$props.term}"}}},
+  "body": [
+    {
+      "type": "grid",
+      "columns": 3,
+      "body": [
+        {"type": "stat", "label": "置いた科目", "value": "{$reads.table.counts.placed}", "tone": "good"},
+        {
+          "type": "stat",
+          "label": "まだ置いていない科目",
+          "value": "{$reads.table.counts.unplaced}",
+          "tone": [{"when": {"path": "$reads.table.counts.unplaced", "is": 0}, "value": "soft"}, "warn"]
+        },
+        {"type": "stat", "label": "残りのコマ", "value": "{$reads.table.counts.unplacedPeriods}"}
+      ],
+      "when": {"path": "$reads.table", "empty": false}
+    },
+    {
+      "type": "text",
+      "value": "学科 {$reads.table.counts.departments}、講師 {$reads.table.counts.instructors}、科目 {$reads.table.counts.courses}",
+      "tone": "soft",
+      "when": {"path": "$reads.table", "empty": false}
+    }
+  ]
+}

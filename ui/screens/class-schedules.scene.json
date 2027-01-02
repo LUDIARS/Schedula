@@ -1,0 +1,8 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "class-schedules",
+  "title": "グループに入れた授業",
+  "needs": [{"part": "class-schedule-list", "why": "入れ間違えた授業や、終わった学期の分を片付けます。"}],
+  "body": [{"type": "link", "label": "学校の時間割へ戻る", "go": "hub-school"}, {"type": "part", "part": "class-schedule-list"}]
+}

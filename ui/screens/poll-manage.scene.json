@@ -1,0 +1,23 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "poll-manage",
+  "title": "日程調整を管理する",
+  "own": true,
+  "about": "作った人だけが開けます。",
+  "needs": [{"part": "poll-decide", "why": "人の集まる日を選んで、日程を決めます。"}, {"part": "poll-settings", "why": "締め切りと知らせ方を直し、要らなくなれば消します。"}],
+  "state": {"poll": ""},
+  "body": [
+    {"type": "text", "value": "管理用の住所から開いてください。", "tone": "soft", "when": {"path": "$state.poll", "empty": true}},
+    {"type": "part", "part": "poll-manage-head", "with": {"poll": "{$state.poll}"}, "when": {"path": "$state.poll", "empty": false}},
+    {"type": "part", "part": "poll-decide", "with": {"poll": "{$state.poll}"}, "when": {"path": "$state.poll", "empty": false}},
+    {"type": "part", "part": "poll-people", "with": {"poll": "{$state.poll}"}, "when": {"path": "$state.poll", "empty": false}},
+    {
+      "type": "part",
+      "part": "poll-settings",
+      "with": {"poll": "{$state.poll}"},
+      "on": {"removed": {"go": "poll-new"}},
+      "when": {"path": "$state.poll", "empty": false}
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "talk-channel-list",
+  "title": "会話を読み取るチャンネル",
+  "props": {"group": {"type": "text"}},
+  "reads": {"found": {"op": "talk-channels.list", "input": {"group": "{$props.group}"}}},
+  "words": {"platform": {"slack": "Slack", "discord": "Discord"}},
+  "body": [
+    {
+      "type": "list",
+      "from": "$reads.found.monitors",
+      "key": "id",
+      "title": "{channelName}",
+      "empty": "読み取るチャンネルはありません。",
+      "badges": [
+        {"value": "{platform|words:platform}"},
+        {"value": "読み取っている", "tone": "good", "when": {"path": "isActive", "is": true}},
+        {"value": "止めてある", "tone": "soft", "when": {"path": "isActive", "is": false}}
+      ],
+      "lines": ["ID {channelId}"],
+      "body": [
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "action",
+              "label": "止める",
+              "op": "talk-channels.switch",
+              "input": {"group": "{$props.group}", "id": "{id}", "isActive": false},
+              "confirm": "{channelName} の会話を読み取るのを止めます。",
+              "done": "止めました。",
+              "screen": "/machina",
+              "when": {"path": "isActive", "is": true}
+            },
+            {
+              "type": "action",
+              "label": "読み取る",
+              "op": "talk-channels.switch",
+              "input": {"group": "{$props.group}", "id": "{id}", "isActive": true},
+              "confirm": "{channelName} の、みんなの会話を読み取り始めます。",
+              "done": "始めました。",
+              "screen": "/machina",
+              "when": {"path": "isActive", "is": false}
+            },
+            {
+              "type": "action",
+              "label": "外す",
+              "op": "talk-channels.remove",
+              "input": {"group": "{$props.group}", "id": "{id}"},
+              "look": "danger",
+              "confirm": "{channelName} を外します。もう一度読み取るには、足し直します。",
+              "done": "外しました。",
+              "screen": "/machina"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fold",
+      "title": "チャンネルを足す",
+      "body": [
+        {
+          "type": "form",
+          "fields": [
+            {
+              "name": "platform",
+              "label": "どこの",
+              "input": "select",
+              "required": true,
+              "value": "slack",
+              "options": [{"value": "slack", "label": "Slack"}, {"value": "discord", "label": "Discord"}]
+            },
+            {"name": "channelId", "label": "チャンネルの ID", "input": "text", "required": true, "max": 100},
+            {"name": "channelName", "label": "チャンネルの名前", "input": "text", "required": true, "max": 100, "hint": "例: #general"}
+          ],
+          "submit": {
+            "label": "足す",
+            "op": "talk-channels.add",
+            "input": {"group": "{$props.group}"},
+            "confirm": "{$input.channelName} の、みんなの会話を読み取り始めます。",
+            "done": "足しました。",
+            "screen": "/machina"
+          }
+        }
+      ]
+    }
+  ]
+}

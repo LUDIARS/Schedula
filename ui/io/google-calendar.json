@@ -1,0 +1,61 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "google-calendar",
+ "title": "Google カレンダー",
+ "address": "#google-calendar",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"google-state","why":"つながっているかと、どのアカウントかを確かめます。"},{"part":"google-event-list","why":"Google に入っている予定を、ここでも見ます。"}],
+ "parts": ["google-event-list","google-state"],
+ "reads": [
+  {
+   "op": "calendar.google-state",
+   "level": "read",
+   "about": "Google カレンダーとつながっているか",
+   "route": "GET /api/calendar/status",
+   "input": {},
+   "output": {"connected":{"type":"boolean","text":"真偽","required":true},"email":{"type":"string","text":"文字","required":true}},
+   "empty": [],
+   "errors": {"Authentication required":"ログインしてください。","User not found":"その人は見つかりません。"},
+   "parts": ["google-state"]
+  },
+  {
+   "op": "calendar.google-events",
+   "level": "read",
+   "about": "Google カレンダーの、これから 7 日の予定",
+   "route": "GET /api/calendar/events",
+   "input": {},
+   "output": {
+    "events[].end": {"type":"string","text":"文字","required":true},
+    "events[].id": {"type":"string","text":"文字","required":true},
+    "events[].start": {"type":"string","text":"文字","required":true},
+    "events[].title": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["これから 7 日の予定はありません。"],
+   "errors": {
+    "Authentication required": "ログインしてください。",
+    "User not found": "その人は見つかりません。",
+    "Google Calendar not connected": "Google カレンダーとつながっていません。",
+    "Failed to refresh Google token. Please re-authenticate.": "Google の許しが切れています。つなぎ直してください。",
+    "Failed to fetch calendar events": "Google から予定を読めませんでした。少し待って、もう一度試してください。"
+   },
+   "note": "start と end は、終日の予定では日付だけになる。期間は timeMin と timeMax で変えられる。",
+   "parts": ["google-event-list"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "calendar.disconnect-google",
+   "level": "human",
+   "about": "Google カレンダーとのつなぎを外す",
+   "route": "POST /api/calendar/disconnect",
+   "input": {},
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。"},
+   "parts": ["google-state"]
+  }
+ ],
+ "links": ["#calendar","#conflicts","#google-calendar","#plans","#sync-google","/calendar"]
+}

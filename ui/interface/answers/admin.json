@@ -1,0 +1,119 @@
+{
+  "api-clients.list": {
+    "level": "read",
+    "about": "外のアプリに出した鍵",
+    "route": "GET /api/external/clients",
+    "at": "modules/external-api/key-management.ts",
+    "find": "keyManagement.get(\"/\",",
+    "note": "鍵の値は返らない。",
+    "input": {},
+    "output": {
+      "clients": [
+        {
+          "id": "text",
+          "clientId": "text",
+          "name": "text",
+          "scopes": ["=calendar|reminders|schedules"],
+          "isActive": "flag",
+          "lastUsedAt": "iso?",
+          "createdAt": "iso"
+        }
+      ]
+    },
+    "errors": ["Authentication required"]
+  },
+  "api-clients.switch": {
+    "level": "human",
+    "about": "鍵を使えるようにするか、止める",
+    "route": "PUT /api/external/clients/:id",
+    "at": "modules/external-api/key-management.ts",
+    "find": "keyManagement.put(\"/:id\"",
+    "input": {"id": "text", "isActive": "flag"},
+    "output": {
+      "client": {
+        "id": "text",
+        "clientId": "text",
+        "name": "text",
+        "scopes": ["=calendar|reminders|schedules"],
+        "isActive": "flag",
+        "lastUsedAt": "iso?",
+        "createdAt": "iso"
+      }
+    },
+    "errors": ["Authentication required", "API client not found"]
+  },
+  "api-clients.remove": {
+    "level": "human",
+    "about": "鍵を消す",
+    "route": "DELETE /api/external/clients/:id",
+    "at": "modules/external-api/key-management.ts",
+    "find": "keyManagement.delete(\"/:id\"",
+    "input": {"id": "text"},
+    "output": {"message": "text"},
+    "errors": ["Authentication required", "API client not found"]
+  },
+  "api-guide.show": {
+    "level": "read",
+    "about": "外のアプリから使える口の説明",
+    "route": "GET /api/external/docs",
+    "at": "modules/external-api/routes.ts",
+    "note": "答えには、認証の書き方など、ほかの欄もある (`modules/external-api/docs.ts`)。",
+    "input": {},
+    "output": {
+      "title": "text",
+      "description": "text",
+      "modules": {
+        "calendar": {"description": "text", "basePath": "text", "endpoints": [{"method": "text", "path": "text", "description": "text"}]},
+        "reminders": {"description": "text", "basePath": "text", "endpoints": [{"method": "text", "path": "text", "description": "text"}]},
+        "schedules": {"description": "text", "basePath": "text", "endpoints": [{"method": "text", "path": "text", "description": "text"}]}
+      }
+    },
+    "errors": []
+  },
+  "activity.list": {
+    "level": "read",
+    "about": "だれがデータを変えたかの記録",
+    "route": "GET /api/admin/activity-logs",
+    "at": "src/app.ts",
+    "note": "新しい順。200 件まで。1 件を見分ける ID は無い。",
+    "input": {"limit?": "integer"},
+    "output": {"logs": [{"timestamp": "iso", "userId": "text", "userName": "text", "action": "text", "detail": "text"}]},
+    "errors": ["Forbidden"]
+  },
+  "secrets.status": {
+    "level": "read",
+    "about": "鍵の取得元につながっているか",
+    "route": "GET /api/secrets/status",
+    "at": "modules/secrets/routes.ts",
+    "input": {},
+    "output": {"infisicalEnabled": "flag", "ssmEnabled": "flag", "providerType": "=env|infisical|ssm", "cachedSecretCount": "integer"},
+    "errors": ["Forbidden"]
+  },
+  "secrets.list": {
+    "level": "read",
+    "about": "受け取った鍵の名前。値は返らない",
+    "route": "GET /api/secrets/keys",
+    "at": "modules/secrets/routes.ts",
+    "input": {},
+    "output": {"keys": [{"key": "text", "scope": "=shared|personal", "hasValue": "flag"}]},
+    "errors": ["Forbidden"]
+  },
+  "secrets.refresh": {
+    "level": "human",
+    "about": "取得元から鍵を受け取り直す",
+    "route": "POST /api/secrets/refresh",
+    "at": "modules/secrets/routes.ts",
+    "input": {},
+    "output": {"message": "text", "cachedSecretCount": "integer"},
+    "errors": ["Forbidden", "外部シークレットプロバイダーが設定されていません"]
+  },
+  "secrets.remove": {
+    "level": "human",
+    "about": "取得元の鍵を 1 つ消す",
+    "route": "DELETE /api/secrets/:key?scope=",
+    "at": "modules/secrets/routes.ts",
+    "input": {"key": "text", "scope": "=shared|personal"},
+    "output": {"message": "text"},
+    "errors": ["Forbidden", "Infisical が設定されていません", "SSM Parameter Store のシークレット削除は AWS コンソールまたは CLI から行ってください。", "シークレットの削除に失敗しました"]
+  }
+}

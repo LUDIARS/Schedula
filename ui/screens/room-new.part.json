@@ -1,0 +1,24 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "room-new",
+  "title": "教室を足す所",
+  "body": [
+    {
+      "type": "form",
+      "fields": [
+        {"name": "name", "label": "名前", "input": "text", "required": true, "hint": "例: 101 教室"},
+        {"name": "capacity", "label": "入れる人数", "input": "number", "required": true, "value": 30},
+        {
+          "name": "type",
+          "label": "種類",
+          "input": "select",
+          "required": true,
+          "value": "classroom",
+          "options": [{"value": "classroom", "label": "教室"}, {"value": "lab", "label": "実習室"}, {"value": "hall", "label": "ホール"}, {"value": "other", "label": "その他"}]
+        }
+      ],
+      "submit": {"label": "足す", "op": "rooms.add", "done": "足しました。"}
+    }
+  ]
+}

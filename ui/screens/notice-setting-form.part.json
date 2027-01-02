@@ -1,0 +1,61 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "notice-setting-form",
+  "title": "受け取り方を決める所",
+  "body": [
+    {
+      "type": "section",
+      "title": "受け取り方を決める",
+      "body": [
+        {
+          "type": "form",
+          "fields": [
+            {
+              "name": "channel",
+              "label": "届け方",
+              "input": "select",
+              "required": true,
+              "value": "in_app",
+              "options": [{"value": "in_app", "label": "この画面の中"}, {"value": "email", "label": "メール"}, {"value": "push", "label": "端末への知らせ"}]
+            },
+            {
+              "name": "enabledEvents",
+              "label": "知らせる事",
+              "input": "checks",
+              "options": [
+                {"value": "schedule.confirmed", "label": "時間割の確定"},
+                {"value": "schedule.changed", "label": "授業の予定の変更"},
+                {"value": "reservation.created", "label": "予約の作成"},
+                {"value": "reservation.updated", "label": "予約の変更"},
+                {"value": "reservation.cancelled", "label": "予約の取り消し"},
+                {"value": "reservation.reminder", "label": "予約の前の知らせ"},
+                {"value": "sync.conflict", "label": "予定のぶつかり"}
+              ],
+              "value": [
+                "schedule.confirmed",
+                "schedule.changed",
+                "reservation.created",
+                "reservation.updated",
+                "reservation.cancelled",
+                "reservation.reminder",
+                "sync.conflict"
+              ],
+              "blank": []
+            },
+            {"name": "dayBefore", "label": "前の日に知らせる", "input": "checkbox", "value": true, "blank": false},
+            {"name": "dayBeforeTime", "label": "前の日の時刻", "input": "text", "required": true, "max": 5, "value": "18:00", "hint": "18:00 の形で入れます。"},
+            {"name": "morningOf", "label": "その日の朝に知らせる", "input": "checkbox", "value": true, "blank": false},
+            {"name": "morningOfTime", "label": "その日の時刻", "input": "text", "required": true, "max": 5, "value": "08:00"},
+            {"name": "before", "label": "始まる前に知らせる", "input": "checkbox", "value": true, "blank": false},
+            {"name": "beforeMinutes", "label": "何分前か", "input": "number", "required": true, "value": 15, "hint": "5 分から 60 分"},
+            {"name": "quietHoursStart", "label": "知らせない時間の始まり", "input": "text", "required": true, "max": 5, "value": "22:00"},
+            {"name": "quietHoursEnd", "label": "知らせない時間の終わり", "input": "text", "required": true, "max": 5, "value": "07:00"}
+          ],
+          "submit": {"label": "保存する", "op": "notice-settings.save", "done": "保存しました。"}
+        },
+        {"type": "text", "value": "同じ届け方の前の決まりは、この中身に置き換わります。", "tone": "soft"}
+      ]
+    }
+  ]
+}

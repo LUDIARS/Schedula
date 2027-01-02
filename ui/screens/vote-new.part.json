@@ -1,0 +1,33 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "vote-new",
+  "title": "日程調整を作る所",
+  "emits": {"made": ["id"]},
+  "body": [
+    {
+      "type": "form",
+      "fields": [
+        {"name": "title", "label": "題名", "input": "text", "required": true, "max": 200, "hint": "例: 第 3 回の定例"},
+        {"name": "deadline", "label": "答えの締め切り", "input": "datetime"},
+        {"name": "description", "label": "説明", "input": "textarea", "max": 2000},
+        {
+          "name": "candidates",
+          "label": "候補",
+          "input": "textarea",
+          "required": true,
+          "max": 6000,
+          "hint": "1 行に 1 つ書きます。例: 月 1限、3/20(木) 10:30〜11:30。曜日と時限か時刻を書くと、自動で答えられます。"
+        }
+      ],
+      "submit": {
+        "label": "作る",
+        "op": "votes.create",
+        "look": "main",
+        "confirm": "「{$input.title}」を作ります。登録している全員の一覧に出ます。",
+        "done": "作りました。",
+        "emit": {"event": "made", "with": {"id": "{$result.id}"}}
+      }
+    }
+  ]
+}

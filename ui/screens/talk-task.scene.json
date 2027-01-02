@@ -1,0 +1,19 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "talk-task",
+  "title": "会話から作ったタスク 1 つ",
+  "needs": [{"part": "talk-task-view", "why": "もとの文を読んで、何を頼まれたかを確かめます。"}],
+  "state": {"group": "", "task": ""},
+  "body": [
+    {"type": "link", "label": "一覧へ戻る", "go": "talk-tasks", "with": {"group": "{$state.group}"}},
+    {"type": "text", "value": "一覧から、タスクを 1 つ選んでください。", "tone": "soft", "when": {"path": "$state.task", "empty": true}},
+    {
+      "type": "part",
+      "part": "talk-task-view",
+      "with": {"group": "{$state.group}", "task": "{$state.task}"},
+      "on": {"removed": {"go": "talk-tasks", "with": {"group": "{$state.group}"}}},
+      "when": [{"path": "$state.task", "empty": false}, {"path": "$state.group", "empty": false}]
+    }
+  ]
+}

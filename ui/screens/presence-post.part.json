@@ -1,0 +1,50 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "presence-post",
+  "title": "居場所を出す所",
+  "reads": {"choice": {"op": "presence.choice"}},
+  "body": [
+    {
+      "type": "section",
+      "title": "いまの居場所を出す",
+      "body": [
+        {
+          "type": "form",
+          "fields": [
+            {
+              "name": "source",
+              "label": "決め方",
+              "input": "select",
+              "required": true,
+              "value": "manual",
+              "options": [{"value": "manual", "label": "自分で入れる"}, {"value": "wifi", "label": "つないでいる WiFi の名前から"}]
+            },
+            {"name": "ssid", "label": "WiFi の名前", "input": "text", "required": true, "max": 64, "when": {"path": "$input.source", "is": "wifi"}},
+            {"name": "buildingLabel", "label": "建物", "input": "text", "max": 64, "hint": "例: 本館", "when": {"path": "$input.source", "is": "manual"}},
+            {
+              "name": "floorLabel",
+              "label": "階",
+              "input": "text",
+              "required": true,
+              "max": 64,
+              "hint": "例: 3F",
+              "when": {"path": "$input.source", "is": "manual"}
+            },
+            {"name": "comment", "label": "ひとこと", "input": "text", "max": 280},
+            {"name": "minutes", "label": "見せる長さ (分)", "input": "number", "required": true, "value": "{$reads.choice.defaultMinutes}", "hint": "1 分から 720 分"}
+          ],
+          "submit": {
+            "label": "出す",
+            "op": "presence.post",
+            "look": "main",
+            "confirm": "自分の居場所 ({$input.floorLabel??$input.ssid}) を、同じグループの人に {$input.minutes} 分だけ見せます。",
+            "done": "{$result.expiresAt|time} まで見せます。",
+            "screen": "/cocoiru"
+          }
+        }
+      ],
+      "when": {"path": "$reads.choice.optIn", "is": true}
+    }
+  ]
+}

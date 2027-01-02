@@ -1,0 +1,42 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "conflict-notice",
+  "title": "重なりの知らせ",
+  "emits": {"open": []},
+  "reads": {"found": {"op": "calendar.conflicts"}},
+  "words": {
+    "day": {"0": "月", "1": "火", "2": "水", "3": "木", "4": "金", "5": "土", "6": "日"},
+    "period": {
+      "0": "1 限 (9:30–10:30)",
+      "1": "2 限 (10:30–11:30)",
+      "2": "3 限 (11:30–12:30)",
+      "3": "4 限 (12:30–13:30)",
+      "4": "5 限 (13:30–14:30)",
+      "5": "6 限 (14:30–15:30)",
+      "6": "7 限 (15:30–16:30)",
+      "7": "8 限 (16:30–17:30)",
+      "8": "9 限 (17:30–18:30)",
+      "9": "10 限 (18:30–19:30)",
+      "10": "11 限 (19:30–20:30)"
+    }
+  },
+  "body": [
+    {
+      "type": "section",
+      "title": "重なっている予定 {$reads.found.conflicts|count} 件",
+      "body": [
+        {
+          "type": "list",
+          "from": "$reads.found.conflicts",
+          "key": "day",
+          "title": "{day|words:day}曜 {period|words:period}",
+          "limit": 5,
+          "body": [{"type": "list", "from": "items", "key": "title", "title": "{title}", "lines": ["{source}"]}]
+        },
+        {"type": "link", "label": "全部見る", "emit": {"event": "open", "with": {}}}
+      ],
+      "when": {"path": "$reads.found.conflicts", "empty": false}
+    }
+  ]
+}

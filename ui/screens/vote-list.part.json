@@ -1,0 +1,25 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "vote-list",
+  "title": "日程調整の一覧",
+  "emits": {"open": ["id"]},
+  "reads": {"votes": {"op": "votes.list"}},
+  "state": {"status": "open"},
+  "words": {"status": {"open": "受付中", "closed": "締め切り"}, "statusTone": {"open": "good", "closed": "soft"}},
+  "body": [
+    {"type": "filter", "state": "status", "label": "様子", "all": "すべて", "options": [{"value": "open", "label": "受付中"}, {"value": "closed", "label": "締め切り"}]},
+    {
+      "type": "list",
+      "from": "$reads.votes.events",
+      "key": "id",
+      "title": "{title}",
+      "where": {"path": "status", "is": "{$state.status}"},
+      "sort": [{"by": "createdAt", "down": true}],
+      "empty": "日程調整はありません。",
+      "badges": [{"value": "{status|words:status}", "tone": "{status|words:statusTone}"}],
+      "lines": ["候補 {candidates|count} 件", {"value": "答えの締め切り {deadline|datetime}", "when": {"path": "deadline", "empty": false}}],
+      "body": [{"type": "link", "label": "開く", "emit": {"event": "open", "with": {"id": "{id}"}}}]
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "calendar.events": {
+    "level": "read",
+    "about": "自分で入れた予定と、くり返しから作られた予定",
+    "route": "GET /api/calendar/personal",
+    "at": "modules/calendar/routes.ts",
+    "note": "day と period は 0 から数える (月曜が 0、9:30 からが 0)。",
+    "input": {},
+    "output": {
+      "events": [
+        {
+          "id": "text",
+          "userId": "text",
+          "title": "text",
+          "description": "text?",
+          "day": "integer",
+          "period": "integer",
+          "duration": "integer",
+          "startTime": "text?",
+          "endTime": "text?",
+          "eventType": "text",
+          "planId": "text?",
+          "isPrivate": "flag",
+          "googleCalendarEventId": "text?",
+          "notionPageId": "text?",
+          "createdAt": "iso",
+          "updatedAt": "iso"
+        }
+      ]
+    },
+    "errors": ["Authentication required", "予定の取得に失敗しました"]
+  },
+  "calendar.add-event": {
+    "level": "write",
+    "about": "予定を 1 つ入れる",
+    "route": "POST /api/calendar/personal",
+    "at": "modules/calendar/routes.ts",
+    "note": "day と period は 0 から数える (月曜が 0、9:30 からが 0)。今の口は数で受けるが、画面の選ぶ欄は文字を返すので、画面の口が数に直して渡す。",
+    "input": {"title": "text", "day": "=0|1|2|3|4|5|6", "period": "=0|1|2|3|4|5|6|7|8|9|10", "eventType": "=personal|event", "isPrivate": "flag"},
+    "output": {
+      "event": {
+        "id": "text",
+        "userId": "text",
+        "title": "text",
+        "description": "text?",
+        "day": "integer",
+        "period": "integer",
+        "duration": "integer",
+        "startTime": "text?",
+        "endTime": "text?",
+        "eventType": "text",
+        "planId": "text?",
+        "isPrivate": "flag",
+        "googleCalendarEventId": "text?",
+        "notionPageId": "text?",
+        "createdAt": "iso",
+        "updatedAt": "iso"
+      }
+    },
+    "errors": ["Authentication required", "title, day, period are required", "day must be 0-6", "period must be 0-10", "このスロットには既に予定があります"]
+  },
+  "calendar.remove-event": {
+    "level": "human",
+    "about": "予定を 1 つ消す",
+    "route": "DELETE /api/calendar/personal/:id",
+    "at": "modules/calendar/routes.ts",
+    "input": {"id": "text"},
+    "output": {"message": "text"},
+    "errors": ["Authentication required", "Event not found"]
+  },
+  "calendar.plans": {
+    "level": "read",
+    "about": "くり返しの決まり",
+    "route": "GET /api/calendar/plans",
+    "at": "modules/calendar/routes.ts",
+    "input": {},
+    "output": {
+      "plans": [
+        {
+          "id": "text",
+          "userId": "text",
+          "name": "text",
+          "description": "text?",
+          "days": ["integer"],
+          "startPeriod": "integer",
+          "duration": "integer",
+          "eventType": "text",
+          "isPrivate": "flag",
+          "isActive": "flag",
+          "createdAt": "iso",
+          "updatedAt": "iso"
+        }
+      ]
+    },
+    "errors": ["Authentication required"]
+  },
+  "calendar.add-plan": {
+    "level": "write",
+    "about": "くり返しを作り、予定を入れる",
+    "route": "POST /api/calendar/plans",
+    "at": "modules/calendar/routes.ts",
+    "note": "今の口は days、startPeriod、duration を数で受ける。画面の選ぶ欄は文字を返すので、画面の口が数に直して渡す。もう予定がある所は飛ばす。",
+    "input": {"name": "text", "days": ["text"], "startPeriod": "=0|1|2|3|4|5|6|7|8|9|10", "duration": "=1|2|3|4", "eventType": "=personal|event", "isPrivate": "flag"},
+    "output": {
+      "plan": {
+        "id": "text",
+        "userId": "text",
+        "name": "text",
+        "description": "text?",
+        "days": ["integer"],
+        "startPeriod": "integer",
+        "duration": "integer",
+        "eventType": "text",
+        "isPrivate": "flag",
+        "isActive": "flag",
+        "createdAt": "iso",
+        "updatedAt": "iso"
+      },
+      "generatedEvents": "integer"
+    },
+    "errors": ["Authentication required", "name, days, startPeriod are required", "days must contain values 0-6", "startPeriod must be 0-10"]
+  },
+  "calendar.switch-plan": {
+    "level": "write",
+    "about": "くり返しを使うか、止める",
+    "route": "PUT /api/calendar/plans/:id",
+    "at": "modules/calendar/routes.ts",
+    "note": "止めると、ここから作られた予定が消える。使うに戻すと作り直す。",
+    "input": {"id": "text", "isActive": "flag"},
+    "output": {
+      "plan": {
+        "id": "text",
+        "userId": "text",
+        "name": "text",
+        "description": "text?",
+        "days": ["integer"],
+        "startPeriod": "integer",
+        "duration": "integer",
+        "eventType": "text",
+        "isPrivate": "flag",
+        "isActive": "flag",
+        "createdAt": "iso",
+        "updatedAt": "iso"
+      },
+      "generatedEvents": "integer"
+    },
+    "errors": ["Authentication required", "Plan not found"]
+  },
+  "calendar.remove-plan": {
+    "level": "human",
+    "about": "くり返しと、そこから作られた予定を消す",
+    "route": "DELETE /api/calendar/plans/:id",
+    "at": "modules/calendar/routes.ts",
+    "input": {"id": "text"},
+    "output": {"message": "text"},
+    "errors": ["Authentication required", "Plan not found"]
+  },
+  "calendar.conflicts": {
+    "level": "read",
+    "about": "自分の予定とグループの予定が重なっている所",
+    "route": "GET /api/calendar/conflicts",
+    "at": "modules/calendar/routes.ts",
+    "note": "中で失敗した時も、空の並びが返る。",
+    "input": {},
+    "output": {"conflicts": [{"day": "integer", "period": "integer", "items": [{"type": "=personal|group", "title": "text", "source": "text"}]}]},
+    "errors": ["Authentication required"]
+  },
+  "calendar.google-state": {
+    "level": "read",
+    "about": "Google カレンダーとつながっているか",
+    "route": "GET /api/calendar/status",
+    "at": "modules/calendar/routes.ts",
+    "input": {},
+    "output": {"connected": "flag", "email": "text", "hasGoogleAuth": "flag", "googleScopes": ["text"], "hasCalendarScope": "flag"},
+    "errors": ["Authentication required", "User not found"]
+  },
+  "calendar.google-events": {
+    "level": "read",
+    "about": "Google カレンダーの、これから 7 日の予定",
+    "route": "GET /api/calendar/events",
+    "at": "modules/calendar/routes.ts",
+    "note": "start と end は、終日の予定では日付だけになる。期間は timeMin と timeMax で変えられる。",
+    "input": {},
+    "output": {
+      "events": [{"id": "text", "title": "text", "description": "text", "start": "text", "end": "text", "status": "text", "source": "text"}],
+      "connected": "flag"
+    },
+    "errors": [
+      "Authentication required",
+      "User not found",
+      "Google Calendar not connected",
+      "Failed to refresh Google token. Please re-authenticate.",
+      "Failed to fetch calendar events"
+    ]
+  },
+  "calendar.disconnect-google": {
+    "level": "human",
+    "about": "Google カレンダーとのつなぎを外す",
+    "route": "POST /api/calendar/disconnect",
+    "at": "modules/calendar/routes.ts",
+    "input": {},
+    "output": {"message": "text"},
+    "errors": ["Authentication required"]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "instructors",
+  "title": "講師",
+  "needs": [{"part": "instructor-list", "why": "授業を受け持つ人をそろえます。"}, {"part": "instructor-new", "why": "新しい講師を足します。"}],
+  "body": [
+    {"type": "link", "label": "学校の時間割へ戻る", "go": "hub-school"},
+    {"type": "part", "part": "instructor-new"},
+    {"type": "part", "part": "instructor-list", "on": {"open": {"go": "instructor-hours", "with": {"instructor": "{$event.id}"}}}}
+  ]
+}

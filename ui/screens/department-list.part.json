@@ -1,0 +1,39 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "department-list",
+  "title": "学科の一覧",
+  "reads": {"found": {"op": "departments.list"}},
+  "body": [
+    {
+      "type": "list",
+      "from": "$reads.found.departments",
+      "key": "id",
+      "title": "{name}",
+      "empty": "学科はまだありません。",
+      "body": [
+        {
+          "type": "fold",
+          "title": "直す、消す",
+          "body": [
+            {
+              "type": "form",
+              "fields": [{"name": "name", "label": "名前", "input": "text", "required": true, "value": "{name}"}],
+              "submit": {"label": "保存する", "op": "departments.rename", "input": {"id": "{id}"}, "done": "保存しました。"}
+            },
+            {
+              "type": "action",
+              "label": "消す",
+              "op": "departments.remove",
+              "input": {"id": "{id}"},
+              "look": "danger",
+              "confirm": "学科「{name}」を消します。戻せません。この学科を使っている科目は残るので、先に科目を直してください。",
+              "done": "消しました。",
+              "screen": "/schema-management"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

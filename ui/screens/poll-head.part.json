@@ -1,0 +1,27 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "poll-head",
+  "title": "日程調整のあらまし",
+  "props": {"poll": {"type": "text"}},
+  "reads": {"poll": {"op": "polls.show", "input": {"poll": "{$props.poll}"}}},
+  "words": {"status": {"open": "受付中", "finalized": "決まった", "closed": "締め切り"}},
+  "body": [
+    {"type": "text", "value": "{$reads.poll.event.description}", "when": {"path": "$reads.poll.event.description", "empty": false}},
+    {
+      "type": "detail",
+      "rows": [
+        {"label": "題名", "value": "{$reads.poll.event.title}"},
+        {"label": "様子", "value": "{$reads.poll.event.status|words:status}"},
+        {"label": "作った人", "value": "{$reads.poll.event.creatorName}", "when": {"path": "$reads.poll.event.creatorName", "empty": false}},
+        {"label": "答えの締め切り", "value": "{$reads.poll.event.deadline|datetime|or:決めていない}"},
+        {
+          "label": "決まった日時",
+          "value": "{$reads.poll.event.finalizedStartTime|datetime} から {$reads.poll.event.finalizedEndTime|datetime|or:終わりは決めていない}",
+          "when": {"path": "$reads.poll.event.status", "is": "finalized"}
+        }
+      ],
+      "when": {"path": "$reads.poll", "empty": false}
+    }
+  ]
+}

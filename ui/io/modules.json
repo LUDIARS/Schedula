@@ -1,0 +1,63 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "modules",
+ "title": "メニューに出す画面",
+ "address": "#modules",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"menu-items","why":"使わない画面を隠して、メニューを短くします。"}],
+ "parts": ["menu-items"],
+ "reads": [
+  {
+   "op": "menu.list",
+   "level": "read",
+   "about": "メニューに出す画面の一覧と、出しているか",
+   "route": "GET /api/menu",
+   "planned": {"route":"GET /api/menu","why":"今はブラウザの中 (localStorage) だけで持ち、口が無い (`frontend/src/pages/ModuleManagementPage.tsx`)。"},
+   "input": {},
+   "output": {
+    "canSwitch": {"type":"boolean","text":"真偽","required":true},
+    "items[].category": {"type":"string","enum":["event","task","other"],"text":"`event` `task` `other`","required":true},
+    "items[].fixed": {"type":"boolean","text":"真偽","required":true},
+    "items[].group": {"type":"string","text":"文字","required":true},
+    "items[].id": {"type":"string","text":"文字","required":true},
+    "items[].shown": {"type":"boolean","text":"真偽","required":true},
+    "items[].size": {"type":"any","text":"形の決まらない値","required":false},
+    "items[].title": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["この分類の画面はありません。"],
+   "errors": {"Authentication required":"ログインしてください。"},
+   "note": "fixed は、隠せない画面。",
+   "parts": ["menu-items"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "menu.switch",
+   "level": "write",
+   "about": "画面をメニューに出すか、隠す",
+   "route": "PUT /api/menu/:id",
+   "planned": {"route":"PUT /api/menu/:id","why":"今はブラウザの中だけで持ち、口が無い。"},
+   "input": {"id":{"type":"string","required":true,"from":["{id}"]},"shown":{"type":"boolean","required":true,"from":["false","true"]}},
+   "confirm": false,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Forbidden":"この操作をする役割がありません。"},
+   "note": "今の画面では、そのブラウザだけが変わる。口を作る時に、全員の物にするか、自分だけの物にするかを決める。",
+   "parts": ["menu-items"]
+  },
+  {
+   "op": "menu.switch-group",
+   "level": "write",
+   "about": "1 つのまとまりの画面を、まとめて出すか、隠す",
+   "route": "PUT /api/menu/groups/:group",
+   "planned": {"route":"PUT /api/menu/groups/:group","why":"今はブラウザの中だけで持ち、口が無い。"},
+   "input": {"group":{"type":"string","required":true,"from":["{group}"]},"shown":{"type":"boolean","required":true,"from":["false","true"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Forbidden":"この操作をする役割がありません。"},
+   "parts": ["menu-items"]
+  }
+ ],
+ "links": ["#hub-admin"]
+}

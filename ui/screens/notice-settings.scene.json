@@ -1,0 +1,20 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "notice-settings",
+  "title": "通知の受け取り方",
+  "needs": [{"part": "notice-setting-list", "why": "どこへ、いつ知らせが来るかを確かめます。"}, {"part": "notice-setting-form", "why": "要らない知らせと、夜中の知らせを止めます。"}],
+  "body": [
+    {
+      "type": "row",
+      "body": [
+        {"type": "link", "label": "届いた通知", "go": "notices"},
+        {"type": "link", "label": "受け取り方", "go": "notice-settings"},
+        {"type": "link", "label": "通知を送る先", "go": "webhooks"},
+        {"type": "link", "label": "通知の文のひな型", "go": "notice-templates"}
+      ]
+    },
+    {"type": "part", "part": "notice-setting-list"},
+    {"type": "part", "part": "notice-setting-form"}
+  ]
+}

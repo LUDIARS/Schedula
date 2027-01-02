@@ -1,0 +1,79 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "talk-channels",
+ "title": "会話を読み取るチャンネル",
+ "address": "#talk-channels",
+ "menu": false,
+ "own": false,
+ "state": {"group":""},
+ "needs": [{"part":"talk-channel-list","why":"どの会話からタスクを作るかを決めます。"}],
+ "parts": ["talk-channel-list"],
+ "reads": [
+  {
+   "op": "talk-channels.list",
+   "level": "read",
+   "about": "会話を読み取るチャンネル",
+   "route": "GET /api/machina/groups/:groupId/monitors",
+   "planned": {"route":"GET /api/machina/groups/:groupId/monitors","why":"会話からタスクを作る機能は、別のサービスへ移り、サーバの側は消した (`CLAUDE.md`)。画面 (`frontend/src/pages/MachinaPage.tsx`) と表だけが残っていて、口が無い。"},
+   "input": {"group":{"type":"string","required":true,"from":["{$props.group}"]}},
+   "output": {
+    "monitors[].channelId": {"type":"string","text":"文字","required":true},
+    "monitors[].channelName": {"type":"string","text":"文字","required":true},
+    "monitors[].id": {"type":"string","text":"文字","required":true},
+    "monitors[].isActive": {"type":"boolean","text":"真偽","required":true},
+    "monitors[].platform": {"type":"string","enum":["slack","discord"],"text":"`slack` `discord`","required":true}
+   },
+   "empty": ["読み取るチャンネルはありません。"],
+   "errors": {"Authentication required":"ログインしてください。","Not a member":"このグループに入っていません。"},
+   "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。作り直す前に、この画面をこのサービスに残すかを決める。",
+   "parts": ["talk-channel-list"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "talk-channels.switch",
+   "level": "human",
+   "about": "会話の読み取りを始めるか、止める",
+   "route": "PUT /api/machina/groups/:groupId/monitors/:monitorId",
+   "planned": {"route":"PUT /api/machina/groups/:groupId/monitors/:monitorId","why":"会話からタスクを作る機能は、別のサービスへ移り、サーバの側は消した (`CLAUDE.md`)。画面 (`frontend/src/pages/MachinaPage.tsx`) と表だけが残っていて、口が無い。"},
+   "input": {"group":{"type":"string","required":true,"from":["{$props.group}"]},"id":{"type":"string","required":true,"from":["{id}"]},"isActive":{"type":"boolean","required":true,"from":["false","true"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Not a member":"このグループに入っていません。"},
+   "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。作り直す前に、この画面をこのサービスに残すかを決める。",
+   "parts": ["talk-channel-list"]
+  },
+  {
+   "op": "talk-channels.remove",
+   "level": "human",
+   "about": "チャンネルを外す",
+   "route": "DELETE /api/machina/groups/:groupId/monitors/:monitorId",
+   "planned": {"route":"DELETE /api/machina/groups/:groupId/monitors/:monitorId","why":"会話からタスクを作る機能は、別のサービスへ移り、サーバの側は消した (`CLAUDE.md`)。画面 (`frontend/src/pages/MachinaPage.tsx`) と表だけが残っていて、口が無い。"},
+   "input": {"group":{"type":"string","required":true,"from":["{$props.group}"]},"id":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Not a member":"このグループに入っていません。"},
+   "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。作り直す前に、この画面をこのサービスに残すかを決める。",
+   "parts": ["talk-channel-list"]
+  },
+  {
+   "op": "talk-channels.add",
+   "level": "human",
+   "about": "チャンネルの会話を読み取り始める",
+   "route": "POST /api/machina/groups/:groupId/monitors",
+   "planned": {"route":"POST /api/machina/groups/:groupId/monitors","why":"会話からタスクを作る機能は、別のサービスへ移り、サーバの側は消した (`CLAUDE.md`)。画面 (`frontend/src/pages/MachinaPage.tsx`) と表だけが残っていて、口が無い。"},
+   "input": {
+    "platform": {"type":"string","enum":["slack","discord"],"required":true,"from":["入力欄「どこの」"]},
+    "channelId": {"type":"string","maxLength":100,"required":true,"from":["入力欄「チャンネルの ID」"]},
+    "channelName": {"type":"string","maxLength":100,"required":true,"from":["入力欄「チャンネルの名前」"]},
+    "group": {"type":"string","required":true,"from":["{$props.group}"]}
+   },
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Not a member":"このグループに入っていません。"},
+   "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。作り直す前に、この画面をこのサービスに残すかを決める。",
+   "parts": ["talk-channel-list"]
+  }
+ ],
+ "links": ["#groups","#talk-channels","#talk-tasks","#talk-try"]
+}

@@ -1,0 +1,110 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "talk-task-view",
+  "title": "タスク 1 つ",
+  "props": {"group": {"type": "text"}, "task": {"type": "text"}},
+  "emits": {"removed": []},
+  "reads": {"task": {"op": "talk-tasks.show", "input": {"group": "{$props.group}", "id": "{$props.task}"}}},
+  "words": {
+    "status": {"pending": "まだ", "in_progress": "進めている", "done": "終わった", "cancelled": "やめた"},
+    "statusTone": {"pending": "soft", "in_progress": "accent", "done": "good", "cancelled": "soft"},
+    "priority": {"low": "低い", "medium": "ふつう", "high": "高い", "critical": "急ぎ"},
+    "priorityTone": {"low": "soft", "medium": "plain", "high": "warn", "critical": "bad"},
+    "source": {"auto": "会話から自動で", "command": "コマンドで", "manual": "手で"},
+    "action": {"created": "作った", "updated": "直した", "status_changed": "進み具合を変えた", "completed": "終わりにした"}
+  },
+  "body": [
+    {
+      "type": "section",
+      "title": "{$reads.task.task.title}",
+      "body": [
+        {"type": "text", "value": "{$reads.task.task.description}", "when": {"path": "$reads.task.task.description", "empty": false}},
+        {
+          "type": "detail",
+          "rows": [
+            {"label": "進み具合", "value": "{$reads.task.task.status|words:status}"},
+            {"label": "大事さ", "value": "{$reads.task.task.priority|words:priority}"},
+            {"label": "担当", "value": "{$reads.task.task.assigneeName|or:まだ決めていない}"},
+            {"label": "締め切り", "value": "{$reads.task.task.dueDate|date|or:決めていない}"},
+            {"label": "作られ方", "value": "{$reads.task.task.source|words:source} {$reads.task.task.sourcePlatform}"},
+            {"label": "確かさ", "value": "{$reads.task.task.confidence}%"},
+            {"label": "外のタスク", "value": "{$reads.task.task.pmTaskId}", "when": {"path": "$reads.task.task.relayedToPm", "is": true}}
+          ]
+        },
+        {"type": "text", "value": "これが遅れると、全体が遅れます。", "tone": "warn", "when": {"path": "$reads.task.task.isCriticalPath", "is": true}},
+        {
+          "type": "section",
+          "title": "もとの文",
+          "body": [{"type": "text", "value": "{$reads.task.task.sourceText}"}],
+          "when": {"path": "$reads.task.task.sourceText", "empty": false}
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "action",
+              "label": "「まだ」にする",
+              "op": "talk-tasks.set-status",
+              "input": {"group": "{$props.group}", "id": "{$props.task}", "status": "pending"},
+              "done": "変えました。",
+              "when": {"path": "$reads.task.task.status", "not": "pending"}
+            },
+            {
+              "type": "action",
+              "label": "「進めている」にする",
+              "op": "talk-tasks.set-status",
+              "input": {"group": "{$props.group}", "id": "{$props.task}", "status": "in_progress"},
+              "done": "変えました。",
+              "when": {"path": "$reads.task.task.status", "not": "in_progress"}
+            },
+            {
+              "type": "action",
+              "label": "「終わった」にする",
+              "op": "talk-tasks.set-status",
+              "input": {"group": "{$props.group}", "id": "{$props.task}", "status": "done"},
+              "done": "変えました。",
+              "when": {"path": "$reads.task.task.status", "not": "done"}
+            },
+            {
+              "type": "action",
+              "label": "「やめた」にする",
+              "op": "talk-tasks.set-status",
+              "input": {"group": "{$props.group}", "id": "{$props.task}", "status": "cancelled"},
+              "done": "変えました。",
+              "when": {"path": "$reads.task.task.status", "not": "cancelled"}
+            }
+          ]
+        },
+        {
+          "type": "action",
+          "label": "消す",
+          "op": "talk-tasks.remove",
+          "input": {"group": "{$props.group}", "id": "{$props.task}"},
+          "look": "danger",
+          "confirm": "タスク「{$reads.task.task.title}」を消します。戻せません。",
+          "done": "消しました。",
+          "screen": "/machina",
+          "emit": {"event": "removed"}
+        }
+      ],
+      "when": {"path": "$reads.task", "empty": false}
+    },
+    {
+      "type": "section",
+      "title": "変わった記録",
+      "body": [
+        {
+          "type": "list",
+          "from": "$reads.task.logs",
+          "key": "id",
+          "title": "{action|words:action}",
+          "limit": 10,
+          "empty": "まだ変わっていません。",
+          "lines": [{"value": "{reason}", "when": {"path": "reason", "empty": false}}, "{createdAt|datetime}、{performedBy}"]
+        }
+      ],
+      "when": {"path": "$reads.task", "empty": false}
+    }
+  ]
+}

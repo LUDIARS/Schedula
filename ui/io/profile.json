@@ -1,0 +1,70 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "profile",
+ "title": "プロフィール",
+ "address": "#profile",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"profile-base","why":"ほかの人に見える名前と紹介を直します。"},{"part":"profile-roles","why":"グループごとに、自分が何の係かを伝えます。"}],
+ "parts": ["profile-base","profile-roles"],
+ "reads": [
+  {
+   "op": "profile.show",
+   "level": "read",
+   "about": "自分のプロフィールと、グループごとの役割",
+   "route": "GET /api/profile/me",
+   "input": {},
+   "output": {
+    "profile.bio": {"type":"string","text":"文字","required":true},
+    "profile.displayName": {"type":"string","text":"文字","required":true},
+    "profile.email": {"type":"string","text":"文字","required":true},
+    "profile.name": {"type":"string","text":"文字","required":true},
+    "projectRoles[].groupId": {"type":"string","text":"文字","required":true},
+    "projectRoles[].id": {"type":"string","text":"文字","required":true},
+    "projectRoles[].roleName": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["役割はまだ書いていません。"],
+   "errors": {"Unauthorized":"ログインしてください。","Cernere WS is not connected":"ログインの元の Cernere につながりません。少し待って、もう一度試してください。"},
+   "note": "プロフィールは Cernere の答えを渡す。Cernere が断った時は、その文がそのまま返る。",
+   "parts": ["profile-base","profile-roles"]
+  },
+  {
+   "op": "groups.mine",
+   "level": "read",
+   "about": "自分が入っているグループ",
+   "route": "GET /api/groups/my",
+   "input": {},
+   "output": {"groups[].id":{"type":"string","text":"文字","required":true},"groups[].name":{"type":"string","text":"文字","required":true}},
+   "empty": ["グループに入っていません。"],
+   "errors": {"Authentication required":"ログインしてください。"},
+   "parts": ["profile-roles"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "profile.save",
+   "level": "write",
+   "about": "表示名と紹介を保存する",
+   "route": "PUT /api/profile/me",
+   "input": {"displayName":{"type":["string","null"],"required":false,"from":["入力欄「表示名」"]},"bio":{"type":"string","required":false,"from":["入力欄「紹介」"]}},
+   "confirm": false,
+   "output": {},
+   "errors": {"Unauthorized":"ログインしてください。","Cernere WS is not connected":"ログインの元の Cernere につながりません。少し待って、もう一度試してください。"},
+   "parts": ["profile-base"]
+  },
+  {
+   "op": "profile.save-roles",
+   "level": "write",
+   "about": "1 つのグループでの自分の役割を書き直す",
+   "route": "PUT /api/profile/me/roles/:groupId",
+   "input": {"roles":{"type":"string","required":true,"from":["入力欄「役割」"]},"groupId":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Unauthorized":"ログインしてください。","このグループのメンバーではありません":"このグループに入っていません。"},
+   "note": "今の口の roles は文字の並び。画面の口が、コンマで区切った 1 つの文を並びに分けて渡す (今の画面と同じ分け方)。空の文は、役割を全部外す。",
+   "parts": ["profile-roles"]
+  }
+ ],
+ "links": []
+}

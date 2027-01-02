@@ -1,0 +1,28 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "talk-tasks",
+  "title": "会話から作ったタスク",
+  "needs": [{"part": "talk-task-list", "why": "会話の中で頼まれた事を、忘れずに片付けます。"}],
+  "state": {"group": ""},
+  "body": [
+    {
+      "type": "row",
+      "body": [
+        {"type": "link", "label": "グループを選ぶ", "go": "groups"},
+        {"type": "link", "label": "タスク", "go": "talk-tasks", "with": {"group": "{$state.group}"}},
+        {"type": "link", "label": "読み取るチャンネル", "go": "talk-channels", "with": {"group": "{$state.group}"}},
+        {"type": "link", "label": "文で試す", "go": "talk-try", "with": {"group": "{$state.group}"}}
+      ]
+    },
+    {"type": "text", "value": "グループの画面から、「会話から作ったタスク」を開いてください。", "tone": "soft", "when": {"path": "$state.group", "empty": true}},
+    {
+      "type": "part",
+      "part": "talk-task-list",
+      "with": {"group": "{$state.group}"},
+      "on": {"open": {"go": "talk-task", "with": {"group": "{$state.group}", "task": "{$event.id}"}}},
+      "when": {"path": "$state.group", "empty": false}
+    },
+    {"type": "part", "part": "talk-task-new", "with": {"group": "{$state.group}"}, "when": {"path": "$state.group", "empty": false}}
+  ]
+}

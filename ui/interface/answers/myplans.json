@@ -1,0 +1,154 @@
+{
+  "myplans.list": {
+    "level": "read",
+    "about": "自分の週の決まり",
+    "route": "GET /api/myplans",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-myplan",
+    "input": {},
+    "output": {
+      "plans": [
+        {
+          "id": "text",
+          "userId": "text",
+          "groupId": "text?",
+          "name": "text",
+          "patternType": "=basic|special",
+          "validFrom": "text?",
+          "validUntil": "text?",
+          "weeklySchedule": {
+            "0?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+            "1?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+            "2?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+            "3?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+            "4?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+            "5?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+            "6?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}]
+          },
+          "isActive": "flag",
+          "priority": "integer",
+          "createdAt": "iso",
+          "updatedAt": "iso"
+        }
+      ]
+    },
+    "errors": ["Authentication required"],
+    "note": "weeklySchedule は、曜日の番号 (月曜が 0) を名前にした組。 口を持つのは別の部品 (`@ludiars/schedula-module-myplan`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/myplan/routes.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "myplans.create": {
+    "level": "write",
+    "about": "週の決まりを作る",
+    "route": "POST /api/myplans",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-myplan",
+    "input": {"name": "text", "patternType": "=basic|special", "validFrom?": "text", "validUntil?": "text"},
+    "output": {
+      "plan": {
+        "id": "text",
+        "userId": "text",
+        "groupId": "text?",
+        "name": "text",
+        "patternType": "=basic|special",
+        "validFrom": "text?",
+        "validUntil": "text?",
+        "weeklySchedule": {
+          "0?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+          "1?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+          "2?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+          "3?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+          "4?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+          "5?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+          "6?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}]
+        },
+        "isActive": "flag",
+        "priority": "integer",
+        "createdAt": "iso",
+        "updatedAt": "iso"
+      },
+      "generatedEvents": "integer"
+    },
+    "errors": ["Authentication required", "name is required"],
+    "note": "口を持つのは別の部品 (`@ludiars/schedula-module-myplan`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/myplan/routes.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "myplans.update": {
+    "level": "write",
+    "about": "週の決まりの名前と期間を直す",
+    "route": "PUT /api/myplans/:id",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-myplan",
+    "input": {"id": "text", "name": "text", "patternType": "=basic|special", "validFrom?": "text", "validUntil?": "text"},
+    "output": {
+      "plan": {
+        "id": "text",
+        "userId": "text",
+        "groupId": "text?",
+        "name": "text",
+        "patternType": "=basic|special",
+        "validFrom": "text?",
+        "validUntil": "text?",
+        "weeklySchedule": {
+          "0?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+          "1?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+          "2?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+          "3?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+          "4?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+          "5?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+          "6?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}]
+        },
+        "isActive": "flag",
+        "priority": "integer",
+        "createdAt": "iso",
+        "updatedAt": "iso"
+      },
+      "generatedEvents": "integer"
+    },
+    "errors": ["Authentication required", "MyPlan not found"],
+    "note": "直すと、ここから作られた予定を作り直す。 口を持つのは別の部品 (`@ludiars/schedula-module-myplan`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/myplan/routes.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "myplans.switch": {
+    "level": "write",
+    "about": "週の決まりを使うか、止める",
+    "route": "PUT /api/myplans/:id",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-myplan",
+    "input": {"id": "text", "isActive": "flag"},
+    "output": {
+      "plan": {
+        "id": "text",
+        "userId": "text",
+        "groupId": "text?",
+        "name": "text",
+        "patternType": "=basic|special",
+        "validFrom": "text?",
+        "validUntil": "text?",
+        "weeklySchedule": {
+          "0?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+          "1?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+          "2?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+          "3?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+          "4?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+          "5?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}],
+          "6?": [{"startTime": "text", "endTime": "text", "title": "text", "period?": "integer", "duration?": "integer"}]
+        },
+        "isActive": "flag",
+        "priority": "integer",
+        "createdAt": "iso",
+        "updatedAt": "iso"
+      },
+      "generatedEvents": "integer"
+    },
+    "errors": ["Authentication required", "MyPlan not found"],
+    "note": "止めると、ここから作られた予定が消える。 口を持つのは別の部品 (`@ludiars/schedula-module-myplan`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/myplan/routes.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "myplans.remove": {
+    "level": "human",
+    "about": "週の決まりと、そこから作られた予定を消す",
+    "route": "DELETE /api/myplans/:id",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-myplan",
+    "input": {"id": "text"},
+    "output": {"message": "text"},
+    "errors": ["Authentication required", "MyPlan not found"],
+    "note": "口を持つのは別の部品 (`@ludiars/schedula-module-myplan`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/myplan/routes.ts`) と、`tests/api/` と画面の型から写した。"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "group-modules",
+  "title": "グループで使う機能",
+  "props": {"group": {"type": "text"}},
+  "reads": {"group": {"op": "groups.show", "input": {"id": "{$props.group}"}}},
+  "body": [
+    {
+      "type": "section",
+      "title": "使う機能",
+      "body": [
+        {
+          "type": "form",
+          "fields": [
+            {
+              "name": "enabledModules",
+              "label": "使う物",
+              "input": "checks",
+              "options": [
+                {"value": "calicula", "label": "学校の時間割"},
+                {"value": "pm", "label": "プロジェクト管理"},
+                {"value": "machina", "label": "会話からのタスク作り"},
+                {"value": "notification", "label": "通知"},
+                {"value": "voting", "label": "日程調整"},
+                {"value": "holiday", "label": "休日"},
+                {"value": "facility-booking", "label": "教室や会議室の予約"},
+                {"value": "integrations", "label": "Google や Notion との同期"}
+              ],
+              "value": "{$reads.group.group.enabledModules}",
+              "blank": []
+            }
+          ],
+          "submit": {"label": "保存する", "op": "groups.set-modules", "input": {"id": "{$props.group}"}, "done": "保存しました。"},
+          "when": {"path": "$reads.group", "empty": false}
+        },
+        {"type": "text", "value": "変えられるのは、管理者と、グループのオーナーかリーダーです。", "tone": "soft"}
+      ]
+    }
+  ]
+}

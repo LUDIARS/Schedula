@@ -1,0 +1,31 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "presence-list",
+  "title": "いま見せている人",
+  "reads": {"now": {"op": "presence.list"}},
+  "words": {"source": {"manual": "自分で入れた", "wifi": "WiFi から", "gps": "位置から", "schedule": "予定から"}},
+  "body": [
+    {
+      "type": "section",
+      "title": "いまいる人 ({$reads.now.reports|count} 人)",
+      "body": [
+        {
+          "type": "list",
+          "from": "$reads.now.reports",
+          "key": "id",
+          "title": "{userName|or:名前が分からない人}",
+          "sort": [{"by": "startedAt", "down": true}],
+          "empty": "いまは、だれも出していません。",
+          "badges": [{"value": "{source|words:source}", "tone": "soft"}, {"value": "あなた", "tone": "good", "when": {"path": "isMine", "is": true}}],
+          "lines": [
+            "{buildingLabel} {floorLabel|or:場所は分からない}",
+            {"value": "{comment}", "when": {"path": "comment", "empty": false}},
+            "{startedAt|time} から {expiresAt|time} まで"
+          ],
+          "body": [{"type": "action", "label": "取り下げる", "op": "presence.withdraw", "input": {"id": "{id}"}, "done": "取り下げました。", "when": {"path": "isMine", "is": true}}]
+        }
+      ]
+    }
+  ]
+}

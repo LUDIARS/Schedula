@@ -1,0 +1,13 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "instructor-hours",
+  "title": "講師が出られる時限",
+  "needs": [{"part": "instructor-hours", "why": "時間割を作る時に、置いてよい所を決めます。"}],
+  "state": {"instructor": ""},
+  "body": [
+    {"type": "link", "label": "講師の一覧へ戻る", "go": "instructors"},
+    {"type": "text", "value": "一覧から、講師を 1 つ選んでください。", "tone": "soft", "when": {"path": "$state.instructor", "empty": true}},
+    {"type": "part", "part": "instructor-hours", "with": {"instructor": "{$state.instructor}"}, "when": {"path": "$state.instructor", "empty": false}}
+  ]
+}

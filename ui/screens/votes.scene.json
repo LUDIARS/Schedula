@@ -1,0 +1,11 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "votes",
+  "title": "日程調整の一覧",
+  "needs": [{"part": "vote-list", "why": "まだ答えていない日程調整を見つけます。"}],
+  "body": [
+    {"type": "row", "body": [{"type": "link", "label": "日程調整の入口へ戻る", "go": "hub-polls"}, {"type": "link", "label": "新しく作る", "go": "vote-new"}]},
+    {"type": "part", "part": "vote-list", "on": {"open": {"go": "vote", "with": {"vote": "{$event.id}"}}}}
+  ]
+}

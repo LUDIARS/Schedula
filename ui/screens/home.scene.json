@@ -1,0 +1,38 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "home",
+  "title": "ホーム",
+  "about": "今日の予定と、重なっている予定を見る所です。",
+  "needs": [{"part": "today-schedule", "why": "今日どこにいるかを、先に知ります。"}, {"part": "conflict-notice", "why": "同じ時間に 2 つ入っている所へ、早く気付きます。"}],
+  "state": {"month": ""},
+  "body": [
+    {
+      "type": "grid",
+      "columns": 2,
+      "body": [
+        {"type": "part", "part": "today-schedule", "with": {"month": "{$state.month}"}},
+        {"type": "part", "part": "conflict-notice", "on": {"open": {"go": "conflicts"}}}
+      ]
+    },
+    {"type": "part", "part": "month-schedule", "with": {"month": "{$state.month}"}, "on": {"turn": {"set": {"month": "{$event.month}"}}}},
+    {"type": "part", "part": "google-state"},
+    {
+      "type": "section",
+      "title": "ほかの画面",
+      "body": [
+        {
+          "type": "row",
+          "body": [
+            {"type": "link", "label": "予定を入れる", "go": "calendar"},
+            {"type": "link", "label": "週の決まり", "go": "myplans"},
+            {"type": "link", "label": "グループの予定", "go": "groups"},
+            {"type": "link", "label": "日程調整", "go": "hub-polls"},
+            {"type": "link", "label": "プロフィール", "go": "profile"},
+            {"type": "link", "label": "メニューに出す画面", "go": "modules"}
+          ]
+        }
+      ]
+    }
+  ]
+}

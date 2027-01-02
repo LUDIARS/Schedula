@@ -1,0 +1,37 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "talk-try",
+ "title": "文がタスクになるか試す",
+ "address": "#talk-try",
+ "menu": false,
+ "own": false,
+ "state": {"group":""},
+ "needs": [{"part":"talk-try","why":"読み取りを始める前に、どう読まれるかを確かめます。"}],
+ "parts": ["talk-try"],
+ "reads": [],
+ "acts": [
+  {
+   "op": "talk-try.read",
+   "level": "write",
+   "about": "文を 1 つ読ませて、タスクになるかを試す",
+   "route": "POST /api/machina/analyze",
+   "planned": {"route":"POST /api/machina/analyze","why":"会話からタスクを作る機能は、別のサービスへ移り、サーバの側は消した (`CLAUDE.md`)。画面 (`frontend/src/pages/MachinaPage.tsx`) と表だけが残っていて、口が無い。"},
+   "input": {"text":{"type":"string","maxLength":2000,"required":true,"from":["入力欄「読ませる文」"]}},
+   "confirm": false,
+   "output": {
+    "analysis.assigneeHint": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "analysis.confidence": {"type":"number","text":"数","required":true},
+    "analysis.dueDateHint": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "analysis.isCompletion": {"type":"boolean","text":"真偽","required":true},
+    "analysis.priority": {"type":"string","enum":["low","medium","high","critical"],"text":"`low` `medium` `high` `critical`","required":true},
+    "analysis.reasoning": {"type":"string","text":"文字","required":true},
+    "analysis.shouldCreateTask": {"type":"boolean","text":"真偽","required":true},
+    "analysis.title": {"type":"string","text":"文字","required":true}
+   },
+   "errors": {"Authentication required":"ログインしてください。"},
+   "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。作り直す前に、この画面をこのサービスに残すかを決める。",
+   "parts": ["talk-try"]
+  }
+ ],
+ "links": ["#groups","#talk-channels","#talk-tasks","#talk-try"]
+}

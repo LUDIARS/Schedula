@@ -1,0 +1,110 @@
+{
+  "polls.show": {
+    "level": "read",
+    "about": "日程調整 1 つの候補と、丸と三角とばつの数",
+    "route": "GET /api/public-poll/events/:publicId",
+    "at": "modules/public-poll/routes.ts",
+    "note": "開く鍵は、ページの住所 (?t=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。 見る人の一人ずつの答えは、候補の番号を名前にした組で返る。",
+    "input": {"poll": "text"},
+    "output": {
+      "event": {
+        "publicId": "text",
+        "title": "text",
+        "description": "text",
+        "creatorName": "text",
+        "status": "=open|finalized|closed",
+        "deadline": "iso?",
+        "autoFinalize": "flag",
+        "finalizedCandidateId": "text?",
+        "finalizedStartTime": "iso?",
+        "finalizedEndTime": "iso?",
+        "discordConfigured": "flag",
+        "createdAt": "iso"
+      },
+      "candidates": [{"id": "text", "startTime": "iso", "endTime": "iso?", "label": "text", "sortOrder": "integer"}],
+      "participants": [{"id": "text", "name": "text", "comment": "text", "responses": {"*": "=ok|maybe|ng"}}],
+      "tally": [{"candidateId": "text", "ok": "integer", "maybe": "integer", "ng": "integer", "score": "integer"}]
+    },
+    "errors": ["見つかりません"]
+  },
+  "polls.manage": {
+    "level": "read",
+    "about": "作った人が見る、日程調整 1 つの全部",
+    "route": "GET /api/public-poll/events/:publicId/admin",
+    "at": "modules/public-poll/routes.ts",
+    "note": "管理の鍵は、ページの住所 (?k=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。",
+    "input": {"poll": "text"},
+    "output": {
+      "event": {
+        "publicId": "text",
+        "title": "text",
+        "description": "text",
+        "creatorName": "text",
+        "status": "=open|finalized|closed",
+        "deadline": "iso?",
+        "autoFinalize": "flag",
+        "finalizedCandidateId": "text?",
+        "finalizedStartTime": "iso?",
+        "finalizedEndTime": "iso?",
+        "discordConfigured": "flag",
+        "createdAt": "iso",
+        "accessToken": "text",
+        "viewUrl": "text",
+        "discordWebhookMasked": "text?",
+        "reminderOffsets": ["integer"],
+        "calendarOwnerId": "text?",
+        "calendarGroupId": "text?",
+        "calendarEventId": "text?"
+      },
+      "candidates": [{"id": "text", "startTime": "iso", "endTime": "iso?", "label": "text", "sortOrder": "integer"}],
+      "participants": [{"id": "text", "name": "text", "comment": "text", "responses": {"*": "=ok|maybe|ng"}}],
+      "tally": [{"candidateId": "text", "ok": "integer", "maybe": "integer", "ng": "integer", "score": "integer"}]
+    },
+    "errors": ["見つかりません"]
+  },
+  "polls.decide": {
+    "level": "human",
+    "about": "候補を 1 つ選んで、日程を決める",
+    "route": "POST /api/public-poll/events/:publicId/finalize",
+    "at": "modules/public-poll/routes.ts",
+    "note": "管理の鍵は、ページの住所 (?k=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。",
+    "input": {"poll": "text", "candidateId": "text"},
+    "output": {
+      "ok": "flag",
+      "finalizedCandidate": {"id": "text", "startTime": "iso", "endTime": "iso?", "label": "text", "sortOrder": "integer"},
+      "discordSent": "flag",
+      "calendarEventId": "text?"
+    },
+    "errors": ["見つかりません", "すでに確定済みです", "candidateId は必須です", "候補が見つかりません"]
+  },
+  "polls.reopen": {
+    "level": "human",
+    "about": "決めた日程を取り消し、答えを受け付ける",
+    "route": "POST /api/public-poll/events/:publicId/reopen",
+    "at": "modules/public-poll/routes.ts",
+    "note": "管理の鍵は、ページの住所 (?k=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。 Discord への知らせは出ない。",
+    "input": {"poll": "text"},
+    "output": {"ok": "flag"},
+    "errors": ["見つかりません"]
+  },
+  "polls.remove": {
+    "level": "human",
+    "about": "日程調整を、答えごと消す",
+    "route": "DELETE /api/public-poll/events/:publicId",
+    "at": "modules/public-poll/routes.ts",
+    "note": "管理の鍵は、ページの住所 (?k=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。",
+    "input": {"poll": "text"},
+    "output": {"ok": "flag"},
+    "errors": ["見つかりません"]
+  },
+  "polls.clear-discord": {
+    "level": "human",
+    "about": "Discord への知らせをやめる",
+    "route": "PUT /api/public-poll/events/:publicId/settings",
+    "at": "modules/public-poll/routes.ts",
+    "note": "管理の鍵は、ページの住所 (?k=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。 discordWebhookUrl に null を送ると、送り先が消える。",
+    "input": {"poll": "text", "discordWebhookUrl": "text?"},
+    "output": {"ok": "flag"},
+    "errors": ["見つかりません", "不正なリクエストです"]
+  }
+}

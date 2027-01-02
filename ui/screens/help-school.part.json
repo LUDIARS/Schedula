@@ -1,0 +1,21 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "help-school",
+  "title": "学校の時間割の使い方",
+  "body": [
+    {"type": "text", "value": "いまは動いていません。口をつなぎ直した後の使い方です。", "tone": "soft"},
+    {
+      "type": "section",
+      "title": "時間割ができるまで",
+      "body": [
+        {"type": "text", "value": "1. 学科を登録します。"},
+        {"type": "text", "value": "2. 講師を登録し、出られる曜日と時限を決めます。"},
+        {"type": "text", "value": "3. 学期を登録します。"},
+        {"type": "text", "value": "4. 科目を登録し、受ける学科、講師、コマ数を決めます。"},
+        {"type": "text", "value": "5. 時間割に置きます。自動でも置けます。"},
+        {"type": "text", "value": "6. できた時間割を、グループの予定にします。"}
+      ]
+    }
+  ]
+}

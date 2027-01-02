@@ -1,0 +1,82 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "rooms",
+ "title": "教室",
+ "address": "#rooms",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"room-list","why":"授業に使える教室をそろえます。"},{"part":"room-new","why":"新しい教室を足します。"}],
+ "parts": ["room-list","room-new"],
+ "reads": [
+  {
+   "op": "rooms.list",
+   "level": "read",
+   "about": "教室の一覧",
+   "route": "GET /api/school/m1/rooms",
+   "planned": {"route":"GET /api/school/m1/rooms","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {},
+   "output": {
+    "rooms[].capacity": {"type":"integer","text":"整数","required":true},
+    "rooms[].id": {"type":"string","text":"文字","required":true},
+    "rooms[].name": {"type":"string","text":"文字","required":true},
+    "rooms[].type": {"type":"string","enum":["classroom","lab","hall","other"],"text":"`classroom` `lab` `hall` `other`","required":true}
+   },
+   "empty": ["教室はまだありません。"],
+   "errors": {"Forbidden":"この操作をする役割がありません。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["room-list"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "rooms.add",
+   "level": "write",
+   "about": "教室を足す",
+   "route": "POST /api/school/m1/rooms",
+   "planned": {"route":"POST /api/school/m1/rooms","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {
+    "name": {"type":"string","required":true,"from":["入力欄「名前」"]},
+    "capacity": {"type":"integer","required":true,"from":["入力欄「入れる人数」"]},
+    "type": {"type":"string","enum":["classroom","lab","hall","other"],"required":true,"from":["入力欄「種類」"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {"Forbidden":"この操作をする役割がありません。","Authentication required":"ログインしてください。","name is required":"名前を入れてください。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["room-new"]
+  },
+  {
+   "op": "rooms.save",
+   "level": "write",
+   "about": "教室を直す",
+   "route": "PUT /api/school/m1/rooms/:id",
+   "planned": {"route":"PUT /api/school/m1/rooms/:id","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {
+    "name": {"type":"string","required":true,"from":["入力欄「名前」"]},
+    "capacity": {"type":"integer","required":true,"from":["入力欄「入れる人数」"]},
+    "type": {"type":"string","enum":["classroom","lab","hall","other"],"required":true,"from":["入力欄「種類」"]},
+    "id": {"type":"string","required":true,"from":["{id}"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {"Forbidden":"この操作をする役割がありません。","Authentication required":"ログインしてください。","Room not found":"その教室は見つかりません。もう消されています。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["room-list"]
+  },
+  {
+   "op": "rooms.remove",
+   "level": "human",
+   "about": "教室を消す",
+   "route": "DELETE /api/school/m1/rooms/:id",
+   "planned": {"route":"DELETE /api/school/m1/rooms/:id","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {"id":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Forbidden":"この操作をする役割がありません。","Authentication required":"ログインしてください。","Room not found":"その教室は見つかりません。もう消されています。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["room-list"]
+  }
+ ],
+ "links": ["#hub-school"]
+}

@@ -1,0 +1,49 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "poll-answer",
+  "title": "自分の答えを入れる所",
+  "props": {"poll": {"type": "text"}},
+  "reads": {"poll": {"op": "polls.show", "input": {"poll": "{$props.poll}"}}, "answers": {"op": "polls.answers", "input": {"poll": "{$props.poll}"}}},
+  "body": [
+    {
+      "type": "text",
+      "value": "締め切られているので、もう答えられません。",
+      "tone": "warn",
+      "when": [{"path": "$reads.poll", "empty": false}, {"path": "$reads.poll.event.status", "not": "open"}]
+    },
+    {
+      "type": "section",
+      "title": "自分の答え",
+      "body": [
+        {"type": "text", "value": "前に答えた物を直せます。", "tone": "soft", "when": {"path": "$reads.answers.mine", "empty": false}},
+        {
+          "type": "form",
+          "fields": [
+            {"name": "name", "label": "名前", "input": "text", "required": true, "max": 100, "value": "{$reads.answers.mine.name}", "hint": "ほかの答えた人にも見えます。"},
+            {
+              "name": "ok",
+              "label": "行ける日 (○)",
+              "input": "checks",
+              "optionsFrom": {"from": "$reads.poll.candidates", "value": "{id}", "label": "{label}"},
+              "value": "{$reads.answers.mine.ok}",
+              "blank": []
+            },
+            {
+              "name": "maybe",
+              "label": "分からない日 (△)",
+              "input": "checks",
+              "optionsFrom": {"from": "$reads.poll.candidates", "value": "{id}", "label": "{label}"},
+              "value": "{$reads.answers.mine.maybe}",
+              "blank": [],
+              "hint": "どちらにも付けない日は、行けない (×) になります。"
+            },
+            {"name": "comment", "label": "ひとこと", "input": "textarea", "max": 1000, "value": "{$reads.answers.mine.comment}", "blank": ""}
+          ],
+          "submit": {"label": "答える", "op": "polls.save-answer", "input": {"poll": "{$props.poll}"}, "look": "main", "done": "答えを受け取りました。同じブラウザからなら、あとで直せます。"}
+        }
+      ],
+      "when": {"path": "$reads.poll.event.status", "is": "open"}
+    }
+  ]
+}
