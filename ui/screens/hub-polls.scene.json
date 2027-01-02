@@ -1,0 +1,42 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "hub-polls",
+  "title": "日程調整",
+  "about": "みんなの都合を聞いて、日を決めます。相手に合わせて 2 つの作り方があります。",
+  "body": [
+    {
+      "type": "grid",
+      "columns": 2,
+      "body": [
+        {
+          "type": "section",
+          "title": "ログインした人どうしで",
+          "body": [
+            {"type": "link", "label": "日程調整の一覧", "go": "votes"},
+            {"type": "text", "value": "自分の予定を見て、自動で答えられます。", "tone": "soft"},
+            {"type": "link", "label": "今の画面で新しく作る", "screen": "/voting"}
+          ]
+        },
+        {
+          "type": "section",
+          "title": "だれでも答えられる形で",
+          "body": [
+            {"type": "link", "label": "今の画面で、住所を配る日程調整を作る", "screen": "/poll/new"},
+            {"type": "text", "value": "相手はログインが要りません。住所を送るだけです。", "tone": "soft"},
+            {"type": "text", "value": "答える画面と管理の画面は、配った住所から開きます。", "tone": "soft"}
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fold",
+      "title": "まだ動かない画面",
+      "body": [
+        {"type": "link", "label": "日程調整を作る", "go": "vote-new"},
+        {"type": "link", "label": "住所を配る日程調整を作る", "go": "poll-new"},
+        {"type": "text", "value": "候補を 1 行に 1 つ書く形を、サーバの側がまだ読めません。それまでは、今の画面で作ってください。", "tone": "soft"}
+      ]
+    }
+  ]
+}

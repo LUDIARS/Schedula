@@ -1,0 +1,96 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "courses",
+ "title": "科目",
+ "address": "#courses",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"course-list","why":"どの学科に、どの科目があるかを見ます。"},{"part":"course-new","why":"時間割に置く科目を足します。"}],
+ "parts": ["course-list","course-new"],
+ "reads": [
+  {
+   "op": "departments.list",
+   "level": "read",
+   "about": "学科の一覧",
+   "route": "GET /api/school/m1/departments",
+   "planned": {"route":"GET /api/school/m1/departments","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {},
+   "output": {"departments":{"type":"array","text":"並び","required":true},"departments[].id":{"type":"string","text":"文字","required":true},"departments[].name":{"type":"string","text":"文字","required":true}},
+   "empty": [],
+   "errors": {"Forbidden":"この操作をする役割がありません。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["course-list","course-new"]
+  },
+  {
+   "op": "instructors.list",
+   "level": "read",
+   "about": "講師の一覧",
+   "route": "GET /api/school/m1/instructors",
+   "planned": {"route":"GET /api/school/m1/instructors","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {},
+   "output": {"instructors":{"type":"array","text":"並び","required":true},"instructors[].id":{"type":"string","text":"文字","required":true},"instructors[].name":{"type":"string","text":"文字","required":true}},
+   "empty": [],
+   "errors": {"Forbidden":"この操作をする役割がありません。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["course-new"]
+  },
+  {
+   "op": "terms.list",
+   "level": "read",
+   "about": "学期の一覧",
+   "route": "GET /api/school/m1/terms",
+   "planned": {"route":"GET /api/school/m1/terms","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {},
+   "output": {"terms":{"type":"array","text":"並び","required":true},"terms[].id":{"type":"string","text":"文字","required":true},"terms[].name":{"type":"string","text":"文字","required":true}},
+   "empty": [],
+   "errors": {"Forbidden":"この操作をする役割がありません。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["course-new"]
+  },
+  {
+   "op": "courses.list",
+   "level": "read",
+   "about": "科目の一覧",
+   "route": "GET /api/school/m1/curricula",
+   "planned": {"route":"GET /api/school/m1/curricula","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {},
+   "output": {
+    "courses[].departmentId": {"type":"string","text":"文字","required":true},
+    "courses[].departmentNames": {"type":"array","text":"文字の並び","required":true},
+    "courses[].id": {"type":"string","text":"文字","required":true},
+    "courses[].instructorName": {"type":["string","null"],"text":"文字 (空あり)","required":false},
+    "courses[].name": {"type":"string","text":"文字","required":true},
+    "courses[].periods": {"type":"integer","text":"整数","required":true},
+    "courses[].termName": {"type":["string","null"],"text":"文字 (空あり)","required":false}
+   },
+   "empty": ["科目はまだありません。"],
+   "errors": {"Forbidden":"この操作をする役割がありません。"},
+   "note": "今の口は curricula の名前で返し、学科、講師、学期は番号だけ。画面の口が名前を足す。 部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["course-list"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "courses.add",
+   "level": "write",
+   "about": "科目を足す",
+   "route": "POST /api/school/m1/departments/:departmentId/curricula",
+   "planned": {"route":"POST /api/school/m1/departments/:departmentId/curricula","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {
+    "name": {"type":"string","required":true,"from":["入力欄「科目の名前」"]},
+    "departmentId": {"type":"string","required":true,"from":["入力欄「おもな学科」"]},
+    "departmentIds": {"type":"array","items":{"type":"string"},"required":false,"from":["入力欄「一緒に受ける学科」"]},
+    "instructorId": {"type":["string","null"],"required":false,"from":["入力欄「講師」"]},
+    "periods": {"type":"integer","required":true,"from":["入力欄「続けるコマ数」"]},
+    "termId": {"type":["string","null"],"required":false,"from":["入力欄「学期」"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {"Forbidden":"この操作をする役割がありません。","Authentication required":"ログインしてください。","name is required":"名前を入れてください。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["course-new"]
+  }
+ ],
+ "links": ["#course","#hub-school"]
+}

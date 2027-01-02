@@ -1,0 +1,20 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "talk-try",
+  "title": "文がタスクになるか試す",
+  "needs": [{"part": "talk-try", "why": "読み取りを始める前に、どう読まれるかを確かめます。"}],
+  "state": {"group": ""},
+  "body": [
+    {
+      "type": "row",
+      "body": [
+        {"type": "link", "label": "グループを選ぶ", "go": "groups"},
+        {"type": "link", "label": "タスク", "go": "talk-tasks", "with": {"group": "{$state.group}"}},
+        {"type": "link", "label": "読み取るチャンネル", "go": "talk-channels", "with": {"group": "{$state.group}"}},
+        {"type": "link", "label": "文で試す", "go": "talk-try", "with": {"group": "{$state.group}"}}
+      ]
+    },
+    {"type": "part", "part": "talk-try"}
+  ]
+}

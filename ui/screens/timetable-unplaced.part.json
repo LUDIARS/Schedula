@@ -1,0 +1,36 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "timetable-unplaced",
+  "title": "まだ置いていない科目",
+  "props": {"term": {"type": "text"}},
+  "reads": {"table": {"op": "timetable.show", "input": {"term": "{$props.term}"}}},
+  "body": [
+    {
+      "type": "section",
+      "title": "まだ置いていない科目",
+      "body": [
+        {
+          "type": "list",
+          "from": "$reads.table.unplaced",
+          "key": "id",
+          "title": "{name}",
+          "empty": "全部置きました。",
+          "badges": [{"value": "{periods} コマ"}],
+          "lines": [
+            "{departments|join}、{instructor|or:講師はまだ決めていない}",
+            {"value": "置ける所がありません。講師の出られる時限か、ほかの科目を見直してください。", "when": {"path": "spots", "empty": true}, "tone": "warn"}
+          ],
+          "body": [
+            {
+              "type": "form",
+              "fields": [{"name": "spot", "label": "置く所", "input": "select", "required": true, "optionsFrom": {"from": "spots", "value": "{value}", "label": "{label}"}}],
+              "submit": {"label": "決める", "op": "timetable.place", "input": {"term": "{$props.term}", "course": "{id}"}, "done": "決めました。"},
+              "when": {"path": "spots", "empty": false}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

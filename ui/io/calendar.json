@@ -1,0 +1,76 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "calendar",
+ "title": "予定",
+ "about": "1 週間の、決まった曜日と時限の予定です。",
+ "address": "#calendar",
+ "menu": true,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"event-list","why":"いつ何が入っているかを見て、要らない物を消します。"},{"part":"event-new","why":"空いている時限に予定を入れます。"}],
+ "parts": ["event-list","event-new"],
+ "reads": [
+  {
+   "op": "calendar.events",
+   "level": "read",
+   "about": "自分で入れた予定と、くり返しから作られた予定",
+   "route": "GET /api/calendar/personal",
+   "input": {},
+   "output": {
+    "events": {"type":"array","text":"並び","required":true},
+    "events[].day": {"type":"integer","text":"整数","required":true},
+    "events[].description": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "events[].endTime": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "events[].eventType": {"type":"string","text":"文字","required":true},
+    "events[].id": {"type":"string","text":"文字","required":true},
+    "events[].isPrivate": {"type":"boolean","text":"真偽","required":true},
+    "events[].period": {"type":"integer","text":"整数","required":true},
+    "events[].planId": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "events[].startTime": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "events[].title": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["予定はありません。下の「予定を入れる」か、「くり返し」で入れてください。"],
+   "errors": {"Authentication required":"ログインしてください。","予定の取得に失敗しました":"予定を読めませんでした。少し待って、もう一度試してください。"},
+   "note": "day と period は 0 から数える (月曜が 0、9:30 からが 0)。",
+   "parts": ["event-list"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "calendar.remove-event",
+   "level": "human",
+   "about": "予定を 1 つ消す",
+   "route": "DELETE /api/calendar/personal/:id",
+   "input": {"id":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Event not found":"見つかりません。もう消されています。"},
+   "parts": ["event-list"]
+  },
+  {
+   "op": "calendar.add-event",
+   "level": "write",
+   "about": "予定を 1 つ入れる",
+   "route": "POST /api/calendar/personal",
+   "input": {
+    "title": {"type":"string","required":true,"from":["入力欄「題名」"]},
+    "day": {"type":"string","enum":["0","1","2","3","4","5","6"],"required":true,"from":["入力欄「曜日」"]},
+    "period": {"type":"string","enum":["0","1","2","3","4","5","6","7","8","9","10"],"required":true,"from":["入力欄「時限」"]},
+    "eventType": {"type":"string","enum":["personal","event"],"required":true,"from":["入力欄「種類」"]},
+    "isPrivate": {"type":"boolean","required":true,"from":["入力欄「自分だけに見えるようにする」"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {
+    "Authentication required": "ログインしてください。",
+    "title, day, period are required": "題名、曜日、時限を入れてください。",
+    "day must be 0-6": "曜日を選び直してください。",
+    "period must be 0-10": "時限を選び直してください。",
+    "このスロットには既に予定があります": "その曜日と時限には、もう予定があります。"
+   },
+   "note": "day と period は 0 から数える (月曜が 0、9:30 からが 0)。今の口は数で受けるが、画面の選ぶ欄は文字を返すので、画面の口が数に直して渡す。",
+   "parts": ["event-new"]
+  }
+ ],
+ "links": ["#calendar","#conflicts","#google-calendar","#plans"]
+}

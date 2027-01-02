@@ -1,0 +1,101 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "timetable-fill",
+  "title": "自動で置く所",
+  "props": {"term": {"type": "text"}},
+  "reads": {"table": {"op": "timetable.show", "input": {"term": "{$props.term}"}}, "departments": {"op": "departments.list"}},
+  "body": [
+    {
+      "type": "section",
+      "title": "まだ置いていない科目を自動で置く",
+      "body": [
+        {"type": "text", "value": "順を変えながら何度も試し、全部置ける並びを探します。講師の出られる時限も見ます。"},
+        {
+          "type": "form",
+          "fields": [
+            {
+              "name": "strategy",
+              "label": "置き方",
+              "input": "select",
+              "required": true,
+              "value": "spread",
+              "options": [{"value": "spread", "label": "なるべく多くの曜日に散らす"}, {"value": "compact", "label": "なるべく少ない曜日にまとめる"}]
+            }
+          ],
+          "submit": {
+            "label": "始める",
+            "op": "timetable.fill",
+            "input": {"term": "{$props.term}"},
+            "look": "main",
+            "done": [{"when": {"path": "$result.complete", "is": true}, "value": "全部置けました。"}, "全部は置けませんでした。いちばん良かったのは {$result.placed} 件です。"],
+            "show": [
+              {"type": "text", "value": "置けなかった科目: {$result.failed|join}", "tone": "warn", "when": {"path": "$result.failed", "empty": false}},
+              {
+                "type": "action",
+                "label": "この結果を使う",
+                "op": "timetable.use",
+                "input": {"term": "{$props.term}", "tryId": "{$result.tryId}"},
+                "done": "時間割に入れました。",
+                "when": {"path": "$result.complete", "is": false}
+              }
+            ]
+          },
+          "when": [{"path": "$reads.table", "empty": false}, {"path": "$reads.table.counts.unplaced", "not": 0}]
+        },
+        {"type": "text", "value": "まだ置いていない科目はありません。", "tone": "good", "when": {"path": "$reads.table.counts.unplaced", "is": 0}}
+      ]
+    },
+    {
+      "type": "section",
+      "title": "学科を 1 つ選んで置き直す",
+      "body": [
+        {
+          "type": "form",
+          "fields": [
+            {
+              "name": "department",
+              "label": "学科",
+              "input": "select",
+              "required": true,
+              "optionsFrom": {"from": "$reads.departments.departments", "value": "{id}", "label": "{name}"}
+            },
+            {
+              "name": "strategy",
+              "label": "置き方",
+              "input": "select",
+              "required": true,
+              "value": "spread",
+              "options": [{"value": "spread", "label": "なるべく多くの曜日に散らす"}, {"value": "compact", "label": "なるべく少ない曜日にまとめる"}]
+            }
+          ],
+          "submit": {
+            "label": "外して置き直す",
+            "op": "timetable.rebuild",
+            "input": {"term": "{$props.term}"},
+            "confirm": "この学科の科目を全部外して、置き直します。今の並びには戻せません。",
+            "done": "{$result.placed} 件を置き直しました。",
+            "show": [{"type": "text", "value": "置けなかった科目: {$result.failed|join}", "tone": "warn", "when": {"path": "$result.failed", "empty": false}}]
+          }
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "空にする",
+      "body": [
+        {
+          "type": "action",
+          "label": "全部の科目を外す",
+          "op": "timetable.clear",
+          "input": {"term": "{$props.term}"},
+          "look": "danger",
+          "confirm": "この学期の時間割から、{$reads.table.counts.placed} 件の科目を全部外します。戻せません。",
+          "done": "空にしました。",
+          "screen": "/data-management",
+          "when": {"path": "$reads.table", "empty": false}
+        }
+      ]
+    }
+  ]
+}

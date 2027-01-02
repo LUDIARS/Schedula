@@ -1,0 +1,23 @@
+{
+  "notice-settings.save": {
+    "level": "write",
+    "about": "届け方 1 つの、知らせる事と時刻を決める",
+    "route": "PUT /api/m5/notifications/preferences",
+    "why": "口はあるが、前もっての知らせを 1 段奥の組 (reminder) で受ける。今の画面は「保存」を押しても、どこにも送っていない。",
+    "input": {
+      "channel": "=in_app|email|push",
+      "enabledEvents": ["text"],
+      "dayBefore": "flag",
+      "dayBeforeTime": "text:5",
+      "morningOf": "flag",
+      "morningOfTime": "text:5",
+      "before": "flag",
+      "beforeMinutes": "integer",
+      "quietHoursStart": "text:5",
+      "quietHoursEnd": "text:5"
+    },
+    "output": {"ok": "flag"},
+    "errors": ["X-User-Id header required"],
+    "note": "画面の口が、reminder の組に直して渡せば足りる。時刻は 18:00 の形、分は 5 から 60。今の Schedula は通知を自分では送らないので、この決まりを読む相手も決める。"
+  }
+}

@@ -1,0 +1,68 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "departments",
+ "title": "学科",
+ "address": "#departments",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"department-list","why":"科目を入れる学科をそろえます。"},{"part":"department-new","why":"新しい学科を足します。"}],
+ "parts": ["department-list","department-new"],
+ "reads": [
+  {
+   "op": "departments.list",
+   "level": "read",
+   "about": "学科の一覧",
+   "route": "GET /api/school/m1/departments",
+   "planned": {"route":"GET /api/school/m1/departments","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {},
+   "output": {"departments[].id":{"type":"string","text":"文字","required":true},"departments[].name":{"type":"string","text":"文字","required":true}},
+   "empty": ["学科はまだありません。"],
+   "errors": {"Forbidden":"この操作をする役割がありません。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["department-list"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "departments.add",
+   "level": "write",
+   "about": "学科を足す",
+   "route": "POST /api/school/m1/departments",
+   "planned": {"route":"POST /api/school/m1/departments","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {"name":{"type":"string","required":true,"from":["入力欄「学科の名前」"]}},
+   "confirm": false,
+   "output": {},
+   "errors": {"Forbidden":"この操作をする役割がありません。","Authentication required":"ログインしてください。","name is required":"名前を入れてください。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["department-new"]
+  },
+  {
+   "op": "departments.rename",
+   "level": "write",
+   "about": "学科の名前を直す",
+   "route": "PUT /api/school/m1/departments/:id",
+   "planned": {"route":"PUT /api/school/m1/departments/:id","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {"name":{"type":"string","required":true,"from":["入力欄「名前」"]},"id":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": false,
+   "output": {},
+   "errors": {"Forbidden":"この操作をする役割がありません。","Authentication required":"ログインしてください。","name is required":"名前を入れてください。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["department-list"]
+  },
+  {
+   "op": "departments.remove",
+   "level": "human",
+   "about": "学科を消す",
+   "route": "DELETE /api/school/m1/departments/:id",
+   "planned": {"route":"DELETE /api/school/m1/departments/:id","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {"id":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Forbidden":"この操作をする役割がありません。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["department-list"]
+  }
+ ],
+ "links": ["#hub-school"]
+}

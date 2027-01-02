@@ -1,0 +1,78 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "talk-task",
+ "title": "会話から作ったタスク 1 つ",
+ "address": "#talk-task",
+ "menu": false,
+ "own": false,
+ "state": {"group":"","task":""},
+ "needs": [{"part":"talk-task-view","why":"もとの文を読んで、何を頼まれたかを確かめます。"}],
+ "parts": ["talk-task-view"],
+ "reads": [
+  {
+   "op": "talk-tasks.show",
+   "level": "read",
+   "about": "タスク 1 つと、変わった記録",
+   "route": "GET /api/machina/groups/:groupId/tasks/:taskId",
+   "planned": {"route":"GET /api/machina/groups/:groupId/tasks/:taskId","why":"会話からタスクを作る機能は、別のサービスへ移り、サーバの側は消した (`CLAUDE.md`)。画面 (`frontend/src/pages/MachinaPage.tsx`) と表だけが残っていて、口が無い。"},
+   "input": {"group":{"type":"string","required":true,"from":["{$props.group}"]},"id":{"type":"string","required":true,"from":["{$props.task}"]}},
+   "output": {
+    "logs[].action": {"type":"string","text":"文字","required":true},
+    "logs[].createdAt": {"type":"string","text":"ISO 8601 の時刻","required":true},
+    "logs[].id": {"type":"string","text":"文字","required":true},
+    "logs[].performedBy": {"type":"string","text":"文字","required":true},
+    "logs[].reason": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "task.assigneeName": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "task.confidence": {"type":"integer","text":"整数","required":true},
+    "task.description": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "task.dueDate": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "task.isCriticalPath": {"type":"boolean","text":"真偽","required":true},
+    "task.pmTaskId": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "task.priority": {"type":"string","enum":["low","medium","high","critical"],"text":"`low` `medium` `high` `critical`","required":true},
+    "task.relayedToPm": {"type":"boolean","text":"真偽","required":true},
+    "task.source": {"type":"string","enum":["auto","command","manual"],"text":"`auto` `command` `manual`","required":true},
+    "task.sourcePlatform": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "task.sourceText": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "task.status": {"type":"string","enum":["pending","in_progress","done","cancelled"],"text":"`pending` `in_progress` `done` `cancelled`","required":true},
+    "task.title": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["まだ変わっていません。"],
+   "errors": {"Authentication required":"ログインしてください。","Not a member":"このグループに入っていません。","Task not found":"そのタスクは見つかりません。もう消されています。"},
+   "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。作り直す前に、この画面をこのサービスに残すかを決める。",
+   "parts": ["talk-task-view"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "talk-tasks.set-status",
+   "level": "write",
+   "about": "タスクの進み具合を変える",
+   "route": "PUT /api/machina/groups/:groupId/tasks/:taskId",
+   "planned": {"route":"PUT /api/machina/groups/:groupId/tasks/:taskId","why":"会話からタスクを作る機能は、別のサービスへ移り、サーバの側は消した (`CLAUDE.md`)。画面 (`frontend/src/pages/MachinaPage.tsx`) と表だけが残っていて、口が無い。"},
+   "input": {
+    "group": {"type":"string","required":true,"from":["{$props.group}"]},
+    "id": {"type":"string","required":true,"from":["{$props.task}"]},
+    "status": {"type":"string","enum":["pending","in_progress","done","cancelled"],"required":true,"from":["pending","in_progress","done","cancelled"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Not a member":"このグループに入っていません。","Task not found":"そのタスクは見つかりません。もう消されています。"},
+   "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。作り直す前に、この画面をこのサービスに残すかを決める。",
+   "parts": ["talk-task-view"]
+  },
+  {
+   "op": "talk-tasks.remove",
+   "level": "human",
+   "about": "タスクを消す",
+   "route": "DELETE /api/machina/groups/:groupId/tasks/:taskId",
+   "planned": {"route":"DELETE /api/machina/groups/:groupId/tasks/:taskId","why":"会話からタスクを作る機能は、別のサービスへ移り、サーバの側は消した (`CLAUDE.md`)。画面 (`frontend/src/pages/MachinaPage.tsx`) と表だけが残っていて、口が無い。"},
+   "input": {"group":{"type":"string","required":true,"from":["{$props.group}"]},"id":{"type":"string","required":true,"from":["{$props.task}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Not a member":"このグループに入っていません。","Task not found":"そのタスクは見つかりません。もう消されています。"},
+   "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。作り直す前に、この画面をこのサービスに残すかを決める。",
+   "parts": ["talk-task-view"]
+  }
+ ],
+ "links": ["#talk-tasks"]
+}

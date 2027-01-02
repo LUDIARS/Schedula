@@ -1,0 +1,13 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "settings",
+  "title": "設定",
+  "needs": [{"part": "settings-base", "why": "アプリの名前と、ログインの長さを決めます。"}, {"part": "group-new", "why": "新しいグループを用意します。"}],
+  "body": [
+    {"type": "link", "label": "管理の入口へ戻る", "go": "hub-admin"},
+    {"type": "part", "part": "settings-base"},
+    {"type": "part", "part": "group-new"},
+    {"type": "part", "part": "settings-export"}
+  ]
+}

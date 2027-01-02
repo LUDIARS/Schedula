@@ -1,0 +1,33 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "vote-new",
+ "title": "日程調整を作る",
+ "address": "#vote-new",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"vote-new","why":"候補を並べて、みんなに聞き始めます。"}],
+ "parts": ["vote-new"],
+ "reads": [],
+ "acts": [
+  {
+   "op": "votes.create",
+   "level": "write",
+   "about": "ログインした人どうしの日程調整を作る",
+   "route": "POST /api/voting/events",
+   "planned": {"route":"POST /api/voting/events","why":"口はあるが、候補を文字の並びで受ける。宣言の入力の欄では、いくつでも足せる並びを作れない。"},
+   "input": {
+    "title": {"type":"string","maxLength":200,"required":true,"from":["入力欄「題名」"]},
+    "deadline": {"type":"string","required":false,"from":["入力欄「答えの締め切り」"]},
+    "description": {"type":"string","maxLength":2000,"required":false,"from":["入力欄「説明」"]},
+    "candidates": {"type":"string","maxLength":6000,"required":true,"from":["入力欄「候補」"]}
+   },
+   "confirm": true,
+   "output": {"id":{"type":"string","text":"文字","required":true}},
+   "errors": {"Authentication required":"ログインしてください。","title and candidates are required":"題名と候補を入れてください。"},
+   "note": "画面の口が、1 行に 1 つの候補を並びに分けて渡せば足りる (今の画面と同じ分け方)。",
+   "parts": ["vote-new"]
+  }
+ ],
+ "links": ["#vote","#votes"]
+}

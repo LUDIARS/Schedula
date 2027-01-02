@@ -1,0 +1,71 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "instructor-hours",
+  "title": "講師が出られる曜日と時限",
+  "props": {"instructor": {"type": "text"}},
+  "reads": {"hours": {"op": "instructor-hours.show", "input": {"id": "{$props.instructor}"}}},
+  "words": {"day": {"0": "月", "1": "火", "2": "水", "3": "木", "4": "金", "5": "土", "6": "日"}},
+  "body": [
+    {"type": "text", "value": "{$reads.hours.name}。いま {$reads.hours.count} コマに出られます。", "when": {"path": "$reads.hours", "empty": false}},
+    {
+      "type": "row",
+      "body": [
+        {
+          "type": "action",
+          "label": "全部の時限に出られる",
+          "op": "instructor-hours.fill",
+          "input": {"id": "{$props.instructor}", "open": true},
+          "confirm": "{$reads.hours.name} を、1 週間の全部の時限に出られるようにします。今の決まりは消えます。",
+          "done": "決めました。"
+        },
+        {
+          "type": "action",
+          "label": "どの時限にも出られない",
+          "op": "instructor-hours.fill",
+          "input": {"id": "{$props.instructor}", "open": false},
+          "confirm": "{$reads.hours.name} の出られる時限を、全部外します。今の決まりは消えます。",
+          "done": "外しました。"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "from": "$reads.hours.days",
+      "key": "day",
+      "title": "{day|words:day}曜",
+      "badges": [
+        {"value": "{periods|count} コマ", "tone": "good", "when": {"path": "periods", "empty": false}},
+        {"value": "出られない", "tone": "soft", "when": {"path": "periods", "empty": true}}
+      ],
+      "body": [
+        {
+          "type": "form",
+          "fields": [
+            {
+              "name": "periods",
+              "label": "出られる時限",
+              "input": "checks",
+              "options": [
+                {"value": "0", "label": "1 限 (9:30–10:30)"},
+                {"value": "1", "label": "2 限 (10:30–11:30)"},
+                {"value": "2", "label": "3 限 (11:30–12:30)"},
+                {"value": "3", "label": "4 限 (12:30–13:30)"},
+                {"value": "4", "label": "5 限 (13:30–14:30)"},
+                {"value": "5", "label": "6 限 (14:30–15:30)"},
+                {"value": "6", "label": "7 限 (15:30–16:30)"},
+                {"value": "7", "label": "8 限 (16:30–17:30)"},
+                {"value": "8", "label": "9 限 (17:30–18:30)"},
+                {"value": "9", "label": "10 限 (18:30–19:30)"},
+                {"value": "10", "label": "11 限 (19:30–20:30)"}
+              ],
+              "value": "{periods}",
+              "blank": []
+            }
+          ],
+          "submit": {"label": "この曜日を保存する", "op": "instructor-hours.save-day", "input": {"id": "{$props.instructor}", "day": "{day}"}, "done": "保存しました。"}
+        }
+      ]
+    }
+  ]
+}

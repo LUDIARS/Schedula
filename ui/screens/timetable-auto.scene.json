@@ -1,0 +1,24 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "timetable-auto",
+  "title": "時間割を自動で置く",
+  "needs": [{"part": "timetable-fill", "why": "手で置ききれない科目を、まとめて置きます。"}],
+  "state": {"term": ""},
+  "body": [
+    {
+      "type": "row",
+      "body": [
+        {"type": "link", "label": "学校の時間割へ戻る", "go": "hub-school"},
+        {"type": "link", "label": "見て置く", "go": "timetable", "with": {"term": "{$state.term}"}},
+        {"type": "link", "label": "自動で置く", "go": "timetable-auto", "with": {"term": "{$state.term}"}},
+        {"type": "link", "label": "予定にする", "go": "timetable-finish", "with": {"term": "{$state.term}"}}
+      ]
+    },
+    {"type": "part", "part": "term-pick", "with": {"term": "{$state.term}"}, "on": {"pick": {"set": {"term": "{$event.term}"}}}},
+    {"type": "text", "value": "一覧から、学期を 1 つ選んでください。", "tone": "soft", "when": {"path": "$state.term", "empty": true}},
+    {"type": "part", "part": "timetable-counts", "with": {"term": "{$state.term}"}, "when": {"path": "$state.term", "empty": false}},
+    {"type": "part", "part": "timetable-fill", "with": {"term": "{$state.term}"}, "when": {"path": "$state.term", "empty": false}},
+    {"type": "part", "part": "timetable-grid", "with": {"term": "{$state.term}"}, "when": {"path": "$state.term", "empty": false}}
+  ]
+}

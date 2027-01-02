@@ -1,0 +1,79 @@
+{
+  "account.me": {
+    "level": "read",
+    "about": "ログインしている人",
+    "route": "GET /api/auth/me",
+    "at": "src/auth/routes.ts",
+    "input": {},
+    "output": {"id": "text", "name": "text", "email": "text", "role": "=admin|group_leader|general", "major": "text?", "calendarAccessId": "text?"},
+    "errors": ["No token provided", "User not found"]
+  },
+  "users.list": {
+    "level": "read",
+    "about": "登録している人。管理者には全員、ほかの人には同じグループの人",
+    "route": "GET /api/auth/users/list",
+    "at": "src/auth/routes.ts",
+    "note": "ログインの元 (Cernere) が答えない時、name は user- で始まる仮の名前になる。",
+    "input": {},
+    "output": {
+      "users": [
+        {
+          "id": "text",
+          "name": "text",
+          "email": "text",
+          "role": "=admin|group_leader|general",
+          "major": "text?",
+          "createdAt": "iso",
+          "groups": [{"id": "text", "name": "text", "role": "=owner|leader|member"}]
+        }
+      ]
+    },
+    "errors": ["No token provided"]
+  },
+  "profile.show": {
+    "level": "read",
+    "about": "自分のプロフィールと、グループごとの役割",
+    "route": "GET /api/profile/me",
+    "at": "modules/profile/routes.ts",
+    "note": "プロフィールは Cernere の答えを渡す。Cernere が断った時は、その文がそのまま返る。",
+    "input": {},
+    "output": {
+      "profile": {
+        "userId": "text",
+        "name": "text",
+        "displayName": "text",
+        "email": "text",
+        "avatarUrl": "text?",
+        "role": "text",
+        "bio": "text",
+        "roleTitle": "text",
+        "expertise": ["text"],
+        "hobbies": ["text"]
+      },
+      "projectRoles": [{"id": "text", "groupId": "text", "roleName": "text"}]
+    },
+    "errors": ["Unauthorized", "Cernere WS is not connected"]
+  },
+  "profile.save": {
+    "level": "write",
+    "about": "表示名と紹介を保存する",
+    "route": "PUT /api/profile/me",
+    "at": "modules/profile/routes.ts",
+    "input": {"displayName?": "text?", "bio?": "text"},
+    "output": {
+      "message": "text",
+      "profile": {"userId": "text", "displayName": "text", "avatarUrl": "text?", "bio": "text", "roleTitle": "text", "expertise": ["text"], "hobbies": ["text"]}
+    },
+    "errors": ["Unauthorized", "Cernere WS is not connected"]
+  },
+  "profile.save-roles": {
+    "level": "write",
+    "about": "1 つのグループでの自分の役割を書き直す",
+    "route": "PUT /api/profile/me/roles/:groupId",
+    "at": "modules/profile/routes.ts",
+    "note": "今の口の roles は文字の並び。画面の口が、コンマで区切った 1 つの文を並びに分けて渡す (今の画面と同じ分け方)。空の文は、役割を全部外す。",
+    "input": {"groupId": "text", "roles": "text"},
+    "output": {"message": "text", "roles": [{"id": "text", "groupId": "text", "roleName": "text"}]},
+    "errors": ["Unauthorized", "このグループのメンバーではありません"]
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "talk-tasks.list": {
+    "level": "read",
+    "about": "会話から作ったタスク",
+    "route": "GET /api/machina/groups/:groupId/tasks",
+    "why": "会話からタスクを作る機能は、別のサービスへ移り、サーバの側は消した (`CLAUDE.md`)。画面 (`frontend/src/pages/MachinaPage.tsx`) と表だけが残っていて、口が無い。",
+    "input": {"group": "text", "status?": "text"},
+    "output": {
+      "tasks": [
+        {
+          "id": "text",
+          "title": "text",
+          "description": "text?",
+          "status": "=pending|in_progress|done|cancelled",
+          "priority": "=low|medium|high|critical",
+          "assigneeName": "text?",
+          "dueDate": "text?",
+          "source": "=auto|command|manual",
+          "sourcePlatform": "text?",
+          "sourceText": "text?",
+          "confidence": "integer",
+          "isCriticalPath": "flag",
+          "relayedToPm": "flag",
+          "pmTaskId": "text?",
+          "createdAt": "iso"
+        }
+      ]
+    },
+    "errors": ["Authentication required", "Not a member"],
+    "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。作り直す前に、この画面をこのサービスに残すかを決める。"
+  },
+  "talk-tasks.show": {
+    "level": "read",
+    "about": "タスク 1 つと、変わった記録",
+    "route": "GET /api/machina/groups/:groupId/tasks/:taskId",
+    "why": "会話からタスクを作る機能は、別のサービスへ移り、サーバの側は消した (`CLAUDE.md`)。画面 (`frontend/src/pages/MachinaPage.tsx`) と表だけが残っていて、口が無い。",
+    "input": {"group": "text", "id": "text"},
+    "output": {
+      "task": {
+        "id": "text",
+        "title": "text",
+        "description": "text?",
+        "status": "=pending|in_progress|done|cancelled",
+        "priority": "=low|medium|high|critical",
+        "assigneeName": "text?",
+        "dueDate": "text?",
+        "source": "=auto|command|manual",
+        "sourcePlatform": "text?",
+        "sourceText": "text?",
+        "confidence": "integer",
+        "isCriticalPath": "flag",
+        "relayedToPm": "flag",
+        "pmTaskId": "text?",
+        "createdAt": "iso"
+      },
+      "logs": [{"id": "text", "action": "text", "reason": "text?", "performedBy": "text", "createdAt": "iso"}]
+    },
+    "errors": ["Authentication required", "Not a member", "Task not found"],
+    "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。作り直す前に、この画面をこのサービスに残すかを決める。"
+  },
+  "talk-tasks.add": {
+    "level": "write",
+    "about": "タスクを手で足す",
+    "route": "POST /api/machina/groups/:groupId/tasks",
+    "why": "会話からタスクを作る機能は、別のサービスへ移り、サーバの側は消した (`CLAUDE.md`)。画面 (`frontend/src/pages/MachinaPage.tsx`) と表だけが残っていて、口が無い。",
+    "input": {"group": "text", "title": "text:200", "description?": "text:2000", "priority": "=low|medium|high|critical", "dueDate?": "text"},
+    "output": {"id": "text", "message": "text"},
+    "errors": ["Authentication required", "Not a member"],
+    "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。作り直す前に、この画面をこのサービスに残すかを決める。"
+  },
+  "talk-tasks.set-status": {
+    "level": "write",
+    "about": "タスクの進み具合を変える",
+    "route": "PUT /api/machina/groups/:groupId/tasks/:taskId",
+    "why": "会話からタスクを作る機能は、別のサービスへ移り、サーバの側は消した (`CLAUDE.md`)。画面 (`frontend/src/pages/MachinaPage.tsx`) と表だけが残っていて、口が無い。",
+    "input": {"group": "text", "id": "text", "status": "=pending|in_progress|done|cancelled"},
+    "output": {"message": "text"},
+    "errors": ["Authentication required", "Not a member", "Task not found"],
+    "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。作り直す前に、この画面をこのサービスに残すかを決める。"
+  },
+  "talk-tasks.remove": {
+    "level": "human",
+    "about": "タスクを消す",
+    "route": "DELETE /api/machina/groups/:groupId/tasks/:taskId",
+    "why": "会話からタスクを作る機能は、別のサービスへ移り、サーバの側は消した (`CLAUDE.md`)。画面 (`frontend/src/pages/MachinaPage.tsx`) と表だけが残っていて、口が無い。",
+    "input": {"group": "text", "id": "text"},
+    "output": {"deleted": "text"},
+    "errors": ["Authentication required", "Not a member", "Task not found"],
+    "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。作り直す前に、この画面をこのサービスに残すかを決める。"
+  },
+  "talk-channels.list": {
+    "level": "read",
+    "about": "会話を読み取るチャンネル",
+    "route": "GET /api/machina/groups/:groupId/monitors",
+    "why": "会話からタスクを作る機能は、別のサービスへ移り、サーバの側は消した (`CLAUDE.md`)。画面 (`frontend/src/pages/MachinaPage.tsx`) と表だけが残っていて、口が無い。",
+    "input": {"group": "text"},
+    "output": {"monitors": [{"id": "text", "platform": "=slack|discord", "channelId": "text", "channelName": "text", "isActive": "flag", "createdAt": "iso"}]},
+    "errors": ["Authentication required", "Not a member"],
+    "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。作り直す前に、この画面をこのサービスに残すかを決める。"
+  },
+  "talk-channels.add": {
+    "level": "human",
+    "about": "チャンネルの会話を読み取り始める",
+    "route": "POST /api/machina/groups/:groupId/monitors",
+    "why": "会話からタスクを作る機能は、別のサービスへ移り、サーバの側は消した (`CLAUDE.md`)。画面 (`frontend/src/pages/MachinaPage.tsx`) と表だけが残っていて、口が無い。",
+    "input": {"group": "text", "platform": "=slack|discord", "channelId": "text:100", "channelName": "text:100"},
+    "output": {"id": "text", "message": "text"},
+    "errors": ["Authentication required", "Not a member"],
+    "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。作り直す前に、この画面をこのサービスに残すかを決める。"
+  },
+  "talk-channels.switch": {
+    "level": "human",
+    "about": "会話の読み取りを始めるか、止める",
+    "route": "PUT /api/machina/groups/:groupId/monitors/:monitorId",
+    "why": "会話からタスクを作る機能は、別のサービスへ移り、サーバの側は消した (`CLAUDE.md`)。画面 (`frontend/src/pages/MachinaPage.tsx`) と表だけが残っていて、口が無い。",
+    "input": {"group": "text", "id": "text", "isActive": "flag"},
+    "output": {"message": "text"},
+    "errors": ["Authentication required", "Not a member"],
+    "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。作り直す前に、この画面をこのサービスに残すかを決める。"
+  },
+  "talk-channels.remove": {
+    "level": "human",
+    "about": "チャンネルを外す",
+    "route": "DELETE /api/machina/groups/:groupId/monitors/:monitorId",
+    "why": "会話からタスクを作る機能は、別のサービスへ移り、サーバの側は消した (`CLAUDE.md`)。画面 (`frontend/src/pages/MachinaPage.tsx`) と表だけが残っていて、口が無い。",
+    "input": {"group": "text", "id": "text"},
+    "output": {"deleted": "text"},
+    "errors": ["Authentication required", "Not a member"],
+    "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。作り直す前に、この画面をこのサービスに残すかを決める。"
+  },
+  "talk-try.read": {
+    "level": "write",
+    "about": "文を 1 つ読ませて、タスクになるかを試す",
+    "route": "POST /api/machina/analyze",
+    "why": "会話からタスクを作る機能は、別のサービスへ移り、サーバの側は消した (`CLAUDE.md`)。画面 (`frontend/src/pages/MachinaPage.tsx`) と表だけが残っていて、口が無い。",
+    "input": {"text": "text:2000"},
+    "output": {
+      "analysis": {
+        "shouldCreateTask": "flag",
+        "title": "text",
+        "priority": "=low|medium|high|critical",
+        "assigneeHint": "text?",
+        "dueDateHint": "text?",
+        "confidence": "number",
+        "reasoning": "text",
+        "isCompletion": "flag"
+      }
+    },
+    "errors": ["Authentication required"],
+    "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。作り直す前に、この画面をこのサービスに残すかを決める。"
+  }
+}

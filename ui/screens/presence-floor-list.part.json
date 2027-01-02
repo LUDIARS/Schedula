@@ -1,0 +1,59 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "presence-floor-list",
+  "title": "WiFi の名前と階の対応",
+  "reads": {"map": {"op": "presence-floors.list"}},
+  "body": [
+    {
+      "type": "list",
+      "from": "$reads.map.entries",
+      "key": "id",
+      "title": "{ssidPattern}",
+      "sort": [{"by": "sortOrder"}],
+      "empty": "対応はまだありません。",
+      "lines": ["{buildingLabel} {floorLabel}"],
+      "body": [
+        {
+          "type": "fold",
+          "title": "直す、外す",
+          "body": [
+            {
+              "type": "form",
+              "fields": [
+                {"name": "ssidPattern", "label": "WiFi の名前", "input": "text", "required": true, "max": 64, "value": "{ssidPattern}"},
+                {"name": "floorLabel", "label": "階", "input": "text", "required": true, "max": 64, "value": "{floorLabel}"},
+                {"name": "buildingLabel", "label": "建物", "input": "text", "max": 64, "value": "{buildingLabel}", "blank": null}
+              ],
+              "submit": {"label": "保存する", "op": "presence-floors.save", "input": {"id": "{id}"}, "done": "保存しました。"}
+            },
+            {
+              "type": "action",
+              "label": "外す",
+              "op": "presence-floors.remove",
+              "input": {"id": "{id}"},
+              "confirm": "WiFi「{ssidPattern}」と {floorLabel} の対応を外します。",
+              "done": "外しました。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "足す",
+      "body": [
+        {
+          "type": "form",
+          "fields": [
+            {"name": "ssidPattern", "label": "WiFi の名前", "input": "text", "required": true, "max": 64, "hint": "* は、何文字でも当てはまる印です。例: SCHOOL_*F"},
+            {"name": "floorLabel", "label": "階", "input": "text", "required": true, "max": 64},
+            {"name": "buildingLabel", "label": "建物", "input": "text", "max": 64}
+          ],
+          "submit": {"label": "足す", "op": "presence-floors.add", "done": "足しました。"}
+        }
+      ]
+    },
+    {"type": "text", "value": "変えられるのは、管理者だけです。", "tone": "soft"}
+  ]
+}

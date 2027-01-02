@@ -1,0 +1,141 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "poll-manage",
+ "title": "日程調整を管理する",
+ "about": "作った人だけが開けます。",
+ "address": "#poll-manage",
+ "menu": false,
+ "own": true,
+ "state": {"poll":""},
+ "needs": [{"part":"poll-decide","why":"人の集まる日を選んで、日程を決めます。"},{"part":"poll-settings","why":"締め切りと知らせ方を直し、要らなくなれば消します。"}],
+ "parts": ["poll-decide","poll-manage-head","poll-people","poll-settings"],
+ "reads": [
+  {
+   "op": "polls.manage",
+   "level": "read",
+   "about": "作った人が見る、日程調整 1 つの全部",
+   "route": "GET /api/public-poll/events/:publicId/admin",
+   "input": {"poll":{"type":"string","required":true,"from":["{$props.poll}"]}},
+   "output": {
+    "candidates[].id": {"type":"string","text":"文字","required":true},
+    "candidates[].label": {"type":"string","text":"文字","required":true},
+    "candidates[].sortOrder": {"type":"integer","text":"整数","required":true},
+    "event.autoFinalize": {"type":"boolean","text":"真偽","required":true},
+    "event.creatorName": {"type":"string","text":"文字","required":true},
+    "event.deadline": {"type":["string","null"],"text":"ISO 8601 の時刻 (空あり)","required":true},
+    "event.description": {"type":"string","text":"文字","required":true},
+    "event.discordConfigured": {"type":"boolean","text":"真偽","required":true},
+    "event.discordWebhookMasked": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "event.finalizedCandidateId": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "event.finalizedEndTime": {"type":["string","null"],"text":"ISO 8601 の時刻 (空あり)","required":true},
+    "event.finalizedStartTime": {"type":["string","null"],"text":"ISO 8601 の時刻 (空あり)","required":true},
+    "event.reminderOffsets": {"type":"array","text":"整数の並び","required":true},
+    "event.status": {"type":"string","enum":["open","finalized","closed"],"text":"`open` `finalized` `closed`","required":true},
+    "event.title": {"type":"string","text":"文字","required":true},
+    "event.viewUrl": {"type":"string","text":"文字","required":true},
+    "participants": {"type":"array","text":"並び","required":true},
+    "tally[].candidateId": {"type":"string","text":"文字","required":true},
+    "tally[].maybe": {"type":"integer","text":"整数","required":true},
+    "tally[].ng": {"type":"integer","text":"整数","required":true},
+    "tally[].ok": {"type":"integer","text":"整数","required":true},
+    "tally[].score": {"type":"integer","text":"整数","required":true}
+   },
+   "empty": ["候補がありません。"],
+   "errors": {"見つかりません":"この日程調整は開けません。消されたか、住所が途中で切れています。"},
+   "note": "管理の鍵は、ページの住所 (?k=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。",
+   "parts": ["poll-decide","poll-manage-head","poll-settings"]
+  },
+  {
+   "op": "polls.answers",
+   "level": "read",
+   "about": "一人ずつの答えと、自分の前の答え",
+   "route": "GET /api/public-poll/events/:publicId",
+   "planned": {"route":"GET /api/public-poll/events/:publicId","why":"口はあるが、一人の答えを、候補の番号を名前にした組で返す。名前が決まらないので、画面に並べられない。"},
+   "input": {"poll":{"type":"string","required":true,"from":["{$props.poll}"]}},
+   "output": {
+    "participants": {"type":"array","text":"並び","required":true},
+    "participants[].answers[].answer": {"type":"string","enum":["ok","maybe","ng"],"text":"`ok` `maybe` `ng`","required":true},
+    "participants[].answers[].candidateId": {"type":"string","text":"文字","required":true},
+    "participants[].answers[].label": {"type":"string","text":"文字","required":true},
+    "participants[].comment": {"type":"string","text":"文字","required":true},
+    "participants[].id": {"type":"string","text":"文字","required":true},
+    "participants[].name": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["まだだれも答えていません。"],
+   "errors": {"見つかりません":"この日程調整は開けません。消されたか、住所が途中で切れています。"},
+   "note": "画面の口が、候補の順の並びに直して渡せば足りる。mine は、このブラウザから答えた人の分。今は答えを直す鍵をブラウザの中 (localStorage) に置いているが、画面の口が cookie (HttpOnly) で持つ。開く鍵は、ページの住所 (?t=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。",
+   "parts": ["poll-people"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "polls.reopen",
+   "level": "human",
+   "about": "決めた日程を取り消し、答えを受け付ける",
+   "route": "POST /api/public-poll/events/:publicId/reopen",
+   "input": {"poll":{"type":"string","required":true,"from":["{$props.poll}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"見つかりません":"この日程調整は開けません。消されたか、住所が途中で切れています。"},
+   "note": "管理の鍵は、ページの住所 (?k=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。 Discord への知らせは出ない。",
+   "parts": ["poll-manage-head"]
+  },
+  {
+   "op": "polls.decide",
+   "level": "human",
+   "about": "候補を 1 つ選んで、日程を決める",
+   "route": "POST /api/public-poll/events/:publicId/finalize",
+   "input": {"poll":{"type":"string","required":true,"from":["{$props.poll}"]},"candidateId":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": true,
+   "output": {"discordSent":{"type":"boolean","text":"真偽","required":true}},
+   "errors": {"見つかりません":"この日程調整は開けません。消されたか、住所が途中で切れています。","すでに確定済みです":"もう日が決まっています。","candidateId は必須です":"決める日を選んでください。","候補が見つかりません":"その候補は見つかりません。読み直してください。"},
+   "note": "管理の鍵は、ページの住所 (?k=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。",
+   "parts": ["poll-decide"]
+  },
+  {
+   "op": "polls.save",
+   "level": "human",
+   "about": "日程調整の題名、締め切り、知らせ方を直す",
+   "route": "PUT /api/public-poll/events/:publicId/settings",
+   "planned": {"route":"PUT /api/public-poll/events/:publicId/settings","why":"口はあるが、前もっての知らせを数の並びで受ける。宣言の選ぶ欄は文字を返す。"},
+   "input": {
+    "title": {"type":"string","maxLength":200,"required":true,"from":["入力欄「題名」"]},
+    "description": {"type":"string","maxLength":2000,"required":true,"from":["入力欄「説明」"]},
+    "deadline": {"type":["string","null"],"required":true,"from":["入力欄「答えの締め切り」"]},
+    "autoFinalize": {"type":"boolean","required":true,"from":["入力欄「締め切りの時に自動で決める」"]},
+    "reminders": {"type":"array","items":{"type":"string"},"required":true,"from":["入力欄「決まった日の前に知らせる時」"]},
+    "poll": {"type":"string","required":true,"from":["{$props.poll}"]}
+   },
+   "confirm": true,
+   "output": {},
+   "errors": {"見つかりません":"この日程調整は開けません。消されたか、住所が途中で切れています。","deadline が不正です":"締め切りの日時が正しくありません。","不正なリクエストです":"送った中身を読めませんでした。もう一度試してください。"},
+   "note": "画面の口が、reminders を数に直し、reminderOffsets として渡せば足りる。管理の鍵は、ページの住所 (?k=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。",
+   "parts": ["poll-settings"]
+  },
+  {
+   "op": "polls.clear-discord",
+   "level": "human",
+   "about": "Discord への知らせをやめる",
+   "route": "PUT /api/public-poll/events/:publicId/settings",
+   "input": {"poll":{"type":"string","required":true,"from":["{$props.poll}"]},"discordWebhookUrl":{"type":["string","null"],"required":true,"from":["null"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"見つかりません":"この日程調整は開けません。消されたか、住所が途中で切れています。","不正なリクエストです":"送った中身を読めませんでした。もう一度試してください。"},
+   "note": "管理の鍵は、ページの住所 (?k=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。 discordWebhookUrl に null を送ると、送り先が消える。",
+   "parts": ["poll-settings"]
+  },
+  {
+   "op": "polls.remove",
+   "level": "human",
+   "about": "日程調整を、答えごと消す",
+   "route": "DELETE /api/public-poll/events/:publicId",
+   "input": {"poll":{"type":"string","required":true,"from":["{$props.poll}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"見つかりません":"この日程調整は開けません。消されたか、住所が途中で切れています。"},
+   "note": "管理の鍵は、ページの住所 (?k=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。",
+   "parts": ["poll-settings"]
+  }
+ ],
+ "links": ["#poll-new"]
+}

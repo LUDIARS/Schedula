@@ -1,0 +1,12 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "sync-google",
+  "title": "予定を Google へ送る",
+  "needs": [{"part": "google-sync", "why": "送れる状態かを確かめて、まとめて送ります。"}, {"part": "google-sync-logs", "why": "失敗した物が無いかを見ます。"}],
+  "body": [
+    {"type": "row", "body": [{"type": "link", "label": "ほかの機能へ戻る", "go": "hub-more"}, {"type": "link", "label": "Google とのつながり", "go": "google-calendar"}]},
+    {"type": "part", "part": "google-sync"},
+    {"type": "part", "part": "google-sync-logs"}
+  ]
+}

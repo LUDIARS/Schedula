@@ -1,0 +1,63 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "api-client-list",
+  "title": "外のアプリに出した鍵",
+  "reads": {"clients": {"op": "api-clients.list"}},
+  "body": [
+    {
+      "type": "list",
+      "from": "$reads.clients.clients",
+      "key": "id",
+      "empty": "出した鍵はありません。",
+      "title": "{name}",
+      "badges": [
+        {"value": "使える", "tone": "good", "when": {"path": "isActive", "is": true}},
+        {"value": "止めてある", "tone": "soft", "when": {"path": "isActive", "is": false}},
+        {"value": "カレンダー", "tone": "plain", "when": {"path": "scopes", "has": "calendar"}},
+        {"value": "前もっての知らせ", "tone": "plain", "when": {"path": "scopes", "has": "reminders"}},
+        {"value": "予定の決まり", "tone": "plain", "when": {"path": "scopes", "has": "schedules"}}
+      ],
+      "lines": ["ID {clientId}", "作った日時 {createdAt|datetime}、最後に使った日時 {lastUsedAt|datetime|or:まだ無い}"],
+      "body": [
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "action",
+              "label": "止める",
+              "op": "api-clients.switch",
+              "input": {"id": "{id}", "isActive": false},
+              "confirm": "「{name}」の鍵を止めます。このアプリは、すぐ Schedula を使えなくなります。",
+              "done": "止めました。",
+              "screen": "/api-keys",
+              "when": {"path": "isActive", "is": true}
+            },
+            {
+              "type": "action",
+              "label": "使えるようにする",
+              "op": "api-clients.switch",
+              "input": {"id": "{id}", "isActive": true},
+              "confirm": "「{name}」の鍵を、もう一度使えるようにします。",
+              "done": "使えるようにしました。",
+              "screen": "/api-keys",
+              "when": {"path": "isActive", "is": false}
+            },
+            {
+              "type": "action",
+              "label": "消す",
+              "op": "api-clients.remove",
+              "input": {"id": "{id}"},
+              "look": "danger",
+              "confirm": "「{name}」の鍵を消します。戻せません。このアプリは、すぐ Schedula を使えなくなります。",
+              "done": "消しました。",
+              "screen": "/api-keys"
+            }
+          ]
+        }
+      ]
+    },
+    {"type": "row", "body": [{"type": "link", "label": "今の画面で鍵を出す", "screen": "/api-keys"}, {"type": "link", "label": "今の画面で鍵を出し直す", "screen": "/api-keys"}]},
+    {"type": "text", "value": "鍵の値は 1 度しか出ないので、出す所と出し直す所は今の画面に残します。出し直すと、前の鍵はすぐ使えなくなります。", "tone": "soft"}
+  ]
+}

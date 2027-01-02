@@ -1,0 +1,105 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "myplan-list",
+  "title": "週の決まりの一覧",
+  "emits": {"open": ["id"]},
+  "reads": {"plans": {"op": "myplans.list"}},
+  "state": {"pattern": ""},
+  "words": {"pattern": {"basic": "ふだん", "special": "期間を決めた物"}},
+  "body": [
+    {
+      "type": "filter",
+      "state": "pattern",
+      "label": "種類",
+      "all": "すべて",
+      "options": [{"value": "basic", "label": "ふだん"}, {"value": "special", "label": "期間を決めた物"}]
+    },
+    {
+      "type": "list",
+      "from": "$reads.plans.plans",
+      "key": "id",
+      "title": "{name}",
+      "where": {"path": "patternType", "is": "{$state.pattern}"},
+      "empty": "週の決まりはありません。「作る」から始めてください。",
+      "badges": [
+        {"value": "{patternType|words:pattern}"},
+        {"value": "使っている", "tone": "good", "when": {"path": "isActive", "is": true}},
+        {"value": "止めてある", "tone": "soft", "when": {"path": "isActive", "is": false}}
+      ],
+      "lines": [
+        {
+          "value": "{validFrom|date|or:始まりは決めていない} から {validUntil|date|or:終わりは決めていない}",
+          "when": {"any": [{"path": "validFrom", "empty": false}, {"path": "validUntil", "empty": false}]}
+        }
+      ],
+      "body": [
+        {
+          "type": "section",
+          "title": "月曜",
+          "body": [{"type": "list", "from": "weeklySchedule.0", "key": "startTime", "title": "{startTime}–{endTime} {title}"}],
+          "when": {"path": "weeklySchedule.0", "empty": false}
+        },
+        {
+          "type": "section",
+          "title": "火曜",
+          "body": [{"type": "list", "from": "weeklySchedule.1", "key": "startTime", "title": "{startTime}–{endTime} {title}"}],
+          "when": {"path": "weeklySchedule.1", "empty": false}
+        },
+        {
+          "type": "section",
+          "title": "水曜",
+          "body": [{"type": "list", "from": "weeklySchedule.2", "key": "startTime", "title": "{startTime}–{endTime} {title}"}],
+          "when": {"path": "weeklySchedule.2", "empty": false}
+        },
+        {
+          "type": "section",
+          "title": "木曜",
+          "body": [{"type": "list", "from": "weeklySchedule.3", "key": "startTime", "title": "{startTime}–{endTime} {title}"}],
+          "when": {"path": "weeklySchedule.3", "empty": false}
+        },
+        {
+          "type": "section",
+          "title": "金曜",
+          "body": [{"type": "list", "from": "weeklySchedule.4", "key": "startTime", "title": "{startTime}–{endTime} {title}"}],
+          "when": {"path": "weeklySchedule.4", "empty": false}
+        },
+        {
+          "type": "section",
+          "title": "土曜",
+          "body": [{"type": "list", "from": "weeklySchedule.5", "key": "startTime", "title": "{startTime}–{endTime} {title}"}],
+          "when": {"path": "weeklySchedule.5", "empty": false}
+        },
+        {
+          "type": "section",
+          "title": "日曜",
+          "body": [{"type": "list", "from": "weeklySchedule.6", "key": "startTime", "title": "{startTime}–{endTime} {title}"}],
+          "when": {"path": "weeklySchedule.6", "empty": false}
+        },
+        {
+          "type": "row",
+          "body": [
+            {"type": "link", "label": "開いて直す", "emit": {"event": "open", "with": {"id": "{id}"}}},
+            {
+              "type": "action",
+              "label": "止める",
+              "op": "myplans.switch",
+              "input": {"id": "{id}", "isActive": false},
+              "confirm": "「{name}」を止めます。ここから作られた予定は、全部消えます。使うに戻すと、また作られます。",
+              "done": "止めました。",
+              "when": {"path": "isActive", "is": true}
+            },
+            {
+              "type": "action",
+              "label": "使う",
+              "op": "myplans.switch",
+              "input": {"id": "{id}", "isActive": true},
+              "done": "{$result.generatedEvents} 件の予定を入れました。",
+              "when": {"path": "isActive", "is": false}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

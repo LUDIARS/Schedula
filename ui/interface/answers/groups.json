@@ -1,0 +1,178 @@
+{
+  "groups.mine": {
+    "level": "read",
+    "about": "自分が入っているグループ",
+    "route": "GET /api/groups/my",
+    "at": "modules/group/routes.ts",
+    "input": {},
+    "output": {"groups": [{"id": "text", "name": "text", "description": "text?", "memberCount": "integer", "role": "=owner|leader|member", "createdAt": "iso"}]},
+    "errors": ["Authentication required"]
+  },
+  "groups.show": {
+    "level": "read",
+    "about": "グループ 1 つの説明、メンバー、予定、使う機能",
+    "route": "GET /api/groups/:id",
+    "at": "modules/group/routes.ts",
+    "find": "groupRoutes.get(\"/:id\"",
+    "note": "今の答えは、メンバーの name がいつも Unknown、email がいつも空になる。名前を Schedula の中に持たなくなったのに、ここだけが中の表から取っている。画面の口で、ログインの元 (Cernere) の名前に置き換える。",
+    "input": {"id": "text"},
+    "output": {
+      "group": {
+        "id": "text",
+        "name": "text",
+        "description": "text?",
+        "enabledModules": ["text"],
+        "members": [{"userId": "text", "name": "text", "email": "text", "role": "=owner|leader|member"}],
+        "schedules": [
+          {
+            "id": "text",
+            "groupId": "text",
+            "title": "text",
+            "description": "text?",
+            "day": "integer",
+            "period": "integer",
+            "duration": "integer",
+            "date": "text?",
+            "scheduleType": "=recurring|oneshot",
+            "label": "text?",
+            "createdBy": "text",
+            "createdAt": "iso"
+          }
+        ],
+        "events": [
+          {
+            "id": "text",
+            "groupId": "text",
+            "title": "text",
+            "description": "text?",
+            "date": "text",
+            "endDate": "text?",
+            "allDay": "flag",
+            "period": "integer?",
+            "duration": "integer?",
+            "eventType": "=event|holiday|examination_period|custom",
+            "createdBy": "text",
+            "createdAt": "iso"
+          }
+        ]
+      }
+    },
+    "errors": ["Authentication required", "Group not found", "Not a member of this group", "グループ情報の取得に失敗しました"]
+  },
+  "groups.create": {
+    "level": "write",
+    "about": "グループを作る。作った人がオーナーになる",
+    "route": "POST /api/groups",
+    "at": "modules/group/routes.ts",
+    "find": "groupRoutes.post(\"/\",",
+    "input": {"name": "text", "description?": "text"},
+    "output": {"groupId": "text", "message": "text"},
+    "errors": ["Authentication required", "name is required"]
+  },
+  "groups.join": {
+    "level": "write",
+    "about": "ID でグループに入る",
+    "route": "POST /api/groups/:id/join",
+    "at": "modules/group/routes.ts",
+    "input": {"id": "text"},
+    "output": {"message": "text"},
+    "errors": ["Authentication required", "Group not found", "Already a member"]
+  },
+  "groups.leave": {
+    "level": "human",
+    "about": "グループから抜ける",
+    "route": "POST /api/groups/:id/leave",
+    "at": "modules/group/routes.ts",
+    "note": "オーナーも抜けられる。次のオーナーは決まらない。",
+    "input": {"id": "text"},
+    "output": {"message": "text"},
+    "errors": ["Authentication required", "Not a member"]
+  },
+  "groups.invite": {
+    "level": "human",
+    "about": "人をグループに入れる",
+    "route": "POST /api/groups/:id/invite",
+    "at": "modules/group/routes.ts",
+    "note": "相手の返事を待たずにメンバーになる。",
+    "input": {"id": "text", "userId": "text"},
+    "output": {"message": "text"},
+    "errors": ["Authentication required", "Group not found", "グループリーダーまたは管理者のみ招待できます", "userId is required", "User not found", "既にグループのメンバーです"]
+  },
+  "groups.set-role": {
+    "level": "human",
+    "about": "メンバーの役割を変える",
+    "route": "PUT /api/groups/:id/members/:memberId/role",
+    "at": "modules/group/routes.ts",
+    "input": {"id": "text", "memberId": "text", "role": "=leader|member"},
+    "output": {"message": "text"},
+    "errors": ["Authentication required", "Group not found", "グループリーダーまたは管理者のみロールを変更できます", "role は leader/member のいずれかを指定してください", "対象メンバーが見つかりません", "オーナーのロールは変更できません"]
+  },
+  "groups.add-schedule": {
+    "level": "write",
+    "about": "毎週の予定か、1 回だけの予定を足す",
+    "route": "POST /api/groups/:id/schedules",
+    "at": "modules/group/routes.ts",
+    "note": "day と period は 0 から数える (月曜が 0、9:30 からが 0)。今の口は数で受けるが、画面の選ぶ欄は文字を返すので、画面の口が数に直して渡す。",
+    "input": {"id": "text", "title": "text", "day": "=0|1|2|3|4|5|6", "period": "=0|1|2|3|4|5|6|7|8|9|10", "scheduleType": "=recurring|oneshot", "date?": "text"},
+    "output": {
+      "schedule": {
+        "id": "text",
+        "groupId": "text",
+        "title": "text",
+        "description": "text?",
+        "day": "integer",
+        "period": "integer",
+        "duration": "integer",
+        "date": "text?",
+        "scheduleType": "=recurring|oneshot",
+        "label": "text?",
+        "createdBy": "text",
+        "createdAt": "iso"
+      }
+    },
+    "errors": ["Authentication required", "Not a member", "title, day, period are required", "day must be 0-6", "period must be 0-10"]
+  },
+  "groups.add-event": {
+    "level": "write",
+    "about": "日を決めた予定を足す",
+    "route": "POST /api/groups/:id/events",
+    "at": "modules/group/routes.ts",
+    "input": {"id": "text", "title": "text", "date": "text", "endDate?": "text", "eventType": "=event|holiday|examination_period|custom", "description?": "text"},
+    "output": {
+      "event": {
+        "id": "text",
+        "groupId": "text",
+        "title": "text",
+        "description": "text?",
+        "date": "text",
+        "endDate": "text?",
+        "allDay": "flag",
+        "period": "integer?",
+        "duration": "integer?",
+        "eventType": "=event|holiday|examination_period|custom",
+        "createdBy": "text",
+        "createdAt": "iso"
+      }
+    },
+    "errors": ["Authentication required", "Not a member", "title and date are required"]
+  },
+  "groups.remove-event": {
+    "level": "human",
+    "about": "日を決めた予定を消す",
+    "route": "DELETE /api/groups/:id/events/:eventId",
+    "at": "modules/group/routes.ts",
+    "input": {"id": "text", "eventId": "text"},
+    "output": {"deleted": "text"},
+    "errors": ["Authentication required", "Not a member", "Event not found"]
+  },
+  "groups.set-modules": {
+    "level": "write",
+    "about": "グループで使う機能を決める",
+    "route": "PUT /api/groups/:id/modules",
+    "at": "modules/group/routes.ts",
+    "note": "選べる語は calicula、pm、machina、notification、voting、holiday、facility-booking、integrations。ほかの語があると Invalid module IDs で始まる文で断る。",
+    "input": {"id": "text", "enabledModules": ["text"]},
+    "output": {"enabledModules": ["text"]},
+    "errors": ["Authentication required", "Permission denied", "enabledModules must be an array"]
+  }
+}

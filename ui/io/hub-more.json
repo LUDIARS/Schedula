@@ -1,0 +1,15 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "hub-more",
+ "title": "ほかの機能",
+ "about": "外のサービスとのつなぎと、学校で使う機能です。",
+ "address": "#hub-more",
+ "menu": true,
+ "own": false,
+ "state": {},
+ "needs": [],
+ "parts": [],
+ "reads": [],
+ "acts": [],
+ "links": ["#api-keys","#hub-school","#presence","#profile","#sync-google","#sync-notion","#talk-tasks"]
+}

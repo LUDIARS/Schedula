@@ -1,0 +1,21 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "google-calendar",
+  "title": "Google カレンダー",
+  "needs": [{"part": "google-state", "why": "つながっているかと、どのアカウントかを確かめます。"}, {"part": "google-event-list", "why": "Google に入っている予定を、ここでも見ます。"}],
+  "body": [
+    {
+      "type": "row",
+      "body": [
+        {"type": "link", "label": "予定", "go": "calendar"},
+        {"type": "link", "label": "くり返し", "go": "plans"},
+        {"type": "link", "label": "重なり", "go": "conflicts"},
+        {"type": "link", "label": "Google カレンダー", "go": "google-calendar"}
+      ]
+    },
+    {"type": "part", "part": "google-state"},
+    {"type": "part", "part": "google-event-list"},
+    {"type": "link", "label": "予定を Google へ送る", "go": "sync-google"}
+  ]
+}

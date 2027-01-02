@@ -1,0 +1,115 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "vote",
+ "title": "日程調整 1 つ",
+ "address": "#vote",
+ "menu": false,
+ "own": false,
+ "state": {"vote":""},
+ "needs": [{"part":"vote-answers","why":"自分の都合を答え、みんなが行ける日を見つけます。"},{"part":"vote-head","why":"締め切りを確かめ、作った人が締め切ります。"}],
+ "parts": ["vote-answers","vote-head"],
+ "reads": [
+  {
+   "op": "votes.show",
+   "level": "read",
+   "about": "日程調整 1 つの候補と答え",
+   "route": "GET /api/voting/events/:eventId",
+   "input": {"id":{"type":"string","required":true,"from":["{$props.vote}"]}},
+   "output": {
+    "event.deadline": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "event.description": {"type":"string","text":"文字","required":true},
+    "event.status": {"type":"string","enum":["open","closed"],"text":"`open` `closed`","required":true},
+    "event.title": {"type":"string","text":"文字","required":true}
+   },
+   "empty": [],
+   "errors": {"Event not found":"見つかりません。もう消されています。"},
+   "note": "口を持つのは別の部品 (`@ludiars/schedula-module-voting`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/voting/routes.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["vote-answers","vote-head"]
+  },
+  {
+   "op": "votes.tally",
+   "level": "read",
+   "about": "候補ごとの丸と三角とばつの数と、だれがどう答えたか",
+   "route": "GET /api/voting/events/:eventId",
+   "planned": {"route":"GET /api/voting/events/:eventId","why":"口はあるが、数も答えも、候補と人の番号を名前にした組で返す。名前が決まらないので、画面に並べられない。"},
+   "input": {"id":{"type":"string","required":true,"from":["{$props.vote}"]}},
+   "output": {
+    "candidates": {"type":"array","text":"並び","required":true},
+    "candidates[].answers[].answer": {"type":"string","enum":["ok","maybe","ng"],"text":"`ok` `maybe` `ng`","required":true},
+    "candidates[].answers[].isAutoReply": {"type":"boolean","text":"真偽","required":true},
+    "candidates[].answers[].name": {"type":"string","text":"文字","required":true},
+    "candidates[].answers[].userId": {"type":"string","text":"文字","required":true},
+    "candidates[].id": {"type":"string","text":"文字","required":true},
+    "candidates[].label": {"type":"string","text":"文字","required":true},
+    "candidates[].maybe": {"type":"integer","text":"整数","required":true},
+    "candidates[].mine": {"type":["string","null"],"enum":["ok","maybe","ng",null],"text":"`ok` `maybe` `ng` (空あり)","required":false},
+    "candidates[].ng": {"type":"integer","text":"整数","required":true},
+    "candidates[].ok": {"type":"integer","text":"整数","required":true},
+    "isMine": {"type":"boolean","text":"真偽","required":true}
+   },
+   "empty": ["候補がありません。","まだだれも答えていません。"],
+   "errors": {"Event not found":"見つかりません。もう消されています。"},
+   "note": "画面の口が、候補の順の並びに直して渡せば足りる。mine は自分の答え、isMine は自分が作ったかどうか。",
+   "parts": ["vote-answers","vote-head"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "votes.close",
+   "level": "human",
+   "about": "日程調整を締め切る",
+   "route": "PUT /api/voting/events/:eventId",
+   "input": {"id":{"type":"string","required":true,"from":["{$props.vote}"]},"status":{"type":"string","enum":["closed"],"required":true,"from":["closed"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Event not found":"見つかりません。もう消されています。","Only the creator can update this event":"締め切れるのは、作った人だけです。"},
+   "note": "締め切ると、答えた人は変えられなくなる。 口を持つのは別の部品 (`@ludiars/schedula-module-voting`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/voting/routes.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["vote-head"]
+  },
+  {
+   "op": "votes.remove",
+   "level": "human",
+   "about": "日程調整を、答えごと消す",
+   "route": "DELETE /api/voting/events/:eventId",
+   "input": {"id":{"type":"string","required":true,"from":["{$props.vote}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Event not found":"見つかりません。もう消されています。","Only the creator can delete this event":"消せるのは、作った人だけです。"},
+   "note": "口を持つのは別の部品 (`@ludiars/schedula-module-voting`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/voting/routes.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["vote-head"]
+  },
+  {
+   "op": "votes.auto-answer",
+   "level": "write",
+   "about": "自分の予定を見て、全部の候補に自動で答える",
+   "route": "POST /api/voting/events/:eventId/auto-reply",
+   "input": {"id":{"type":"string","required":true,"from":["{$props.vote}"]}},
+   "confirm": true,
+   "output": {"message":{"type":"string","text":"文字","required":true}},
+   "errors": {"Authentication required":"ログインしてください。","Event not found":"見つかりません。もう消されています。","Event is closed":"締め切られているので、答えられません。"},
+   "note": "「月 1限」のように、曜日と時限か時刻が読める候補だけに答える。自分で答えた物も書き直す。 口を持つのは別の部品 (`@ludiars/schedula-module-voting`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/voting/routes.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["vote-answers"]
+  },
+  {
+   "op": "votes.answer",
+   "level": "write",
+   "about": "候補に丸、三角、ばつで答える",
+   "route": "POST /api/voting/events/:eventId/votes",
+   "input": {
+    "id": {"type":"string","required":true,"from":["{$props.vote}"]},
+    "votes": {
+     "type": "array",
+     "items": {"type":"object","properties":{"candidateId":{"type":"string"},"answer":{"type":"string","enum":["ok","maybe","ng"]}},"required":["candidateId","answer"]},
+     "required": true,
+     "from": ["[{\"candidateId\":\"{id}\",\"answer\":\"ok\"}]","[{\"candidateId\":\"{id}\",\"answer\":\"maybe\"}]","[{\"candidateId\":\"{id}\",\"answer\":\"ng\"}]"]
+    }
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Event not found":"見つかりません。もう消されています。","Event is closed":"締め切られているので、答えられません。","Voting deadline has passed":"答えの締め切りを過ぎています。"},
+   "note": "1 つの候補だけでも送れる。もう答えた候補は書き直す。 口を持つのは別の部品 (`@ludiars/schedula-module-voting`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/voting/routes.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["vote-answers"]
+  }
+ ],
+ "links": ["#votes"]
+}

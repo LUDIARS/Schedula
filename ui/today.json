@@ -1,0 +1,292 @@
+{
+  "screens": [
+    {
+      "title": "ダッシュボード",
+      "route": "/",
+      "file": "frontend/src/pages/Dashboard.tsx",
+      "scenes": [
+        "home"
+      ],
+      "note": "月の予定は、升目のカレンダーではなく、予定のある日の並びにした。予定をまとめて返す口が要る。メニューに出す画面の切り替えは「メニューに出す画面」へ分けた。"
+    },
+    {
+      "title": "カレンダー",
+      "route": "/calendar",
+      "file": "frontend/src/pages/CalendarPage.tsx",
+      "scenes": [
+        "calendar",
+        "plans",
+        "conflicts",
+        "google-calendar"
+      ],
+      "note": "4 つのタブを、4 つのシーンに分けた。Google とつなぐのは今の画面で行う。"
+    },
+    {
+      "title": "マイプラン",
+      "route": "/my-plan",
+      "file": "frontend/src/pages/MyPlanPage.tsx",
+      "scenes": [
+        "myplans",
+        "myplan"
+      ],
+      "note": "作る時に曜日と時刻をまとめて入れる形をやめ、作ってから 1 つずつ足す形にした。"
+    },
+    {
+      "title": "グループ",
+      "route": "/groups",
+      "file": "frontend/src/pages/GroupsPage.tsx",
+      "scenes": [
+        "groups",
+        "group",
+        "group-invite"
+      ],
+      "note": "一覧と中身を分けた。機能を切り替える欄も、グループの中に置いた。"
+    },
+    {
+      "title": "投票・日程調整",
+      "route": "/voting",
+      "file": "frontend/src/pages/VotingPage.tsx",
+      "scenes": [
+        "hub-polls",
+        "votes",
+        "vote",
+        "vote-new"
+      ],
+      "note": "候補ごとの数と自分の答えは、画面で数えず、数えた形で返す口に頼む。"
+    },
+    {
+      "title": "日程調整の作成",
+      "route": "/poll/new",
+      "file": "frontend/src/pages/PublicPollCreatePage.tsx",
+      "scenes": [
+        "poll-new"
+      ],
+      "note": "管理用の住所は鍵を含むので、作った後に出さない。Discord の送り先も鍵の役をするので、入れる欄は今の画面に残した。"
+    },
+    {
+      "title": "日程調整への答え",
+      "route": "/p/:publicId",
+      "file": "frontend/src/pages/PublicPollViewPage.tsx",
+      "scenes": [
+        "poll"
+      ],
+      "note": "候補ごとに 3 つから選ぶ形を、行ける日と分からない日を選ぶ形にした。"
+    },
+    {
+      "title": "日程調整の管理",
+      "route": "/p/:publicId/admin",
+      "file": "frontend/src/pages/PublicPollAdminPage.tsx",
+      "scenes": [
+        "poll-manage"
+      ],
+      "note": "Discord の送り先を入れる欄は今の画面に残した。止めるのはここでできる。"
+    },
+    {
+      "title": "通知",
+      "route": "/notifications",
+      "file": "frontend/src/pages/NotificationsPage.tsx",
+      "scenes": [
+        "notices",
+        "notice-settings",
+        "webhooks",
+        "notice-templates",
+        "notice-template"
+      ],
+      "note": "タブをシーンに分けた。送り先を足すのと鍵を作り直すのは、鍵が見えるので今の画面に残した。試しに送るボタンは、口がいつも断るので載せない。"
+    },
+    {
+      "title": "外部サービス連携",
+      "route": "/integrations",
+      "file": "frontend/src/pages/IntegrationsPage.tsx",
+      "scenes": [
+        "sync-google",
+        "sync-notion"
+      ],
+      "note": "Notion の鍵を入れる欄は今の画面に残した。"
+    },
+    {
+      "title": "API キー",
+      "route": "/api-keys",
+      "file": "frontend/src/pages/ApiKeysPage.tsx",
+      "scenes": [
+        "api-keys",
+        "api-guide"
+      ],
+      "note": "鍵を出すのと出し直すのは、値が見えるので今の画面に残した。"
+    },
+    {
+      "title": "プロフィール",
+      "route": "/profile",
+      "file": "frontend/src/pages/ProfilePage.tsx",
+      "scenes": [
+        "profile"
+      ]
+    },
+    {
+      "title": "ヘルプ",
+      "route": "/help",
+      "file": "frontend/src/pages/HelpPage.tsx",
+      "scenes": [
+        "help"
+      ],
+      "note": "文は今の画面の流れに合わせて書き直した。"
+    },
+    {
+      "title": "学科・講師・科目・教室",
+      "route": "/schema-management",
+      "file": "frontend/src/pages/SchemaManagementPage.tsx",
+      "scenes": [
+        "hub-school",
+        "departments",
+        "instructors",
+        "instructor-hours",
+        "terms",
+        "courses",
+        "course",
+        "rooms"
+      ],
+      "note": "今の画面は、もう無い口の道を呼んでいる。口をつなぎ直すまで動かない。"
+    },
+    {
+      "title": "時間割の管理",
+      "route": "/data-management",
+      "file": "frontend/src/pages/DataManagementPage.tsx",
+      "scenes": [
+        "timetable",
+        "timetable-auto",
+        "timetable-finish",
+        "class-schedules"
+      ],
+      "note": "つかんで動かす操作は、置く所を選ぶ操作に替えた。自動で置く計算はサーバへ移す。JSON のファイルの出し入れは今の画面に残した。今の画面は、もう無い口の道を呼んでいる。"
+    },
+    {
+      "title": "時間割の管理 (別の道)",
+      "route": "/schedule",
+      "file": "frontend/src/pages/DataManagementPage.tsx",
+      "scenes": [
+        "timetable"
+      ],
+      "note": "/data-management と同じ画面。"
+    },
+    {
+      "title": "いまの居場所",
+      "route": "/cocoiru",
+      "file": "frontend/src/pages/CocoiruPage.tsx",
+      "scenes": [
+        "presence",
+        "presence-floors"
+      ],
+      "note": "サーバにつながっていない画面。位置の測定で出す動きは、画面に書けないので載せない。WiFi の名前か手で入れる。"
+    },
+    {
+      "title": "会話からのタスク作り",
+      "route": "/machina",
+      "file": "frontend/src/pages/MachinaPage.tsx",
+      "scenes": [
+        "talk-tasks",
+        "talk-task",
+        "talk-channels",
+        "talk-try"
+      ],
+      "note": "サーバの側は、別のサービスへ移った。口を呼ぶか、この画面ごとやめるかを決める。"
+    },
+    {
+      "title": "ユーザー管理",
+      "route": "/admin/users",
+      "file": "frontend/src/pages/UserManagementPage.tsx",
+      "scenes": [
+        "users"
+      ],
+      "note": "役割を変えるボタンは載せない。口がいつも断り、変えるのはログインの元のサービスで行う決まりになっている。"
+    },
+    {
+      "title": "モジュール管理",
+      "route": "/admin/modules",
+      "file": "frontend/src/pages/ModuleManagementPage.tsx",
+      "scenes": [
+        "modules"
+      ],
+      "note": "今はブラウザの中だけで持っている。"
+    },
+    {
+      "title": "システム設定",
+      "route": "/admin/settings",
+      "file": "frontend/src/pages/SettingsPage.tsx",
+      "scenes": [
+        "settings",
+        "hub-admin"
+      ]
+    },
+    {
+      "title": "操作の記録",
+      "route": "/admin/activity-logs",
+      "file": "frontend/src/pages/ActivityLogsPage.tsx",
+      "scenes": [
+        "activity"
+      ]
+    },
+    {
+      "title": "データベースの中身",
+      "route": "/admin/db",
+      "file": "frontend/src/pages/DbViewerPage.tsx",
+      "scenes": [
+        "database",
+        "database-table"
+      ]
+    },
+    {
+      "title": "シークレット管理",
+      "route": "/admin/secrets",
+      "file": "frontend/src/pages/SecretsPage.tsx",
+      "scenes": [
+        "secrets"
+      ],
+      "note": "鍵を足す欄と書き直す欄は今の画面に残した。値は出さない。"
+    },
+    {
+      "title": "初めの設定",
+      "route": "(設定が済む前だけ出る)",
+      "file": "frontend/src/pages/InfisicalSetupPage.tsx",
+      "without": "サーバの設定が済む前に、鍵を入れるための画面。ログインの前に動き、秘密を受けるので、今のまま残す。"
+    },
+    {
+      "title": "ログイン",
+      "route": "/login",
+      "file": "frontend/src/pages/LoginPage.tsx",
+      "without": "ログインの画面は、ログインの元のサービスへ送るだけ。レンダラの外に置くので、今のまま残す。"
+    },
+    {
+      "title": "カリキュラム計画",
+      "route": "(開けない)",
+      "file": "frontend/src/pages/CurriculumPlanPage.tsx",
+      "without": "どこからも開けない。時間割の管理の中に取り込まれている。"
+    },
+    {
+      "title": "スケジュール",
+      "route": "(開けない)",
+      "file": "frontend/src/pages/SchedulePage.tsx",
+      "without": "どこからも開けない。時間割の管理の中に取り込まれている。"
+    },
+    {
+      "title": "スケジューラ",
+      "route": "/scheduler",
+      "file": "frontend/src/pages/SchedulerPage.tsx",
+      "without": "開くとホームへ送られる。やめた画面。"
+    },
+    {
+      "title": "スマートスケジューラ",
+      "route": "/smart-scheduler",
+      "file": "frontend/src/pages/SmartSchedulerPage.tsx",
+      "without": "開くとホームへ送られる。やめた画面。"
+    },
+    {
+      "title": "ほかの機能の入口",
+      "route": "(今は無い)",
+      "file": "frontend/src/App.tsx",
+      "scenes": [
+        "hub-more"
+      ],
+      "note": "メニューを 9 つに収めるために足した、入口の画面。"
+    }
+  ]
+}

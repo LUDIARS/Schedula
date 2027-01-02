@@ -1,0 +1,19 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "myplan",
+  "title": "週の決まり 1 つ",
+  "needs": [{"part": "myplan-week", "why": "何曜の何時に何をするかを決めます。"}, {"part": "myplan-edit", "why": "名前と、使う期間を直します。"}],
+  "state": {"plan": ""},
+  "body": [
+    {"type": "link", "label": "一覧へ戻る", "go": "myplans"},
+    {"type": "text", "value": "一覧から、週の決まりを 1 つ選んでください。", "tone": "soft", "when": {"path": "$state.plan", "empty": true}},
+    {"type": "part", "part": "myplan-week", "with": {"plan": "{$state.plan}"}, "when": {"path": "$state.plan", "empty": false}},
+    {
+      "type": "fold",
+      "title": "名前と期間を直す、消す",
+      "body": [{"type": "part", "part": "myplan-edit", "with": {"plan": "{$state.plan}"}, "on": {"removed": {"go": "myplans"}}}],
+      "when": {"path": "$state.plan", "empty": false}
+    }
+  ]
+}

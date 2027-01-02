@@ -1,0 +1,43 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "help-schedule",
+  "title": "予定の使い方",
+  "body": [
+    {
+      "type": "section",
+      "title": "予定を入れる",
+      "body": [
+        {"type": "text", "value": "1. 「予定」を開き、「予定を入れる」で曜日と時限を選びます。"},
+        {"type": "text", "value": "2. 毎週決まっている物は、「くり返し」でまとめて作ります。"},
+        {"type": "text", "value": "3. 「重なり」で、同じ時間に 2 つ入っていないかを確かめます。"}
+      ]
+    },
+    {
+      "type": "section",
+      "title": "週の決まり",
+      "body": [
+        {"type": "text", "value": "1. 「週の決まり」で名前を付けて作ります。"},
+        {"type": "text", "value": "2. 曜日と時刻を足すと、予定が自動で入ります。"},
+        {"type": "text", "value": "3. 試験の前だけなど、期間のある物は「期間を決めた物」にします。"}
+      ]
+    },
+    {
+      "type": "section",
+      "title": "時限",
+      "body": [
+        {"type": "text", "value": "1 限 (9:30–10:30)", "tone": "soft"},
+        {"type": "text", "value": "2 限 (10:30–11:30)", "tone": "soft"},
+        {"type": "text", "value": "3 限 (11:30–12:30)", "tone": "soft"},
+        {"type": "text", "value": "4 限 (12:30–13:30)", "tone": "soft"},
+        {"type": "text", "value": "5 限 (13:30–14:30)", "tone": "soft"},
+        {"type": "text", "value": "6 限 (14:30–15:30)", "tone": "soft"},
+        {"type": "text", "value": "7 限 (15:30–16:30)", "tone": "soft"},
+        {"type": "text", "value": "8 限 (16:30–17:30)", "tone": "soft"},
+        {"type": "text", "value": "9 限 (17:30–18:30)", "tone": "soft"},
+        {"type": "text", "value": "10 限 (18:30–19:30)", "tone": "soft"},
+        {"type": "text", "value": "11 限 (19:30–20:30)", "tone": "soft"}
+      ]
+    }
+  ]
+}

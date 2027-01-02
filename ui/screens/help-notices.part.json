@@ -1,0 +1,18 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "help-notices",
+  "title": "通知の使い方",
+  "body": [
+    {
+      "type": "section",
+      "title": "通知",
+      "body": [
+        {"type": "text", "value": "1. 「通知」で、届いた知らせを読みます。"},
+        {"type": "text", "value": "2. 「受け取り方」で、知らせる事と時刻を決めます。"},
+        {"type": "text", "value": "3. 「通知を送る先」で、Slack や Discord へ送る先を見ます。"},
+        {"type": "text", "value": "4. 文を変えたい時は、「通知の文のひな型」を作ります。"}
+      ]
+    }
+  ]
+}

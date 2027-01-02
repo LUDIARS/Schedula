@@ -1,0 +1,52 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "presence-switch",
+  "title": "居場所を見せるかを決める所",
+  "reads": {"choice": {"op": "presence.choice"}},
+  "body": [
+    {
+      "type": "section",
+      "title": "見せるかどうか",
+      "body": [
+        {"type": "text", "value": "見せています。グループの人に、自分の居場所が見えます。", "tone": "good", "when": {"path": "$reads.choice.optIn", "is": true}},
+        {"type": "text", "value": "見せていません。", "tone": "soft", "when": {"path": "$reads.choice.optIn", "is": false}},
+        {
+          "type": "action",
+          "label": "見せる",
+          "op": "presence.switch",
+          "input": {"optIn": true},
+          "confirm": "自分の居場所を、同じグループの人に見せられるようにします。出した時だけ見え、時間が来ると消えます。",
+          "done": "見せるようにしました。",
+          "screen": "/cocoiru",
+          "when": {"path": "$reads.choice.optIn", "is": false}
+        },
+        {
+          "type": "action",
+          "label": "やめる",
+          "op": "presence.switch",
+          "input": {"optIn": false},
+          "confirm": "居場所を見せるのをやめます。いま出している物も、すぐ全部消えます。",
+          "done": "やめました。",
+          "screen": "/cocoiru",
+          "when": {"path": "$reads.choice.optIn", "is": true}
+        },
+        {
+          "type": "form",
+          "fields": [
+            {
+              "name": "defaultMinutes",
+              "label": "ふだん見せる長さ (分)",
+              "input": "number",
+              "required": true,
+              "value": "{$reads.choice.defaultMinutes}",
+              "hint": "1 分から 720 分"
+            }
+          ],
+          "submit": {"label": "保存する", "op": "presence.save-minutes", "done": "保存しました。"},
+          "when": {"path": "$reads.choice.optIn", "is": true}
+        }
+      ]
+    }
+  ]
+}

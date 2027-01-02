@@ -1,0 +1,68 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "instructors",
+ "title": "講師",
+ "address": "#instructors",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"instructor-list","why":"授業を受け持つ人をそろえます。"},{"part":"instructor-new","why":"新しい講師を足します。"}],
+ "parts": ["instructor-list","instructor-new"],
+ "reads": [
+  {
+   "op": "instructors.list",
+   "level": "read",
+   "about": "講師の一覧",
+   "route": "GET /api/school/m1/instructors",
+   "planned": {"route":"GET /api/school/m1/instructors","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {},
+   "output": {"instructors[].id":{"type":"string","text":"文字","required":true},"instructors[].name":{"type":"string","text":"文字","required":true}},
+   "empty": ["講師はまだありません。"],
+   "errors": {"Forbidden":"この操作をする役割がありません。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["instructor-list"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "instructors.add",
+   "level": "write",
+   "about": "講師を足す",
+   "route": "POST /api/school/m1/instructors",
+   "planned": {"route":"POST /api/school/m1/instructors","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {"name":{"type":"string","required":true,"from":["入力欄「講師の名前」"]}},
+   "confirm": false,
+   "output": {},
+   "errors": {"Forbidden":"この操作をする役割がありません。","Authentication required":"ログインしてください。","name is required":"名前を入れてください。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["instructor-new"]
+  },
+  {
+   "op": "instructors.rename",
+   "level": "write",
+   "about": "講師の名前を直す",
+   "route": "PUT /api/school/m1/instructors/:id",
+   "planned": {"route":"PUT /api/school/m1/instructors/:id","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {"name":{"type":"string","required":true,"from":["入力欄「名前」"]},"id":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": false,
+   "output": {},
+   "errors": {"Forbidden":"この操作をする役割がありません。","Authentication required":"ログインしてください。","name is required":"名前を入れてください。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["instructor-list"]
+  },
+  {
+   "op": "instructors.remove",
+   "level": "human",
+   "about": "講師を消す",
+   "route": "DELETE /api/school/m1/instructors/:id",
+   "planned": {"route":"DELETE /api/school/m1/instructors/:id","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {"id":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Forbidden":"この操作をする役割がありません。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["instructor-list"]
+  }
+ ],
+ "links": ["#hub-school","#instructor-hours"]
+}

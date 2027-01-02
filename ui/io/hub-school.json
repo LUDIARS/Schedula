@@ -1,0 +1,15 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "hub-school",
+ "title": "学校の時間割",
+ "about": "学科、講師、科目を登録し、学期ごとの時間割を作ります。管理者だけが使えます。",
+ "address": "#hub-school",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [],
+ "parts": [],
+ "reads": [],
+ "acts": [],
+ "links": ["#class-schedules","#courses","#departments","#instructors","#rooms","#terms","#timetable","#timetable-auto","#timetable-finish","/data-management"]
+}

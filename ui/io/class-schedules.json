@@ -1,0 +1,68 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "class-schedules",
+ "title": "グループに入れた授業",
+ "address": "#class-schedules",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"class-schedule-list","why":"入れ間違えた授業や、終わった学期の分を片付けます。"}],
+ "parts": ["class-schedule-list"],
+ "reads": [
+  {
+   "op": "class-schedules.list",
+   "level": "read",
+   "about": "時間割からグループに入れた予定",
+   "route": "GET /api/school/m1/group-schedules",
+   "planned": {"route":"GET /api/school/m1/group-schedules","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {},
+   "output": {
+    "groups": {"type":"array","text":"並び","required":true},
+    "groups[].name": {"type":"string","text":"文字","required":true},
+    "labels": {"type":"array","text":"並び","required":true},
+    "labels[].count": {"type":"integer","text":"整数","required":true},
+    "labels[].label": {"type":"string","text":"文字","required":true},
+    "schedules[].day": {"type":"integer","text":"整数","required":true},
+    "schedules[].duration": {"type":"integer","text":"整数","required":true},
+    "schedules[].groupName": {"type":"string","text":"文字","required":true},
+    "schedules[].id": {"type":"string","text":"文字","required":true},
+    "schedules[].label": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "schedules[].period": {"type":"integer","text":"整数","required":true},
+    "schedules[].title": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["この条件の予定はありません。","札の付いた予定はありません。"],
+   "errors": {"Forbidden":"この操作をする役割がありません。"},
+   "note": "labels と groups は、絞り込みの選択肢。今の口には無く、画面が数えている。 部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["class-schedule-list"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "class-schedules.remove",
+   "level": "human",
+   "about": "グループに入れた予定を 1 つ消す",
+   "route": "DELETE /api/school/m1/group-schedules/:id",
+   "planned": {"route":"DELETE /api/school/m1/group-schedules/:id","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {"id":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Forbidden":"この操作をする役割がありません。","Authentication required":"ログインしてください。","Schedule not found":"その予定は見つかりません。もう消されています。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["class-schedule-list"]
+  },
+  {
+   "op": "class-schedules.remove-label",
+   "level": "human",
+   "about": "同じ札の付いた予定を、まとめて消す",
+   "route": "DELETE /api/school/m1/group-schedules/by-label/:label",
+   "planned": {"route":"DELETE /api/school/m1/group-schedules/by-label/:label","why":"今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。"},
+   "input": {"label":{"type":"string","required":true,"from":["{label}"]}},
+   "confirm": true,
+   "output": {"deletedCount":{"type":"integer","text":"整数","required":true}},
+   "errors": {"Forbidden":"この操作をする役割がありません。","Authentication required":"ログインしてください。"},
+   "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。",
+   "parts": ["class-schedule-list"]
+  }
+ ],
+ "links": ["#hub-school"]
+}

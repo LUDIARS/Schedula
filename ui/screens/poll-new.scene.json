@@ -1,0 +1,15 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "poll-new",
+  "title": "住所を配る日程調整を作る",
+  "about": "ログインは要りません。",
+  "needs": [{"part": "poll-new", "why": "候補を並べ、配る住所を受け取ります。"}],
+  "state": {"poll": ""},
+  "body": [
+    {"type": "link", "label": "日程調整の入口へ戻る", "go": "hub-polls"},
+    {"type": "part", "part": "poll-new", "on": {"made": {"set": {"poll": "{$event.poll}"}}}},
+    {"type": "link", "label": "作った物を管理する", "go": "poll-manage", "with": {"poll": "{$state.poll}"}, "when": {"path": "$state.poll", "empty": false}},
+    {"type": "link", "label": "自分も答える", "go": "poll", "with": {"poll": "{$state.poll}"}, "when": {"path": "$state.poll", "empty": false}}
+  ]
+}

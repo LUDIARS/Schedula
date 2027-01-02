@@ -1,0 +1,20 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "term-pick",
+  "title": "学期を選ぶ所",
+  "props": {"term": {"type": "text", "default": ""}},
+  "emits": {"pick": ["term"]},
+  "reads": {"terms": {"op": "terms.list"}},
+  "state": {"term": "{$props.term}"},
+  "body": [
+    {
+      "type": "filter",
+      "state": "term",
+      "label": "学期",
+      "as": "select",
+      "optionsFrom": {"from": "$reads.terms.terms", "value": "{id}", "label": "{name} ({startDate} から {endDate})"},
+      "emit": {"event": "pick", "with": {"term": "{$state.term}"}}
+    }
+  ]
+}

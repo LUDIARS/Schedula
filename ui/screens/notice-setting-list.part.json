@@ -1,0 +1,48 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "notice-setting-list",
+  "title": "届け方ごとの決まり",
+  "reads": {"set": {"op": "notice-settings.show"}},
+  "words": {
+    "channel": {"in_app": "この画面の中", "email": "メール", "push": "端末への知らせ"},
+    "event": {
+      "schedule.confirmed": "時間割の確定",
+      "schedule.changed": "授業の予定の変更",
+      "reservation.created": "予約の作成",
+      "reservation.updated": "予約の変更",
+      "reservation.cancelled": "予約の取り消し",
+      "reservation.reminder": "予約の前の知らせ",
+      "sync.conflict": "予定のぶつかり"
+    }
+  },
+  "body": [
+    {
+      "type": "list",
+      "from": "$reads.set.preferences",
+      "key": "channel",
+      "title": "{channel|words:channel}",
+      "empty": "まだ何も決めていません。",
+      "lines": [
+        {"value": [{"when": {"path": "reminder.dayBefore", "is": true}, "value": "前の日の {reminder.dayBeforeTime} に知らせる"}, "前の日には知らせない"]},
+        {"value": [{"when": {"path": "reminder.morningOf", "is": true}, "value": "その日の {reminder.morningOfTime} に知らせる"}, "その日の朝には知らせない"]},
+        {"value": [{"when": {"path": "reminder.before", "is": true}, "value": "始まる {reminder.beforeMinutes} 分前に知らせる"}, "始まる前には知らせない"]},
+        "{quietHoursStart} から {quietHoursEnd} は知らせない"
+      ],
+      "body": [
+        {
+          "type": "row",
+          "body": [
+            {"type": "text", "value": "時間割の確定", "tone": "accent", "when": {"path": "enabledEvents", "has": "schedule.confirmed"}},
+            {"type": "text", "value": "授業の予定の変更", "tone": "accent", "when": {"path": "enabledEvents", "has": "schedule.changed"}},
+            {"type": "text", "value": "予約の作成", "tone": "accent", "when": {"path": "enabledEvents", "has": "reservation.created"}},
+            {"type": "text", "value": "予約の変更", "tone": "accent", "when": {"path": "enabledEvents", "has": "reservation.updated"}},
+            {"type": "text", "value": "予約の取り消し", "tone": "accent", "when": {"path": "enabledEvents", "has": "reservation.cancelled"}},
+            {"type": "text", "value": "予約の前の知らせ", "tone": "accent", "when": {"path": "enabledEvents", "has": "reservation.reminder"}},
+            {"type": "text", "value": "予定のぶつかり", "tone": "accent", "when": {"path": "enabledEvents", "has": "sync.conflict"}}
+          ]
+        }
+      ]
+    }
+  ]
+}

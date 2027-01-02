@@ -1,0 +1,96 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "class-schedule-list",
+  "title": "グループに入れた授業の一覧",
+  "reads": {"found": {"op": "class-schedules.list"}},
+  "state": {"label": "", "group": ""},
+  "words": {
+    "day": {"0": "月", "1": "火", "2": "水", "3": "木", "4": "金", "5": "土", "6": "日"},
+    "period": {
+      "0": "1 限 (9:30–10:30)",
+      "1": "2 限 (10:30–11:30)",
+      "2": "3 限 (11:30–12:30)",
+      "3": "4 限 (12:30–13:30)",
+      "4": "5 限 (13:30–14:30)",
+      "5": "6 限 (14:30–15:30)",
+      "6": "7 限 (15:30–16:30)",
+      "7": "8 限 (16:30–17:30)",
+      "8": "9 限 (17:30–18:30)",
+      "9": "10 限 (18:30–19:30)",
+      "10": "11 限 (19:30–20:30)"
+    }
+  },
+  "body": [
+    {
+      "type": "row",
+      "body": [
+        {
+          "type": "filter",
+          "state": "label",
+          "label": "札",
+          "as": "select",
+          "all": "すべて",
+          "optionsFrom": {"from": "$reads.found.labels", "value": "{label}", "label": "{label} ({count} 件)"}
+        },
+        {
+          "type": "filter",
+          "state": "group",
+          "label": "グループ",
+          "as": "select",
+          "all": "すべて",
+          "optionsFrom": {"from": "$reads.found.groups", "value": "{name}", "label": "{name}"}
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "from": "$reads.found.schedules",
+      "key": "id",
+      "title": "{title}",
+      "where": [{"path": "label", "is": "{$state.label}"}, {"path": "groupName", "is": "{$state.group}"}],
+      "sort": [{"by": "groupName"}, {"by": "day"}, {"by": "period"}],
+      "empty": "この条件の予定はありません。",
+      "badges": [{"value": "{groupName}"}, {"value": "{label}", "tone": "soft", "when": {"path": "label", "empty": false}}],
+      "lines": ["{day|words:day}曜 {period|words:period} から {duration} コマ"],
+      "body": [
+        {
+          "type": "action",
+          "label": "消す",
+          "op": "class-schedules.remove",
+          "input": {"id": "{id}"},
+          "look": "danger",
+          "confirm": "グループ「{groupName}」の「{title}」({day|words:day}曜 {period|words:period}) を消します。グループの全員の予定から消え、戻せません。",
+          "done": "消しました。",
+          "screen": "/data-management"
+        }
+      ]
+    },
+    {
+      "type": "fold",
+      "title": "札ごとにまとめて消す",
+      "body": [
+        {
+          "type": "list",
+          "from": "$reads.found.labels",
+          "key": "label",
+          "title": "{label}",
+          "empty": "札の付いた予定はありません。",
+          "lines": ["{count} 件"],
+          "body": [
+            {
+              "type": "action",
+              "label": "まとめて消す",
+              "op": "class-schedules.remove-label",
+              "input": {"label": "{label}"},
+              "look": "danger",
+              "confirm": "札「{label}」の付いた {count} 件の予定を、全部のグループから消します。戻せません。",
+              "done": "{$result.deletedCount} 件を消しました。",
+              "screen": "/data-management"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

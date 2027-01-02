@@ -1,0 +1,63 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "notice-settings",
+ "title": "通知の受け取り方",
+ "address": "#notice-settings",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"notice-setting-list","why":"どこへ、いつ知らせが来るかを確かめます。"},{"part":"notice-setting-form","why":"要らない知らせと、夜中の知らせを止めます。"}],
+ "parts": ["notice-setting-form","notice-setting-list"],
+ "reads": [
+  {
+   "op": "notice-settings.show",
+   "level": "read",
+   "about": "通知の届け方ごとの決まり",
+   "route": "GET /api/m5/notifications/preferences",
+   "input": {},
+   "output": {
+    "preferences[].channel": {"type":"string","enum":["in_app","email","push"],"text":"`in_app` `email` `push`","required":true},
+    "preferences[].enabledEvents": {"type":"array","text":"文字の並び","required":true},
+    "preferences[].quietHoursEnd": {"type":"string","text":"文字","required":true},
+    "preferences[].quietHoursStart": {"type":"string","text":"文字","required":true},
+    "preferences[].reminder.before": {"type":"boolean","text":"真偽","required":true},
+    "preferences[].reminder.beforeMinutes": {"type":"integer","text":"整数","required":true},
+    "preferences[].reminder.dayBefore": {"type":"boolean","text":"真偽","required":true},
+    "preferences[].reminder.dayBeforeTime": {"type":"string","text":"文字","required":true},
+    "preferences[].reminder.morningOf": {"type":"boolean","text":"真偽","required":true},
+    "preferences[].reminder.morningOfTime": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["まだ何も決めていません。"],
+   "errors": {"X-User-Id header required":"ログインしてください。"},
+   "note": "まだ決めていない届け方は、並びに入らない。",
+   "parts": ["notice-setting-list"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "notice-settings.save",
+   "level": "write",
+   "about": "届け方 1 つの、知らせる事と時刻を決める",
+   "route": "PUT /api/m5/notifications/preferences",
+   "planned": {"route":"PUT /api/m5/notifications/preferences","why":"口はあるが、前もっての知らせを 1 段奥の組 (reminder) で受ける。今の画面は「保存」を押しても、どこにも送っていない。"},
+   "input": {
+    "channel": {"type":"string","enum":["in_app","email","push"],"required":true,"from":["入力欄「届け方」"]},
+    "enabledEvents": {"type":"array","items":{"type":"string"},"required":true,"from":["入力欄「知らせる事」"]},
+    "dayBefore": {"type":"boolean","required":true,"from":["入力欄「前の日に知らせる」"]},
+    "dayBeforeTime": {"type":"string","maxLength":5,"required":true,"from":["入力欄「前の日の時刻」"]},
+    "morningOf": {"type":"boolean","required":true,"from":["入力欄「その日の朝に知らせる」"]},
+    "morningOfTime": {"type":"string","maxLength":5,"required":true,"from":["入力欄「その日の時刻」"]},
+    "before": {"type":"boolean","required":true,"from":["入力欄「始まる前に知らせる」"]},
+    "beforeMinutes": {"type":"integer","required":true,"from":["入力欄「何分前か」"]},
+    "quietHoursStart": {"type":"string","maxLength":5,"required":true,"from":["入力欄「知らせない時間の始まり」"]},
+    "quietHoursEnd": {"type":"string","maxLength":5,"required":true,"from":["入力欄「知らせない時間の終わり」"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {"X-User-Id header required":"ログインしてください。"},
+   "note": "画面の口が、reminder の組に直して渡せば足りる。時刻は 18:00 の形、分は 5 から 60。今の Schedula は通知を自分では送らないので、この決まりを読む相手も決める。",
+   "parts": ["notice-setting-form"]
+  }
+ ],
+ "links": ["#notice-settings","#notice-templates","#notices","#webhooks"]
+}

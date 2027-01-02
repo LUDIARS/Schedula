@@ -1,0 +1,242 @@
+{
+ "format": "ludiars-ui/1",
+ "kind": "operations",
+ "name": "schedula",
+ "contract": "sc-front/1",
+ "operations": {
+  "account.me": {"level":"read","about":"ログインしている人","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "activity.list": {"level":"read","about":"だれがデータを変えたかの記録","input":{"type":"object","additionalProperties":false,"properties":{"limit":{"type":"integer"}}}},
+  "api-clients.list": {"level":"read","about":"外のアプリに出した鍵","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "api-clients.remove": {"level":"human","about":"鍵を消す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "api-clients.switch": {"level":"human","about":"鍵を使えるようにするか、止める","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"},"isActive":{"type":"boolean"}},"required":["id","isActive"]}},
+  "api-guide.show": {"level":"read","about":"外のアプリから使える口の説明","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "calendar.add-event": {
+   "level": "write",
+   "about": "予定を 1 つ入れる",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "title": {"type":"string"},
+     "day": {"type":"string","enum":["0","1","2","3","4","5","6"]},
+     "period": {"type":"string","enum":["0","1","2","3","4","5","6","7","8","9","10"]},
+     "eventType": {"type":"string","enum":["personal","event"]},
+     "isPrivate": {"type":"boolean"}
+    },
+    "required": ["title","day","period","eventType","isPrivate"]
+   }
+  },
+  "calendar.add-plan": {
+   "level": "write",
+   "about": "くり返しを作り、予定を入れる",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "name": {"type":"string"},
+     "days": {"type":"array","items":{"type":"string"}},
+     "startPeriod": {"type":"string","enum":["0","1","2","3","4","5","6","7","8","9","10"]},
+     "duration": {"type":"string","enum":["1","2","3","4"]},
+     "eventType": {"type":"string","enum":["personal","event"]},
+     "isPrivate": {"type":"boolean"}
+    },
+    "required": ["name","days","startPeriod","duration","eventType","isPrivate"]
+   }
+  },
+  "calendar.conflicts": {"level":"read","about":"自分の予定とグループの予定が重なっている所","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "calendar.disconnect-google": {"level":"human","about":"Google カレンダーとのつなぎを外す","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "calendar.events": {"level":"read","about":"自分で入れた予定と、くり返しから作られた予定","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "calendar.google-events": {"level":"read","about":"Google カレンダーの、これから 7 日の予定","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "calendar.google-state": {"level":"read","about":"Google カレンダーとつながっているか","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "calendar.plans": {"level":"read","about":"くり返しの決まり","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "calendar.remove-event": {"level":"human","about":"予定を 1 つ消す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "calendar.remove-plan": {"level":"human","about":"くり返しと、そこから作られた予定を消す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "calendar.switch-plan": {"level":"write","about":"くり返しを使うか、止める","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"},"isActive":{"type":"boolean"}},"required":["id","isActive"]}},
+  "google-sync.logs": {"level":"read","about":"Google カレンダーへ送った記録","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "google-sync.send-all": {"level":"human","about":"自分の予定を全部 Google カレンダーへ送る","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "google-sync.start": {"level":"human","about":"予定を Google カレンダーへ送れるようにする","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "google-sync.state": {"level":"read","about":"Google カレンダーへ送る準備ができているか","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "google-sync.stop": {"level":"write","about":"Google カレンダーへ送るのを止める","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "groups.add-event": {
+   "level": "write",
+   "about": "日を決めた予定を足す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {"type":"string"},
+     "title": {"type":"string"},
+     "date": {"type":"string"},
+     "endDate": {"type":"string"},
+     "eventType": {"type":"string","enum":["event","holiday","examination_period","custom"]},
+     "description": {"type":"string"}
+    },
+    "required": ["id","title","date","eventType"]
+   }
+  },
+  "groups.add-schedule": {
+   "level": "write",
+   "about": "毎週の予定か、1 回だけの予定を足す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {"type":"string"},
+     "title": {"type":"string"},
+     "day": {"type":"string","enum":["0","1","2","3","4","5","6"]},
+     "period": {"type":"string","enum":["0","1","2","3","4","5","6","7","8","9","10"]},
+     "scheduleType": {"type":"string","enum":["recurring","oneshot"]},
+     "date": {"type":"string"}
+    },
+    "required": ["id","title","day","period","scheduleType"]
+   }
+  },
+  "groups.create": {"level":"write","about":"グループを作る。作った人がオーナーになる","input":{"type":"object","additionalProperties":false,"properties":{"name":{"type":"string"},"description":{"type":"string"}},"required":["name"]}},
+  "groups.invite": {"level":"human","about":"人をグループに入れる","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"},"userId":{"type":"string"}},"required":["id","userId"]}},
+  "groups.join": {"level":"write","about":"ID でグループに入る","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "groups.leave": {"level":"human","about":"グループから抜ける","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "groups.mine": {"level":"read","about":"自分が入っているグループ","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "groups.remove-event": {"level":"human","about":"日を決めた予定を消す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"},"eventId":{"type":"string"}},"required":["id","eventId"]}},
+  "groups.set-modules": {
+   "level": "write",
+   "about": "グループで使う機能を決める",
+   "input": {"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"},"enabledModules":{"type":"array","items":{"type":"string"}}},"required":["id","enabledModules"]}
+  },
+  "groups.set-role": {
+   "level": "human",
+   "about": "メンバーの役割を変える",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"id":{"type":"string"},"memberId":{"type":"string"},"role":{"type":"string","enum":["leader","member"]}},
+    "required": ["id","memberId","role"]
+   }
+  },
+  "groups.show": {"level":"read","about":"グループ 1 つの説明、メンバー、予定、使う機能","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "myplans.create": {
+   "level": "write",
+   "about": "週の決まりを作る",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"name":{"type":"string"},"patternType":{"type":"string","enum":["basic","special"]},"validFrom":{"type":"string"},"validUntil":{"type":"string"}},
+    "required": ["name","patternType"]
+   }
+  },
+  "myplans.list": {"level":"read","about":"自分の週の決まり","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "myplans.remove": {"level":"human","about":"週の決まりと、そこから作られた予定を消す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "myplans.switch": {"level":"write","about":"週の決まりを使うか、止める","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"},"isActive":{"type":"boolean"}},"required":["id","isActive"]}},
+  "myplans.update": {
+   "level": "write",
+   "about": "週の決まりの名前と期間を直す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"id":{"type":"string"},"name":{"type":"string"},"patternType":{"type":"string","enum":["basic","special"]},"validFrom":{"type":"string"},"validUntil":{"type":"string"}},
+    "required": ["id","name","patternType"]
+   }
+  },
+  "notice-settings.show": {"level":"read","about":"通知の届け方ごとの決まり","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "notice-templates.create": {
+   "level": "write",
+   "about": "ひな型を作る",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "event": {"type":"string","enum":["*","schedule.confirmed","schedule.changed","reservation.created","reservation.updated","reservation.cancelled","reservation.reminder","sync.conflict"]},
+     "platform": {"type":"string","enum":["all","generic","slack","discord","line"]},
+     "title": {"type":"string"},
+     "body": {"type":"string"},
+     "useCodeBlock": {"type":"boolean"},
+     "codeBlockLang": {"type":["string","null"]}
+    },
+    "required": ["event","platform","title","body","useCodeBlock"]
+   }
+  },
+  "notice-templates.list": {"level":"read","about":"通知の文のひな型","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "notice-templates.remove": {"level":"human","about":"ひな型を消す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "notice-templates.update": {
+   "level": "write",
+   "about": "ひな型を書き直す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {"type":"string"},
+     "event": {"type":"string","enum":["*","schedule.confirmed","schedule.changed","reservation.created","reservation.updated","reservation.cancelled","reservation.reminder","sync.conflict"]},
+     "platform": {"type":"string","enum":["all","generic","slack","discord","line"]},
+     "title": {"type":"string"},
+     "body": {"type":"string"},
+     "useCodeBlock": {"type":"boolean"},
+     "codeBlockLang": {"type":["string","null"]}
+    },
+    "required": ["id","event","platform","title","body","useCodeBlock"]
+   }
+  },
+  "notices.list": {"level":"read","about":"自分に届いた通知","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "notices.read": {"level":"write","about":"通知を読んだ事にする","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "notices.remove": {"level":"human","about":"通知を消す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "notion.choose": {"level":"write","about":"送り先の Notion のデータベースを決める","input":{"type":"object","additionalProperties":false,"properties":{"databaseId":{"type":"string"}},"required":["databaseId"]}},
+  "notion.databases": {"level":"read","about":"送り先に選べる Notion のデータベース","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "notion.disconnect": {"level":"human","about":"Notion とのつなぎを外す","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "notion.logs": {"level":"read","about":"Notion へ送った記録","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "notion.make": {"level":"human","about":"予定を入れるデータベースを Notion に作る","input":{"type":"object","additionalProperties":false,"properties":{"parentPageId":{"type":"string"}},"required":["parentPageId"]}},
+  "notion.send-all": {"level":"human","about":"自分の予定を全部 Notion へ送る","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "notion.state": {"level":"read","about":"Notion とつながっているか","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "polls.clear-discord": {
+   "level": "human",
+   "about": "Discord への知らせをやめる",
+   "input": {"type":"object","additionalProperties":false,"properties":{"poll":{"type":"string"},"discordWebhookUrl":{"type":["string","null"]}},"required":["poll","discordWebhookUrl"]}
+  },
+  "polls.decide": {
+   "level": "human",
+   "about": "候補を 1 つ選んで、日程を決める",
+   "input": {"type":"object","additionalProperties":false,"properties":{"poll":{"type":"string"},"candidateId":{"type":"string"}},"required":["poll","candidateId"]}
+  },
+  "polls.manage": {"level":"read","about":"作った人が見る、日程調整 1 つの全部","input":{"type":"object","additionalProperties":false,"properties":{"poll":{"type":"string"}},"required":["poll"]}},
+  "polls.remove": {"level":"human","about":"日程調整を、答えごと消す","input":{"type":"object","additionalProperties":false,"properties":{"poll":{"type":"string"}},"required":["poll"]}},
+  "polls.reopen": {"level":"human","about":"決めた日程を取り消し、答えを受け付ける","input":{"type":"object","additionalProperties":false,"properties":{"poll":{"type":"string"}},"required":["poll"]}},
+  "polls.show": {"level":"read","about":"日程調整 1 つの候補と、丸と三角とばつの数","input":{"type":"object","additionalProperties":false,"properties":{"poll":{"type":"string"}},"required":["poll"]}},
+  "profile.save": {"level":"write","about":"表示名と紹介を保存する","input":{"type":"object","additionalProperties":false,"properties":{"displayName":{"type":["string","null"]},"bio":{"type":"string"}}}},
+  "profile.save-roles": {
+   "level": "write",
+   "about": "1 つのグループでの自分の役割を書き直す",
+   "input": {"type":"object","additionalProperties":false,"properties":{"groupId":{"type":"string"},"roles":{"type":"string"}},"required":["groupId","roles"]}
+  },
+  "profile.show": {"level":"read","about":"自分のプロフィールと、グループごとの役割","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "secrets.list": {"level":"read","about":"受け取った鍵の名前。値は返らない","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "secrets.refresh": {"level":"human","about":"取得元から鍵を受け取り直す","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "secrets.remove": {
+   "level": "human",
+   "about": "取得元の鍵を 1 つ消す",
+   "input": {"type":"object","additionalProperties":false,"properties":{"key":{"type":"string"},"scope":{"type":"string","enum":["shared","personal"]}},"required":["key","scope"]}
+  },
+  "secrets.status": {"level":"read","about":"鍵の取得元につながっているか","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "users.list": {"level":"read","about":"登録している人。管理者には全員、ほかの人には同じグループの人","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "votes.answer": {
+   "level": "write",
+   "about": "候補に丸、三角、ばつで答える",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {"type":"string"},
+     "votes": {"type":"array","items":{"type":"object","properties":{"candidateId":{"type":"string"},"answer":{"type":"string","enum":["ok","maybe","ng"]}},"required":["candidateId","answer"]}}
+    },
+    "required": ["id","votes"]
+   }
+  },
+  "votes.auto-answer": {"level":"write","about":"自分の予定を見て、全部の候補に自動で答える","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "votes.close": {
+   "level": "human",
+   "about": "日程調整を締め切る",
+   "input": {"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"},"status":{"type":"string","enum":["closed"]}},"required":["id","status"]}
+  },
+  "votes.list": {"level":"read","about":"ログインした人どうしの日程調整の一覧","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "votes.remove": {"level":"human","about":"日程調整を、答えごと消す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "votes.show": {"level":"read","about":"日程調整 1 つの候補と答え","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "webhooks.list": {"level":"read","about":"通知を送る先","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "webhooks.remove": {"level":"human","about":"通知を送る先を消す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}}
+ }
+}

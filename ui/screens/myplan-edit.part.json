@@ -1,0 +1,63 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "myplan-edit",
+  "title": "週の決まりの名前と期間を直す所",
+  "props": {"plan": {"type": "text"}},
+  "emits": {"removed": []},
+  "reads": {"plans": {"op": "myplans.list"}},
+  "body": [
+    {
+      "type": "list",
+      "from": "$reads.plans.plans",
+      "key": "id",
+      "title": "{name}",
+      "where": {"path": "id", "is": "{$props.plan}"},
+      "empty": "この週の決まりは見つかりません。",
+      "body": [
+        {
+          "type": "form",
+          "fields": [
+            {"name": "name", "label": "名前", "input": "text", "required": true, "value": "{name}"},
+            {
+              "name": "patternType",
+              "label": "種類",
+              "input": "select",
+              "required": true,
+              "value": "{patternType}",
+              "options": [{"value": "basic", "label": "ふだん"}, {"value": "special", "label": "期間を決めた物"}]
+            },
+            {
+              "name": "validFrom",
+              "label": "始まる日",
+              "input": "date",
+              "value": "{validFrom}",
+              "when": {"path": "$input.patternType", "is": "special"},
+              "blank": ""
+            },
+            {
+              "name": "validUntil",
+              "label": "終わる日",
+              "input": "date",
+              "value": "{validUntil}",
+              "when": {"path": "$input.patternType", "is": "special"},
+              "blank": ""
+            }
+          ],
+          "submit": {"label": "保存する", "op": "myplans.update", "input": {"id": "{$props.plan}"}, "done": "保存しました。"}
+        },
+        {
+          "type": "action",
+          "label": "消す",
+          "op": "myplans.remove",
+          "input": {"id": "{$props.plan}"},
+          "look": "danger",
+          "confirm": "週の決まり「{name}」と、ここから作られた予定を全部消します。戻せません。",
+          "done": "消しました。",
+          "screen": "/my-plan",
+          "emit": {"event": "removed"}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "google-sync",
+  "title": "Google カレンダーへ送る所",
+  "reads": {"sync": {"op": "google-sync.state"}, "events": {"op": "calendar.events"}},
+  "body": [
+    {
+      "type": "detail",
+      "rows": [
+        {"label": "つながり", "value": [{"when": {"path": "$reads.sync.connected", "is": true}, "value": "つながっている"}, "つながっていない"]},
+        {"label": "書き込む許し", "value": [{"when": {"path": "$reads.sync.hasWriteScope", "is": true}, "value": "ある"}, "無い"]},
+        {"label": "送る決まり", "value": [{"when": {"path": "$reads.sync.syncEnabled", "is": true}, "value": "使っている"}, "使っていない"]},
+        {"label": "送る予定の数", "value": "{$reads.events.events|count} 件"}
+      ],
+      "when": {"path": "$reads.sync", "empty": false}
+    },
+    {"type": "text", "value": "先に、Google カレンダーとつないでください。", "tone": "warn", "when": {"path": "$reads.sync.connected", "is": false}},
+    {
+      "type": "text",
+      "value": "つながっていますが、書き込む許しがありません。一度外して、つなぎ直してください。",
+      "tone": "warn",
+      "when": [{"path": "$reads.sync.connected", "is": true}, {"path": "$reads.sync.hasWriteScope", "is": false}]
+    },
+    {
+      "type": "row",
+      "body": [
+        {
+          "type": "action",
+          "label": "送れるようにする",
+          "op": "google-sync.start",
+          "input": {},
+          "confirm": "予定を、Google カレンダーのいつも使うカレンダーへ送れるようにします。送るのは、次に「全部送る」を押した時です。",
+          "done": "送れるようにしました。",
+          "screen": "/integrations",
+          "when": [{"path": "$reads.sync.hasWriteScope", "is": true}, {"path": "$reads.sync.syncEnabled", "is": false}]
+        },
+        {
+          "type": "action",
+          "label": "送るのを止める",
+          "op": "google-sync.stop",
+          "input": {},
+          "done": "止めました。送った予定は、Google に残ります。",
+          "when": {"path": "$reads.sync.syncEnabled", "is": true}
+        },
+        {
+          "type": "action",
+          "label": "全部送る",
+          "op": "google-sync.send-all",
+          "input": {},
+          "look": "main",
+          "confirm": "自分の予定 {$reads.events.events|count} 件を、全部 Google カレンダーへ送ります。次に来るその曜日の 1 回だけが入り、毎週にはなりません。見せている相手がいれば、その人にも見えます。",
+          "done": "送りました。新しく {$result.created} 件、書き直し {$result.updated} 件、失敗 {$result.errors} 件 (全部で {$result.total} 件)。",
+          "screen": "/integrations",
+          "when": {"path": "$reads.sync.syncEnabled", "is": true}
+        }
+      ]
+    }
+  ]
+}

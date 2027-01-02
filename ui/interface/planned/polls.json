@@ -1,0 +1,88 @@
+{
+  "polls.create": {
+    "level": "write",
+    "about": "ログイン無しで使える日程調整を作る",
+    "route": "POST /api/public-poll/events",
+    "why": "口はあるが、候補を「始まり、終わり、名前」の組の並びで受ける。宣言の入力の欄では、組の並びを作れない。",
+    "input": {
+      "title": "text:200",
+      "description?": "text:2000",
+      "creatorName?": "text:100",
+      "candidates": "text:6000",
+      "deadline?": "text",
+      "autoFinalize": "flag",
+      "reminders?": ["text"],
+      "calendarOwnerId?": "text",
+      "calendarGroupId?": "text"
+    },
+    "output": {"publicId": "text", "viewUrl": "text"},
+    "errors": ["title は必須です", "candidates を 1 件以上指定してください", "candidates は最大 100 件です", "deadline が不正です"],
+    "note": "画面の口が、1 行に 1 つの候補 (1/20 18:00-20:00、続けて名前) を読んで、今の口の形に直す。読めない行は、何行目かを返して断る。作った人の管理の鍵は、答えに入れず、画面の口がこのブラウザの cookie (HttpOnly) に置く。Discord の送り先は鍵の役をするので、ここでは受けない。"
+  },
+  "polls.answers": {
+    "level": "read",
+    "about": "一人ずつの答えと、自分の前の答え",
+    "route": "GET /api/public-poll/events/:publicId",
+    "why": "口はあるが、一人の答えを、候補の番号を名前にした組で返す。名前が決まらないので、画面に並べられない。",
+    "input": {"poll": "text"},
+    "output": {
+      "participants": [{"id": "text", "name": "text", "comment": "text", "answers": [{"candidateId": "text", "label": "text", "answer": "=ok|maybe|ng"}]}],
+      "mine?": {"name": "text", "comment": "text", "ok": ["text"], "maybe": ["text"]}
+    },
+    "errors": ["見つかりません"],
+    "note": "画面の口が、候補の順の並びに直して渡せば足りる。mine は、このブラウザから答えた人の分。今は答えを直す鍵をブラウザの中 (localStorage) に置いているが、画面の口が cookie (HttpOnly) で持つ。開く鍵は、ページの住所 (?t=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。"
+  },
+  "polls.save-answer": {
+    "level": "write",
+    "about": "日程調整に答えるか、前の答えを直す",
+    "route": "POST /api/public-poll/events/:publicId/responses",
+    "why": "口はあるが、全部の候補の答えを組の並びで 1 度に受ける。候補の数だけの欄は、宣言で作れない。",
+    "input": {"poll": "text", "name": "text:100", "comment?": "text:1000", "ok": ["text"], "maybe": ["text"]},
+    "output": {"ok": "flag"},
+    "errors": ["見つかりません", "この日程調整は締め切られています", "name は必須です", "回答が見つかりません"],
+    "note": "ok は行ける候補、maybe は分からない候補。どちらにも無い候補は、ばつにする。両方にある候補は ok にする。前に答えたブラウザなら PUT、初めてなら POST を呼ぶ。開く鍵は、ページの住所 (?t=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。"
+  },
+  "polls.save": {
+    "level": "human",
+    "about": "日程調整の題名、締め切り、知らせ方を直す",
+    "route": "PUT /api/public-poll/events/:publicId/settings",
+    "why": "口はあるが、前もっての知らせを数の並びで受ける。宣言の選ぶ欄は文字を返す。",
+    "input": {"poll": "text", "title": "text:200", "description": "text:2000", "deadline": "text?", "autoFinalize": "flag", "reminders": ["text"]},
+    "output": {"ok": "flag"},
+    "errors": ["見つかりません", "deadline が不正です", "不正なリクエストです"],
+    "note": "画面の口が、reminders を数に直し、reminderOffsets として渡せば足りる。管理の鍵は、ページの住所 (?k=) にある。宣言の値には入れず、画面の口が、ページを開いた時に受けて持つ。"
+  },
+  "votes.create": {
+    "level": "write",
+    "about": "ログインした人どうしの日程調整を作る",
+    "route": "POST /api/voting/events",
+    "why": "口はあるが、候補を文字の並びで受ける。宣言の入力の欄では、いくつでも足せる並びを作れない。",
+    "input": {"title": "text:200", "description?": "text:2000", "deadline?": "text", "candidates": "text:6000"},
+    "output": {"id": "text"},
+    "errors": ["Authentication required", "title and candidates are required"],
+    "note": "画面の口が、1 行に 1 つの候補を並びに分けて渡せば足りる (今の画面と同じ分け方)。"
+  },
+  "votes.tally": {
+    "level": "read",
+    "about": "候補ごとの丸と三角とばつの数と、だれがどう答えたか",
+    "route": "GET /api/voting/events/:eventId",
+    "why": "口はあるが、数も答えも、候補と人の番号を名前にした組で返す。名前が決まらないので、画面に並べられない。",
+    "input": {"id": "text"},
+    "output": {
+      "isMine": "flag",
+      "candidates": [
+        {
+          "id": "text",
+          "label": "text",
+          "ok": "integer",
+          "maybe": "integer",
+          "ng": "integer",
+          "mine?": "=ok|maybe|ng?",
+          "answers": [{"userId": "text", "name": "text", "answer": "=ok|maybe|ng", "isAutoReply": "flag"}]
+        }
+      ]
+    },
+    "errors": ["Event not found"],
+    "note": "画面の口が、候補の順の並びに直して渡せば足りる。mine は自分の答え、isMine は自分が作ったかどうか。"
+  }
+}

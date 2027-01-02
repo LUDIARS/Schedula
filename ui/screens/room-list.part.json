@@ -1,0 +1,58 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "room-list",
+  "title": "教室の一覧",
+  "reads": {"found": {"op": "rooms.list"}},
+  "words": {"room": {"classroom": "教室", "lab": "実習室", "hall": "ホール", "other": "その他"}},
+  "body": [
+    {
+      "type": "list",
+      "from": "$reads.found.rooms",
+      "key": "id",
+      "title": "{name}",
+      "empty": "教室はまだありません。",
+      "badges": [{"value": "{type|words:room}"}],
+      "lines": ["{capacity} 人まで"],
+      "body": [
+        {
+          "type": "fold",
+          "title": "直す、消す",
+          "body": [
+            {
+              "type": "form",
+              "fields": [
+                {"name": "name", "label": "名前", "input": "text", "required": true, "value": "{name}", "hint": "例: 101 教室"},
+                {"name": "capacity", "label": "入れる人数", "input": "number", "required": true, "value": "{capacity}"},
+                {
+                  "name": "type",
+                  "label": "種類",
+                  "input": "select",
+                  "required": true,
+                  "value": "{type}",
+                  "options": [
+                    {"value": "classroom", "label": "教室"},
+                    {"value": "lab", "label": "実習室"},
+                    {"value": "hall", "label": "ホール"},
+                    {"value": "other", "label": "その他"}
+                  ]
+                }
+              ],
+              "submit": {"label": "保存する", "op": "rooms.save", "input": {"id": "{id}"}, "done": "保存しました。"}
+            },
+            {
+              "type": "action",
+              "label": "消す",
+              "op": "rooms.remove",
+              "input": {"id": "{id}"},
+              "look": "danger",
+              "confirm": "教室「{name}」({capacity} 人まで) を消します。戻せません。",
+              "done": "消しました。",
+              "screen": "/schema-management"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

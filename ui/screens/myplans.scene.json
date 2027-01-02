@@ -1,0 +1,12 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "myplans",
+  "title": "週の決まり",
+  "about": "1 週間の過ごし方を決めると、予定が自動で入ります。",
+  "needs": [{"part": "myplan-list", "why": "いま使っている週の決まりと、その中身を見ます。"}, {"part": "myplan-new", "why": "ふだんの週や、試験の前だけの週を作ります。"}],
+  "body": [
+    {"type": "part", "part": "myplan-list", "on": {"open": {"go": "myplan", "with": {"plan": "{$event.id}"}}}},
+    {"type": "part", "part": "myplan-new", "on": {"made": {"go": "myplan", "with": {"plan": "{$event.id}"}}}}
+  ]
+}

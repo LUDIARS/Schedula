@@ -1,0 +1,92 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "poll-settings",
+  "title": "日程調整の設定",
+  "own": true,
+  "props": {"poll": {"type": "text"}},
+  "emits": {"removed": []},
+  "reads": {"poll": {"op": "polls.manage", "input": {"poll": "{$props.poll}"}}},
+  "body": [
+    {
+      "type": "fold",
+      "title": "題名、締め切り、知らせ方を直す",
+      "body": [
+        {
+          "type": "form",
+          "fields": [
+            {"name": "title", "label": "題名", "input": "text", "required": true, "max": 200, "value": "{$reads.poll.event.title}"},
+            {"name": "description", "label": "説明", "input": "textarea", "max": 2000, "value": "{$reads.poll.event.description}", "blank": ""},
+            {"name": "deadline", "label": "答えの締め切り", "input": "datetime", "value": "{$reads.poll.event.deadline}", "blank": null},
+            {"name": "autoFinalize", "label": "締め切りの時に自動で決める", "input": "checkbox", "value": "{$reads.poll.event.autoFinalize}", "blank": false},
+            {
+              "name": "reminders",
+              "label": "決まった日の前に知らせる時",
+              "input": "checks",
+              "options": [
+                {"value": "10", "label": "10 分前"},
+                {"value": "30", "label": "30 分前"},
+                {"value": "60", "label": "1 時間前"},
+                {"value": "180", "label": "3 時間前"},
+                {"value": "1440", "label": "前の日 (24 時間前)"},
+                {"value": "4320", "label": "3 日前"},
+                {"value": "10080", "label": "1 週間前"}
+              ],
+              "blank": [],
+              "hint": [
+                {
+                  "when": {"path": "$reads.poll.event.reminderOffsets", "empty": false},
+                  "value": "いまの決まりは {$reads.poll.event.reminderOffsets|join} 分前です。選んだ物に置き換わります。"
+                },
+                "いまは何も決めていません。"
+              ]
+            }
+          ],
+          "submit": {"label": "保存する", "op": "polls.save", "input": {"poll": "{$props.poll}"}, "confirm": "「{$input.title}」の設定を変えます。答える人の画面も変わります。", "done": "保存しました。"},
+          "when": {"path": "$reads.poll", "empty": false}
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Discord への知らせ",
+      "body": [
+        {
+          "type": "text",
+          "value": "送り先 {$reads.poll.event.discordWebhookMasked}",
+          "tone": "good",
+          "when": {"path": "$reads.poll.event.discordConfigured", "is": true}
+        },
+        {"type": "text", "value": "送り先はまだありません。", "tone": "soft", "when": {"path": "$reads.poll.event.discordConfigured", "is": false}},
+        {"type": "text", "value": "送り先の住所は鍵の役をするので、入れる時と替える時は、管理用の住所から今の画面を開いてください。", "tone": "soft"},
+        {
+          "type": "action",
+          "label": "知らせるのをやめる",
+          "op": "polls.clear-discord",
+          "input": {"poll": "{$props.poll}", "discordWebhookUrl": null},
+          "confirm": "Discord ({$reads.poll.event.discordWebhookMasked}) への知らせをやめます。戻すには、送り先の住所をもう一度入れます。",
+          "done": "やめました。",
+          "when": {"path": "$reads.poll.event.discordConfigured", "is": true}
+        }
+      ],
+      "when": {"path": "$reads.poll", "empty": false}
+    },
+    {
+      "type": "section",
+      "title": "消す",
+      "body": [
+        {
+          "type": "action",
+          "label": "この日程調整を消す",
+          "op": "polls.remove",
+          "input": {"poll": "{$props.poll}"},
+          "look": "danger",
+          "confirm": "「{$reads.poll.event.title}」を、{$reads.poll.participants|count} 人の答えごと消します。配った住所は開けなくなり、戻せません。",
+          "done": "消しました。",
+          "emit": {"event": "removed"}
+        }
+      ],
+      "when": {"path": "$reads.poll", "empty": false}
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "timetable-finish",
+  "title": "時間割を予定にする",
+  "needs": [{"part": "timetable-finish", "why": "できた時間割を、みんなの予定に出します。"}],
+  "state": {"term": ""},
+  "body": [
+    {
+      "type": "row",
+      "body": [
+        {"type": "link", "label": "学校の時間割へ戻る", "go": "hub-school"},
+        {"type": "link", "label": "見て置く", "go": "timetable", "with": {"term": "{$state.term}"}},
+        {"type": "link", "label": "自動で置く", "go": "timetable-auto", "with": {"term": "{$state.term}"}},
+        {"type": "link", "label": "予定にする", "go": "timetable-finish", "with": {"term": "{$state.term}"}}
+      ]
+    },
+    {"type": "part", "part": "term-pick", "with": {"term": "{$state.term}"}, "on": {"pick": {"set": {"term": "{$event.term}"}}}},
+    {"type": "text", "value": "一覧から、学期を 1 つ選んでください。", "tone": "soft", "when": {"path": "$state.term", "empty": true}},
+    {"type": "part", "part": "timetable-counts", "with": {"term": "{$state.term}"}, "when": {"path": "$state.term", "empty": false}},
+    {"type": "part", "part": "timetable-finish", "with": {"term": "{$state.term}"}, "when": {"path": "$state.term", "empty": false}}
+  ]
+}

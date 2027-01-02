@@ -1,0 +1,47 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "settings-base",
+  "title": "Schedula の全体の設定",
+  "reads": {"settings": {"op": "settings.show"}},
+  "body": [
+    {
+      "type": "section",
+      "title": "全体の設定",
+      "body": [
+        {
+          "type": "form",
+          "fields": [
+            {"name": "appName", "label": "アプリの名前", "input": "text", "required": true, "max": 200, "value": "{$reads.settings.appName}"},
+            {
+              "name": "refreshTokenDays",
+              "label": "ログインしたままにする日数",
+              "input": "number",
+              "required": true,
+              "value": "{$reads.settings.refreshTokenDays}",
+              "hint": "1 日から 365 日"
+            },
+            {
+              "name": "accessTokenMinutes",
+              "label": "ログインの確かめ直しの間 (分)",
+              "input": "number",
+              "required": true,
+              "value": "{$reads.settings.accessTokenMinutes}",
+              "hint": "5 分から 1440 分。自分で延びるので、短くてかまいません。"
+            }
+          ],
+          "submit": {
+            "label": "保存する",
+            "op": "settings.save",
+            "look": "main",
+            "confirm": "全員の設定を変えます。ログインしたままの日数は {$input.refreshTokenDays} 日になります。",
+            "done": "保存しました。",
+            "screen": "/admin/settings"
+          },
+          "when": {"path": "$reads.settings", "empty": false}
+        }
+      ]
+    },
+    {"type": "text", "value": "今は、ログインの 2 つの値を変えても長さは変わりません。読んで使う所がまだ無いためです。", "tone": "soft"}
+  ]
+}

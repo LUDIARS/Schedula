@@ -1,0 +1,39 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "poll-new",
+ "title": "住所を配る日程調整を作る",
+ "about": "ログインは要りません。",
+ "address": "#poll-new",
+ "menu": false,
+ "own": false,
+ "state": {"poll":""},
+ "needs": [{"part":"poll-new","why":"候補を並べ、配る住所を受け取ります。"}],
+ "parts": ["poll-new"],
+ "reads": [],
+ "acts": [
+  {
+   "op": "polls.create",
+   "level": "write",
+   "about": "ログイン無しで使える日程調整を作る",
+   "route": "POST /api/public-poll/events",
+   "planned": {"route":"POST /api/public-poll/events","why":"口はあるが、候補を「始まり、終わり、名前」の組の並びで受ける。宣言の入力の欄では、組の並びを作れない。"},
+   "input": {
+    "title": {"type":"string","maxLength":200,"required":true,"from":["入力欄「題名」"]},
+    "description": {"type":"string","maxLength":2000,"required":false,"from":["入力欄「説明」"]},
+    "creatorName": {"type":"string","maxLength":100,"required":false,"from":["入力欄「あなたの名前」"]},
+    "candidates": {"type":"string","maxLength":6000,"required":true,"from":["入力欄「候補の日時」"]},
+    "deadline": {"type":"string","required":false,"from":["入力欄「答えの締め切り」"]},
+    "autoFinalize": {"type":"boolean","required":true,"from":["入力欄「締め切りの時に、いちばん行ける人の多い日に自動で決める」"]},
+    "reminders": {"type":"array","items":{"type":"string"},"required":false,"from":["入力欄「決まった日の前に知らせる時」"]},
+    "calendarOwnerId": {"type":"string","required":false,"from":["入力欄「決まった日を予定に入れる人の ID」"]},
+    "calendarGroupId": {"type":"string","required":false,"from":["入力欄「その予定を見せるグループの ID」"]}
+   },
+   "confirm": true,
+   "output": {"publicId":{"type":"string","text":"文字","required":true},"viewUrl":{"type":"string","text":"文字","required":true}},
+   "errors": {"title は必須です":"題名を入れてください。","candidates を 1 件以上指定してください":"候補を 1 つ以上書いてください。","candidates は最大 100 件です":"候補は 100 件までです。","deadline が不正です":"締め切りの日時が正しくありません。"},
+   "note": "画面の口が、1 行に 1 つの候補 (1/20 18:00-20:00、続けて名前) を読んで、今の口の形に直す。読めない行は、何行目かを返して断る。作った人の管理の鍵は、答えに入れず、画面の口がこのブラウザの cookie (HttpOnly) に置く。Discord の送り先は鍵の役をするので、ここでは受けない。",
+   "parts": ["poll-new"]
+  }
+ ],
+ "links": ["#hub-polls","#poll","#poll-manage","/poll/new"]
+}

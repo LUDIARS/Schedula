@@ -1,0 +1,184 @@
+{
+  "notices.list": {
+    "level": "read",
+    "about": "自分に届いた通知",
+    "route": "GET /api/m5/notifications/history",
+    "at": "modules/notification/routes.ts",
+    "note": "件数の上限が無い。",
+    "input": {},
+    "output": {
+      "notifications": [{"id": "text", "userId": "text", "event": "text", "channel": "text", "title": "text", "body": "text", "isRead": "flag", "createdAt": "iso"}]
+    },
+    "errors": ["X-User-Id header required"]
+  },
+  "notices.read": {
+    "level": "write",
+    "about": "通知を読んだ事にする",
+    "route": "POST /api/m5/notifications/:id/read",
+    "at": "modules/notification/routes.ts",
+    "input": {"id": "text"},
+    "output": {"message": "text"},
+    "errors": ["Notification not found"]
+  },
+  "notices.remove": {
+    "level": "human",
+    "about": "通知を消す",
+    "route": "DELETE /api/m5/notifications/:id",
+    "at": "modules/notification/routes.ts",
+    "input": {"id": "text"},
+    "output": {"message": "text"},
+    "errors": ["X-User-Id header required", "Notification not found", "Forbidden"]
+  },
+  "notice-settings.show": {
+    "level": "read",
+    "about": "通知の届け方ごとの決まり",
+    "route": "GET /api/m5/notifications/preferences",
+    "at": "modules/notification/routes.ts",
+    "note": "まだ決めていない届け方は、並びに入らない。",
+    "input": {},
+    "output": {
+      "userId": "text",
+      "preferences": [
+        {
+          "channel": "=in_app|email|push",
+          "enabledEvents": ["text"],
+          "reminder": {"dayBefore": "flag", "dayBeforeTime": "text", "morningOf": "flag", "morningOfTime": "text", "before": "flag", "beforeMinutes": "integer"},
+          "quietHoursStart": "text",
+          "quietHoursEnd": "text"
+        }
+      ]
+    },
+    "errors": ["X-User-Id header required"]
+  },
+  "webhooks.list": {
+    "level": "read",
+    "about": "通知を送る先",
+    "route": "GET /api/m5/webhooks",
+    "at": "modules/notification/channels/webhook/routes.ts",
+    "find": "webhookRoutes.get(\"/\",",
+    "note": "url は、それだけで送れてしまう鍵の役をする物がある。画面には頭だけを出す。",
+    "input": {},
+    "output": {
+      "webhooks": [
+        {
+          "id": "text",
+          "url": "text",
+          "events": ["text"],
+          "platform": "=generic|slack|discord|line",
+          "sendMethod": "=webhook|bot",
+          "channelId": "text?",
+          "isActive": "flag",
+          "failCount": "integer",
+          "lastDeliveredAt": "iso?",
+          "createdAt": "iso"
+        }
+      ]
+    },
+    "errors": []
+  },
+  "webhooks.remove": {
+    "level": "human",
+    "about": "通知を送る先を消す",
+    "route": "DELETE /api/m5/webhooks/:id",
+    "at": "modules/notification/channels/webhook/routes.ts",
+    "find": "webhookRoutes.delete(\"/:id\"",
+    "input": {"id": "text"},
+    "output": {"message": "text"},
+    "errors": ["Webhook not found"]
+  },
+  "notice-templates.list": {
+    "level": "read",
+    "about": "通知の文のひな型",
+    "route": "GET /api/m5/templates",
+    "at": "modules/notification/routes.ts",
+    "input": {},
+    "output": {
+      "templates": [
+        {
+          "id": "text",
+          "event": "text",
+          "platform": "=all|generic|slack|discord|line",
+          "title": "text",
+          "body": "text",
+          "useCodeBlock": "flag",
+          "codeBlockLang": "text?",
+          "isDefault": "flag",
+          "createdBy": "text",
+          "createdAt": "iso",
+          "updatedAt": "iso"
+        }
+      ]
+    },
+    "errors": []
+  },
+  "notice-templates.create": {
+    "level": "write",
+    "about": "ひな型を作る",
+    "route": "POST /api/m5/templates",
+    "at": "modules/notification/routes.ts",
+    "input": {
+      "event": "=*|schedule.confirmed|schedule.changed|reservation.created|reservation.updated|reservation.cancelled|reservation.reminder|sync.conflict",
+      "platform": "=all|generic|slack|discord|line",
+      "title": "text",
+      "body": "text",
+      "useCodeBlock": "flag",
+      "codeBlockLang?": "text?"
+    },
+    "output": {
+      "template": {
+        "id": "text",
+        "event": "text",
+        "platform": "=all|generic|slack|discord|line",
+        "title": "text",
+        "body": "text",
+        "useCodeBlock": "flag",
+        "codeBlockLang": "text?",
+        "isDefault": "flag",
+        "createdBy": "text",
+        "createdAt": "iso",
+        "updatedAt": "iso"
+      }
+    },
+    "errors": ["X-User-Id header required"]
+  },
+  "notice-templates.update": {
+    "level": "write",
+    "about": "ひな型を書き直す",
+    "route": "PUT /api/m5/templates/:id",
+    "at": "modules/notification/routes.ts",
+    "input": {
+      "id": "text",
+      "event": "=*|schedule.confirmed|schedule.changed|reservation.created|reservation.updated|reservation.cancelled|reservation.reminder|sync.conflict",
+      "platform": "=all|generic|slack|discord|line",
+      "title": "text",
+      "body": "text",
+      "useCodeBlock": "flag",
+      "codeBlockLang?": "text?"
+    },
+    "output": {
+      "template": {
+        "id": "text",
+        "event": "text",
+        "platform": "=all|generic|slack|discord|line",
+        "title": "text",
+        "body": "text",
+        "useCodeBlock": "flag",
+        "codeBlockLang": "text?",
+        "isDefault": "flag",
+        "createdBy": "text",
+        "createdAt": "iso",
+        "updatedAt": "iso"
+      }
+    },
+    "errors": ["X-User-Id header required", "Template not found"]
+  },
+  "notice-templates.remove": {
+    "level": "human",
+    "about": "ひな型を消す",
+    "route": "DELETE /api/m5/templates/:id",
+    "at": "modules/notification/routes.ts",
+    "input": {"id": "text"},
+    "output": {"message": "text"},
+    "errors": ["X-User-Id header required", "Template not found", "Cannot delete default template"]
+  }
+}

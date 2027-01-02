@@ -1,0 +1,38 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "myplan-new",
+  "title": "週の決まりを作る所",
+  "emits": {"made": ["id"]},
+  "body": [
+    {
+      "type": "fold",
+      "title": "作る",
+      "body": [
+        {
+          "type": "form",
+          "fields": [
+            {"name": "name", "label": "名前", "input": "text", "required": true, "hint": "例: ふだんの週、試験の前"},
+            {
+              "name": "patternType",
+              "label": "種類",
+              "input": "select",
+              "required": true,
+              "value": "basic",
+              "options": [{"value": "basic", "label": "ふだん"}, {"value": "special", "label": "期間を決めた物"}]
+            },
+            {"name": "validFrom", "label": "始まる日", "input": "date", "when": {"path": "$input.patternType", "is": "special"}, "blank": ""},
+            {"name": "validUntil", "label": "終わる日", "input": "date", "when": {"path": "$input.patternType", "is": "special"}, "blank": ""}
+          ],
+          "submit": {
+            "label": "作る",
+            "op": "myplans.create",
+            "look": "main",
+            "done": "作りました。次に、曜日と時間を足してください。",
+            "emit": {"event": "made", "with": {"id": "{$result.plan.id}"}}
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "help-admin",
+  "title": "管理者の仕事",
+  "body": [
+    {
+      "type": "section",
+      "title": "管理者の仕事",
+      "body": [
+        {"type": "text", "value": "「管理」を開きます。登録している人の役割は、ログインの元の Cernere で変えます。"},
+        {"type": "text", "value": "グループを作るのと、データを持ち出すのは「設定」で行います。"},
+        {"type": "text", "value": "だれが何を変えたかは「操作の記録」で見ます。"}
+      ]
+    }
+  ]
+}

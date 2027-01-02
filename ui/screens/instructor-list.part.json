@@ -1,0 +1,41 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "instructor-list",
+  "title": "講師の一覧",
+  "emits": {"open": ["id"]},
+  "reads": {"found": {"op": "instructors.list"}},
+  "body": [
+    {
+      "type": "list",
+      "from": "$reads.found.instructors",
+      "key": "id",
+      "title": "{name}",
+      "empty": "講師はまだありません。",
+      "body": [
+        {"type": "link", "label": "出られる時限を決める", "emit": {"event": "open", "with": {"id": "{id}"}}},
+        {
+          "type": "fold",
+          "title": "直す、消す",
+          "body": [
+            {
+              "type": "form",
+              "fields": [{"name": "name", "label": "名前", "input": "text", "required": true, "value": "{name}"}],
+              "submit": {"label": "保存する", "op": "instructors.rename", "input": {"id": "{id}"}, "done": "保存しました。"}
+            },
+            {
+              "type": "action",
+              "label": "消す",
+              "op": "instructors.remove",
+              "input": {"id": "{id}"},
+              "look": "danger",
+              "confirm": "講師「{name}」を消します。戻せません。この講師を使っている科目は残るので、先に科目を直してください。",
+              "done": "消しました。",
+              "screen": "/schema-management"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

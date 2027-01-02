@@ -1,0 +1,49 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "webhooks",
+ "title": "通知を送る先",
+ "address": "#webhooks",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"webhook-list","why":"外へ届いているか、止まっていないかを見ます。"}],
+ "parts": ["webhook-list"],
+ "reads": [
+  {
+   "op": "webhooks.list",
+   "level": "read",
+   "about": "通知を送る先",
+   "route": "GET /api/m5/webhooks",
+   "input": {},
+   "output": {
+    "webhooks[].channelId": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "webhooks[].events": {"type":"array","text":"文字の並び","required":true},
+    "webhooks[].failCount": {"type":"integer","text":"整数","required":true},
+    "webhooks[].id": {"type":"string","text":"文字","required":true},
+    "webhooks[].isActive": {"type":"boolean","text":"真偽","required":true},
+    "webhooks[].lastDeliveredAt": {"type":["string","null"],"text":"ISO 8601 の時刻 (空あり)","required":true},
+    "webhooks[].platform": {"type":"string","enum":["generic","slack","discord","line"],"text":"`generic` `slack` `discord` `line`","required":true},
+    "webhooks[].sendMethod": {"type":"string","enum":["webhook","bot"],"text":"`webhook` `bot`","required":true},
+    "webhooks[].url": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["送る先はまだありません。"],
+   "errors": {},
+   "note": "url は、それだけで送れてしまう鍵の役をする物がある。画面には頭だけを出す。",
+   "parts": ["webhook-list"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "webhooks.remove",
+   "level": "human",
+   "about": "通知を送る先を消す",
+   "route": "DELETE /api/m5/webhooks/:id",
+   "input": {"id":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Webhook not found":"その送り先は見つかりません。もう消されています。"},
+   "parts": ["webhook-list"]
+  }
+ ],
+ "links": ["#notice-settings","#notice-templates","#notices","#webhooks","/notifications"]
+}

@@ -1,0 +1,12 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "courses",
+  "title": "科目",
+  "needs": [{"part": "course-list", "why": "どの学科に、どの科目があるかを見ます。"}, {"part": "course-new", "why": "時間割に置く科目を足します。"}],
+  "body": [
+    {"type": "link", "label": "学校の時間割へ戻る", "go": "hub-school"},
+    {"type": "part", "part": "course-new"},
+    {"type": "part", "part": "course-list", "on": {"open": {"go": "course", "with": {"course": "{$event.id}"}}}}
+  ]
+}

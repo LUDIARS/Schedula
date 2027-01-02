@@ -1,0 +1,162 @@
+{
+  "google-sync.state": {
+    "level": "read",
+    "about": "Google カレンダーへ送る準備ができているか",
+    "route": "GET /api/integrations/google-calendar/status",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-integrations",
+    "input": {},
+    "output": {"connected": "flag", "hasWriteScope": "flag", "syncEnabled": "flag", "config": "any"},
+    "errors": ["Authentication required", "User not found"],
+    "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/google-calendar-sync.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "google-sync.start": {
+    "level": "human",
+    "about": "予定を Google カレンダーへ送れるようにする",
+    "route": "POST /api/integrations/google-calendar/enable",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-integrations",
+    "input": {},
+    "output": {"message": "text"},
+    "errors": ["Authentication required", "書き込み権限が不足しています。Google Calendar連携を再設定してください。"],
+    "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/google-calendar-sync.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "google-sync.stop": {
+    "level": "write",
+    "about": "Google カレンダーへ送るのを止める",
+    "route": "POST /api/integrations/google-calendar/disable",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-integrations",
+    "input": {},
+    "output": {"message": "text"},
+    "errors": ["Authentication required"],
+    "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/google-calendar-sync.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "google-sync.send-all": {
+    "level": "human",
+    "about": "自分の予定を全部 Google カレンダーへ送る",
+    "route": "POST /api/integrations/google-calendar/push-all",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-integrations",
+    "input": {},
+    "output": {"created": "integer", "updated": "integer", "errors": "integer", "total": "integer"},
+    "errors": ["Authentication required", "Google認証が必要です", "書き込み権限が不足しています"],
+    "note": "もう送った予定は書き直す。くり返しにはならず、次に来るその曜日の 1 回だけが入る。 口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/google-calendar-sync.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "google-sync.logs": {
+    "level": "read",
+    "about": "Google カレンダーへ送った記録",
+    "route": "GET /api/integrations/google-calendar/logs",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-integrations",
+    "input": {},
+    "output": {
+      "logs": [
+        {
+          "id": "text",
+          "userId": "text",
+          "service": "text",
+          "action": "text",
+          "localEventId": "text?",
+          "externalId": "text?",
+          "status": "=success|error",
+          "errorMessage": "text?",
+          "createdAt": "iso"
+        }
+      ]
+    },
+    "errors": ["Authentication required"],
+    "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/google-calendar-sync.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "notion.state": {
+    "level": "read",
+    "about": "Notion とつながっているか",
+    "route": "GET /api/integrations/notion/status",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-integrations",
+    "input": {},
+    "output": {"connected": "flag", "databaseId": "text?", "isActive": "flag"},
+    "errors": ["Authentication required"],
+    "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/notion.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "notion.databases": {
+    "level": "read",
+    "about": "送り先に選べる Notion のデータベース",
+    "route": "GET /api/integrations/notion/databases",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-integrations",
+    "input": {},
+    "output": {"databases": [{"id": "text", "title": "text", "properties": ["text"]}]},
+    "errors": ["Authentication required", "Notion未連携", "Notion APIエラー"],
+    "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/notion.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "notion.choose": {
+    "level": "write",
+    "about": "送り先の Notion のデータベースを決める",
+    "route": "PUT /api/integrations/notion/database",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-integrations",
+    "input": {"databaseId": "text"},
+    "output": {"message": "text", "databaseId": "text"},
+    "errors": ["Authentication required", "databaseId is required", "Notion未連携", "指定されたNotionデータベースが見つかりません"],
+    "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/notion.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "notion.make": {
+    "level": "human",
+    "about": "予定を入れるデータベースを Notion に作る",
+    "route": "POST /api/integrations/notion/database/create",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-integrations",
+    "input": {"parentPageId": "text"},
+    "output": {"message": "text", "databaseId": "text"},
+    "errors": ["Authentication required", "Notion未連携", "parentPageId (作成先のNotionページID) が必要です", "Notion DB作成エラー"],
+    "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/notion.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "notion.send-all": {
+    "level": "human",
+    "about": "自分の予定を全部 Notion へ送る",
+    "route": "POST /api/integrations/notion/sync/push-all",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-integrations",
+    "input": {},
+    "output": {"created": "integer", "updated": "integer", "errors": "integer", "total": "integer"},
+    "errors": ["Authentication required", "Notion DBが未設定です"],
+    "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/notion.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "notion.logs": {
+    "level": "read",
+    "about": "Notion へ送った記録",
+    "route": "GET /api/integrations/notion/sync/logs",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-integrations",
+    "input": {},
+    "output": {
+      "logs": [
+        {
+          "id": "text",
+          "userId": "text",
+          "service": "text",
+          "action": "text",
+          "localEventId": "text?",
+          "externalId": "text?",
+          "status": "=success|error",
+          "errorMessage": "text?",
+          "createdAt": "iso"
+        }
+      ]
+    },
+    "errors": ["Authentication required"],
+    "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/notion.ts`) と、`tests/api/` と画面の型から写した。"
+  },
+  "notion.disconnect": {
+    "level": "human",
+    "about": "Notion とのつなぎを外す",
+    "route": "POST /api/integrations/notion/disconnect",
+    "at": "src/app.ts",
+    "find": "@ludiars/schedula-module-integrations",
+    "input": {},
+    "output": {"message": "text"},
+    "errors": ["Authentication required"],
+    "note": "預けた鍵が消える。 口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/notion.ts`) と、`tests/api/` と画面の型から写した。"
+  }
+}

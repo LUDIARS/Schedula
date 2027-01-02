@@ -1,0 +1,11 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "vote-new",
+  "title": "日程調整を作る",
+  "needs": [{"part": "vote-new", "why": "候補を並べて、みんなに聞き始めます。"}],
+  "body": [
+    {"type": "row", "body": [{"type": "link", "label": "一覧へ戻る", "go": "votes"}]},
+    {"type": "part", "part": "vote-new", "on": {"made": {"go": "vote", "with": {"vote": "{$event.id}"}}}}
+  ]
+}

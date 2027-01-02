@@ -1,0 +1,281 @@
+{
+  "departments.list": {
+    "level": "read",
+    "about": "学科の一覧",
+    "route": "GET /api/school/m1/departments",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {},
+    "output": {"departments": [{"id": "text", "name": "text"}]},
+    "errors": ["Forbidden"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "departments.add": {
+    "level": "write",
+    "about": "学科を足す",
+    "route": "POST /api/school/m1/departments",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"name": "text"},
+    "output": {"id": "text", "name": "text"},
+    "errors": ["Forbidden", "Authentication required", "name is required"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "departments.rename": {
+    "level": "write",
+    "about": "学科の名前を直す",
+    "route": "PUT /api/school/m1/departments/:id",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"id": "text", "name": "text"},
+    "output": {"id": "text", "name": "text"},
+    "errors": ["Forbidden", "Authentication required", "name is required"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "departments.remove": {
+    "level": "human",
+    "about": "学科を消す",
+    "route": "DELETE /api/school/m1/departments/:id",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"id": "text"},
+    "output": {"deleted": "text"},
+    "errors": ["Forbidden"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "instructors.list": {
+    "level": "read",
+    "about": "講師の一覧",
+    "route": "GET /api/school/m1/instructors",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {},
+    "output": {"instructors": [{"id": "text", "name": "text"}]},
+    "errors": ["Forbidden"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "instructors.add": {
+    "level": "write",
+    "about": "講師を足す",
+    "route": "POST /api/school/m1/instructors",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"name": "text"},
+    "output": {"id": "text", "name": "text"},
+    "errors": ["Forbidden", "Authentication required", "name is required"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "instructors.rename": {
+    "level": "write",
+    "about": "講師の名前を直す",
+    "route": "PUT /api/school/m1/instructors/:id",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"id": "text", "name": "text"},
+    "output": {"id": "text", "name": "text"},
+    "errors": ["Forbidden", "Authentication required", "name is required"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "instructors.remove": {
+    "level": "human",
+    "about": "講師を消す",
+    "route": "DELETE /api/school/m1/instructors/:id",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"id": "text"},
+    "output": {"deleted": "text"},
+    "errors": ["Forbidden"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "instructor-hours.show": {
+    "level": "read",
+    "about": "講師 1 人が授業に出られる曜日と時限",
+    "route": "GET /api/school/m1/instructors/:id/availability",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"id": "text"},
+    "output": {"name": "text", "count": "integer", "days": [{"day": "=0|1|2|3|4|5|6", "periods": ["text"]}]},
+    "errors": ["Forbidden"],
+    "note": "days は月曜から日曜までの 7 つを必ず返す。今の口は、出られる曜日だけを返し、名前と数は付かない。 部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "instructor-hours.save-day": {
+    "level": "write",
+    "about": "講師が出られる時限を、1 つの曜日の分だけ決める",
+    "route": "PUT /api/school/m1/instructors/:id/availability",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"id": "text", "day": "=0|1|2|3|4|5|6", "periods": ["text"]},
+    "output": {"ok": "flag"},
+    "errors": ["Forbidden", "Authentication required"],
+    "note": "今の口は、1 週間の全部を 1 度に受けて入れ替える。画面の口が、ほかの曜日の分を足して渡す。 部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "instructor-hours.fill": {
+    "level": "write",
+    "about": "講師が出られる時限を、1 週間の全部で出られる、または出られないにする",
+    "route": "PUT /api/school/m1/instructors/:id/availability",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"id": "text", "open": "flag"},
+    "output": {"ok": "flag"},
+    "errors": ["Forbidden", "Authentication required"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "terms.list": {
+    "level": "read",
+    "about": "学期の一覧",
+    "route": "GET /api/school/m1/terms",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {},
+    "output": {"terms": [{"id": "text", "name": "text", "startDate": "text", "endDate": "text"}]},
+    "errors": ["Forbidden"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "terms.add": {
+    "level": "write",
+    "about": "学期を足す",
+    "route": "POST /api/school/m1/terms",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"name": "text", "startDate": "text", "endDate": "text"},
+    "output": {"id": "text", "name": "text"},
+    "errors": ["Forbidden", "Authentication required", "name is required", "startDate and endDate are required"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "terms.save": {
+    "level": "write",
+    "about": "学期の名前と期間を直す",
+    "route": "PUT /api/school/m1/terms/:id",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"id": "text", "name": "text", "startDate": "text", "endDate": "text"},
+    "output": {"id": "text"},
+    "errors": ["Forbidden", "No fields to update"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "terms.remove": {
+    "level": "human",
+    "about": "学期と、その時間割の置き方を消す",
+    "route": "DELETE /api/school/m1/terms/:id",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"id": "text"},
+    "output": {"deleted": "text"},
+    "errors": ["Forbidden"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "courses.list": {
+    "level": "read",
+    "about": "科目の一覧",
+    "route": "GET /api/school/m1/curricula",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {},
+    "output": {
+      "courses": [
+        {
+          "id": "text",
+          "name": "text",
+          "departmentId": "text",
+          "periods": "integer",
+          "instructorId?": "text?",
+          "termId?": "text?",
+          "departmentIds": ["text"],
+          "departmentNames": ["text"],
+          "instructorName?": "text?",
+          "termName?": "text?"
+        }
+      ]
+    },
+    "errors": ["Forbidden"],
+    "note": "今の口は curricula の名前で返し、学科、講師、学期は番号だけ。画面の口が名前を足す。 部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "courses.add": {
+    "level": "write",
+    "about": "科目を足す",
+    "route": "POST /api/school/m1/departments/:departmentId/curricula",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"name": "text", "departmentId": "text", "departmentIds?": ["text"], "periods": "integer", "instructorId?": "text?", "termId?": "text?"},
+    "output": {"id": "text", "name": "text"},
+    "errors": ["Forbidden", "Authentication required", "name is required"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "courses.save": {
+    "level": "write",
+    "about": "科目を直す",
+    "route": "PUT /api/school/m1/curricula/:id",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"id": "text", "name": "text", "departmentIds": ["text"], "periods": "integer", "instructorId": "text?", "termId": "text?"},
+    "output": {"id": "text"},
+    "errors": ["Forbidden", "Authentication required", "No fields to update"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "courses.remove": {
+    "level": "human",
+    "about": "科目を消す",
+    "route": "DELETE /api/school/m1/curricula/:id",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"id": "text"},
+    "output": {"deleted": "text"},
+    "errors": ["Forbidden"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "rooms.list": {
+    "level": "read",
+    "about": "教室の一覧",
+    "route": "GET /api/school/m1/rooms",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {},
+    "output": {"rooms": [{"id": "text", "name": "text", "capacity": "integer", "type": "=classroom|lab|hall|other", "equipment": ["text"]}]},
+    "errors": ["Forbidden"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "rooms.add": {
+    "level": "write",
+    "about": "教室を足す",
+    "route": "POST /api/school/m1/rooms",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"name": "text", "capacity": "integer", "type": "=classroom|lab|hall|other"},
+    "output": {"id": "text", "name": "text"},
+    "errors": ["Forbidden", "Authentication required", "name is required"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "rooms.save": {
+    "level": "write",
+    "about": "教室を直す",
+    "route": "PUT /api/school/m1/rooms/:id",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"id": "text", "name": "text", "capacity": "integer", "type": "=classroom|lab|hall|other"},
+    "output": {"id": "text", "name": "text"},
+    "errors": ["Forbidden", "Authentication required", "Room not found"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "rooms.remove": {
+    "level": "human",
+    "about": "教室を消す",
+    "route": "DELETE /api/school/m1/rooms/:id",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"id": "text"},
+    "output": {"deleted": "text"},
+    "errors": ["Forbidden", "Authentication required", "Room not found"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "class-schedules.list": {
+    "level": "read",
+    "about": "時間割からグループに入れた予定",
+    "route": "GET /api/school/m1/group-schedules",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {},
+    "output": {
+      "schedules": [{"id": "text", "groupName": "text", "title": "text", "day": "integer", "period": "integer", "duration": "integer", "label": "text?"}],
+      "labels": [{"label": "text", "count": "integer"}],
+      "groups": [{"name": "text"}]
+    },
+    "errors": ["Forbidden"],
+    "note": "labels と groups は、絞り込みの選択肢。今の口には無く、画面が数えている。 部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "class-schedules.remove": {
+    "level": "human",
+    "about": "グループに入れた予定を 1 つ消す",
+    "route": "DELETE /api/school/m1/group-schedules/:id",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"id": "text"},
+    "output": {"deleted": "text"},
+    "errors": ["Forbidden", "Authentication required", "Schedule not found"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  },
+  "class-schedules.remove-label": {
+    "level": "human",
+    "about": "同じ札の付いた予定を、まとめて消す",
+    "route": "DELETE /api/school/m1/group-schedules/by-label/:label",
+    "why": "今の画面が呼ぶ `/api/m1` は、もうこのサービスに無い。学校の部品 (`@ludiars/schedula-module-school`) に移り、道が `/api/school/m1` に変わった (`src/app.ts`)。",
+    "input": {"label": "text"},
+    "output": {"deletedCount": "integer", "label": "text"},
+    "errors": ["Forbidden", "Authentication required"],
+    "note": "部品のソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/schedule/routes.ts`) から写した。管理者だけが使える。"
+  }
+}

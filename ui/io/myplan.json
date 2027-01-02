@@ -1,0 +1,130 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "myplan",
+ "title": "週の決まり 1 つ",
+ "address": "#myplan",
+ "menu": false,
+ "own": false,
+ "state": {"plan":""},
+ "needs": [{"part":"myplan-week","why":"何曜の何時に何をするかを決めます。"},{"part":"myplan-edit","why":"名前と、使う期間を直します。"}],
+ "parts": ["myplan-edit","myplan-week"],
+ "reads": [
+  {
+   "op": "myplans.list",
+   "level": "read",
+   "about": "自分の週の決まり",
+   "route": "GET /api/myplans",
+   "input": {},
+   "output": {
+    "plans[].id": {"type":"string","text":"文字","required":true},
+    "plans[].isActive": {"type":"boolean","text":"真偽","required":true},
+    "plans[].name": {"type":"string","text":"文字","required":true},
+    "plans[].patternType": {"type":"string","enum":["basic","special"],"text":"`basic` `special`","required":true},
+    "plans[].validFrom": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "plans[].validUntil": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "plans[].weeklySchedule.0": {"type":"array","text":"並び","required":false},
+    "plans[].weeklySchedule.0[].endTime": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.0[].startTime": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.0[].title": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.1": {"type":"array","text":"並び","required":false},
+    "plans[].weeklySchedule.1[].endTime": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.1[].startTime": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.1[].title": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.2": {"type":"array","text":"並び","required":false},
+    "plans[].weeklySchedule.2[].endTime": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.2[].startTime": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.2[].title": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.3": {"type":"array","text":"並び","required":false},
+    "plans[].weeklySchedule.3[].endTime": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.3[].startTime": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.3[].title": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.4": {"type":"array","text":"並び","required":false},
+    "plans[].weeklySchedule.4[].endTime": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.4[].startTime": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.4[].title": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.5": {"type":"array","text":"並び","required":false},
+    "plans[].weeklySchedule.5[].endTime": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.5[].startTime": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.5[].title": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.6": {"type":"array","text":"並び","required":false},
+    "plans[].weeklySchedule.6[].endTime": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.6[].startTime": {"type":"string","text":"文字","required":false},
+    "plans[].weeklySchedule.6[].title": {"type":"string","text":"文字","required":false}
+   },
+   "empty": ["この週の決まりは見つかりません。"],
+   "errors": {"Authentication required":"ログインしてください。"},
+   "note": "weeklySchedule は、曜日の番号 (月曜が 0) を名前にした組。 口を持つのは別の部品 (`@ludiars/schedula-module-myplan`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/myplan/routes.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["myplan-edit","myplan-week"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "myplans.remove-slot",
+   "level": "write",
+   "about": "週の決まりから、1 つの時間を外す",
+   "route": "DELETE /api/myplans/:id/slots",
+   "planned": {"route":"DELETE /api/myplans/:id/slots","why":"今の口は、週の全部を 1 つの組で受ける。"},
+   "input": {
+    "id": {"type":"string","required":true,"from":["{$props.plan}"]},
+    "day": {"type":"string","enum":["0","1","2","3","4","5","6"],"required":true,"from":["0","1","2","3","4","5","6"]},
+    "startTime": {"type":"string","maxLength":5,"required":true,"from":["{startTime}"]},
+    "title": {"type":"string","maxLength":200,"required":true,"from":["{title}"]}
+   },
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","MyPlan not found":"その週の決まりは見つかりません。もう消されています。"},
+   "note": "曜日、始まる時刻、題名が同じ物を 1 つ外す。時間に番号が付けば、番号で受ける。",
+   "parts": ["myplan-week"]
+  },
+  {
+   "op": "myplans.add-slot",
+   "level": "write",
+   "about": "週の決まりに、1 つの時間を足す",
+   "route": "POST /api/myplans/:id/slots",
+   "planned": {"route":"POST /api/myplans/:id/slots","why":"今の口は、週の全部を 1 つの組で受ける。画面が組み立てて送ると、別の所で直した分を消す。"},
+   "input": {
+    "title": {"type":"string","maxLength":200,"required":true,"from":["入力欄「題名」"]},
+    "day": {"type":"string","enum":["0","1","2","3","4","5","6"],"required":true,"from":["入力欄「曜日」"]},
+    "startTime": {"type":"string","maxLength":5,"required":true,"from":["入力欄「始まる時刻」"]},
+    "endTime": {"type":"string","maxLength":5,"required":true,"from":["入力欄「終わる時刻」"]},
+    "id": {"type":"string","required":true,"from":["{$props.plan}"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","MyPlan not found":"その週の決まりは見つかりません。もう消されています。","タイトルを入力してください":"題名を入れてください。","終了時刻は開始時刻より後にしてください":"終わる時刻は、始まる時刻より後にしてください。"},
+   "note": "時刻は 9:30 の形。足した後に、予定を作り直す。断りの文は、今の画面が自分で出している物と同じにする。",
+   "parts": ["myplan-week"]
+  },
+  {
+   "op": "myplans.update",
+   "level": "write",
+   "about": "週の決まりの名前と期間を直す",
+   "route": "PUT /api/myplans/:id",
+   "input": {
+    "name": {"type":"string","required":true,"from":["入力欄「名前」"]},
+    "patternType": {"type":"string","enum":["basic","special"],"required":true,"from":["入力欄「種類」"]},
+    "validFrom": {"type":"string","required":false,"from":["入力欄「始まる日」"]},
+    "validUntil": {"type":"string","required":false,"from":["入力欄「終わる日」"]},
+    "id": {"type":"string","required":true,"from":["{$props.plan}"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","MyPlan not found":"その週の決まりは見つかりません。もう消されています。"},
+   "note": "直すと、ここから作られた予定を作り直す。 口を持つのは別の部品 (`@ludiars/schedula-module-myplan`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/myplan/routes.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["myplan-edit"]
+  },
+  {
+   "op": "myplans.remove",
+   "level": "human",
+   "about": "週の決まりと、そこから作られた予定を消す",
+   "route": "DELETE /api/myplans/:id",
+   "input": {"id":{"type":"string","required":true,"from":["{$props.plan}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","MyPlan not found":"その週の決まりは見つかりません。もう消されています。"},
+   "note": "口を持つのは別の部品 (`@ludiars/schedula-module-myplan`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/myplan/routes.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["myplan-edit"]
+  }
+ ],
+ "links": ["#myplans"]
+}

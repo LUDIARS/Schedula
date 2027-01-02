@@ -1,0 +1,49 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "vote-head",
+  "title": "日程調整のあらまし",
+  "props": {"vote": {"type": "text"}},
+  "emits": {"removed": []},
+  "reads": {"vote": {"op": "votes.show", "input": {"id": "{$props.vote}"}}, "tally": {"op": "votes.tally", "input": {"id": "{$props.vote}"}}},
+  "words": {"status": {"open": "受付中", "closed": "締め切り"}},
+  "body": [
+    {"type": "text", "value": "{$reads.vote.event.description}", "when": {"path": "$reads.vote.event.description", "empty": false}},
+    {
+      "type": "detail",
+      "rows": [
+        {"label": "題名", "value": "{$reads.vote.event.title}"},
+        {"label": "様子", "value": "{$reads.vote.event.status|words:status}"},
+        {"label": "答えの締め切り", "value": "{$reads.vote.event.deadline|datetime|or:決めていない}"}
+      ],
+      "when": {"path": "$reads.vote", "empty": false}
+    },
+    {
+      "type": "row",
+      "body": [
+        {
+          "type": "action",
+          "label": "締め切る",
+          "op": "votes.close",
+          "input": {"id": "{$props.vote}", "status": "closed"},
+          "confirm": "「{$reads.vote.event.title}」を締め切ります。だれも答えを足したり直したりできなくなります。",
+          "done": "締め切りました。",
+          "screen": "/voting",
+          "when": {"path": "$reads.vote.event.status", "is": "open"}
+        },
+        {
+          "type": "action",
+          "label": "消す",
+          "op": "votes.remove",
+          "input": {"id": "{$props.vote}"},
+          "look": "danger",
+          "confirm": "「{$reads.vote.event.title}」を、{$reads.tally.candidates|count} 件の候補と、みんなの答えごと消します。戻せません。",
+          "done": "消しました。",
+          "screen": "/voting",
+          "emit": {"event": "removed"}
+        }
+      ],
+      "when": {"path": "$reads.tally.isMine", "is": true}
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "notion-sync",
+  "title": "Notion へ送る所",
+  "reads": {"notion": {"op": "notion.state"}, "events": {"op": "calendar.events"}},
+  "body": [
+    {
+      "type": "detail",
+      "rows": [
+        {"label": "つながり", "value": [{"when": {"path": "$reads.notion.connected", "is": true}, "value": "つながっている"}, "つながっていない"]},
+        {"label": "送り先のデータベース", "value": "{$reads.notion.databaseId|or:まだ決めていない}"},
+        {"label": "送る予定の数", "value": "{$reads.events.events|count} 件"}
+      ],
+      "when": {"path": "$reads.notion", "empty": false}
+    },
+    {
+      "type": "section",
+      "title": "つなぐ",
+      "body": [{"type": "text", "value": "Notion の鍵を入れてつなぎます。鍵はこの画面では受けないので、今の画面で入れてください。"}, {"type": "link", "label": "今の画面で Notion とつなぐ", "screen": "/integrations"}],
+      "when": {"path": "$reads.notion.connected", "is": false}
+    },
+    {
+      "type": "row",
+      "body": [
+        {
+          "type": "action",
+          "label": "全部送る",
+          "op": "notion.send-all",
+          "input": {},
+          "look": "main",
+          "confirm": "自分の予定 {$reads.events.events|count} 件を、全部 Notion のデータベースへ送ります。そのデータベースを見られる人に、予定が見えます。",
+          "done": "送りました。新しく {$result.created} 件、書き直し {$result.updated} 件、失敗 {$result.errors} 件 (全部で {$result.total} 件)。",
+          "screen": "/integrations",
+          "when": [{"path": "$reads.notion.connected", "is": true}, {"path": "$reads.notion.databaseId", "empty": false}]
+        },
+        {
+          "type": "action",
+          "label": "つなぎを外す",
+          "op": "notion.disconnect",
+          "input": {},
+          "look": "danger",
+          "confirm": "Notion とのつなぎを外し、預けた鍵を消します。Notion に送った予定は残ります。つなぐには、鍵をもう一度入れます。",
+          "done": "外しました。",
+          "screen": "/integrations",
+          "when": {"path": "$reads.notion.connected", "is": true}
+        }
+      ]
+    }
+  ]
+}

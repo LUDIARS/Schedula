@@ -1,0 +1,76 @@
+{
+  "settings.show": {
+    "level": "read",
+    "about": "Schedula の全体の設定",
+    "route": "GET /api/settings",
+    "why": "口はあるが、「app.name」のように点の入った名前で返す。宣言の道は点で奥へ進むので、指せない。",
+    "input": {},
+    "output": {"appName": "text", "refreshTokenDays": "integer", "accessTokenMinutes": "integer"},
+    "errors": ["Forbidden", "設定の取得に失敗しました"],
+    "note": "画面の口が、app.name、session.refreshTokenDays、session.accessTokenMinutes を、点の無い名前に直して渡せば足りる。"
+  },
+  "settings.save": {
+    "level": "human",
+    "about": "Schedula の全体の設定を保存する",
+    "route": "PUT /api/settings",
+    "why": "読む方と同じで、今の口は点の入った名前で受ける。",
+    "input": {"appName": "text:200", "refreshTokenDays": "integer", "accessTokenMinutes": "integer"},
+    "output": {"ok": "flag"},
+    "errors": ["Authentication required", "Forbidden", "settings オブジェクトが必要です", "設定の保存に失敗しました"],
+    "note": "日は 1 から 365、分は 5 から 1440。今のソースでは、ログインの 2 つの値を読んで使う所が無く、保存しても長さは変わらない。"
+  },
+  "menu.list": {
+    "level": "read",
+    "about": "メニューに出す画面の一覧と、出しているか",
+    "route": "GET /api/menu",
+    "why": "今はブラウザの中 (localStorage) だけで持ち、口が無い (`frontend/src/pages/ModuleManagementPage.tsx`)。",
+    "input": {},
+    "output": {"canSwitch": "flag", "items": [{"id": "text", "title": "text", "group": "text", "category": "=event|task|other", "shown": "flag", "fixed": "flag"}]},
+    "errors": ["Authentication required"],
+    "note": "fixed は、隠せない画面。"
+  },
+  "menu.switch": {
+    "level": "write",
+    "about": "画面をメニューに出すか、隠す",
+    "route": "PUT /api/menu/:id",
+    "why": "今はブラウザの中だけで持ち、口が無い。",
+    "input": {"id": "text", "shown": "flag"},
+    "output": {"ok": "flag"},
+    "errors": ["Authentication required", "Forbidden"],
+    "note": "今の画面では、そのブラウザだけが変わる。口を作る時に、全員の物にするか、自分だけの物にするかを決める。"
+  },
+  "menu.switch-group": {
+    "level": "write",
+    "about": "1 つのまとまりの画面を、まとめて出すか、隠す",
+    "route": "PUT /api/menu/groups/:group",
+    "why": "今はブラウザの中だけで持ち、口が無い。",
+    "input": {"group": "text", "shown": "flag"},
+    "output": {"ok": "flag"},
+    "errors": ["Authentication required", "Forbidden"]
+  },
+  "database.tables": {
+    "level": "read",
+    "about": "データベースの表の名前",
+    "route": "GET /api/admin/db/tables",
+    "why": "口はあるが、表の名前を文字だけの並びで返す。一覧の要素は、1 件を見分ける欄が要る。",
+    "input": {},
+    "output": {"tables": [{"name": "text"}]},
+    "errors": ["Forbidden", "テーブル一覧の取得に失敗しました"],
+    "note": "画面の口が { name } の並びに直して渡せば足りる。"
+  },
+  "database.rows": {
+    "level": "read",
+    "about": "表の中身を 1 ページずつ",
+    "route": "GET /api/admin/db/tables/:tableName",
+    "why": "口はあるが、表ごとに違う名前の欄で返す。欄の名前が決まらないので、画面に並べられない。",
+    "input": {"table": "text", "offset?": "integer"},
+    "output": {
+      "table": "text",
+      "totalRows": "integer",
+      "pages": [{"value": "text", "label": "text"}],
+      "rows": [{"n": "integer", "cells": [{"column": "text", "value?": "text?"}]}]
+    },
+    "errors": ["Forbidden", "無効なテーブル名です", "テーブルが見つかりません", "テーブルデータの取得に失敗しました"],
+    "note": "画面の口が、1 行を { n, cells } に直して渡せば足りる。1 ページは 50 行。pages は「1 から 50 行」のように選べるページで、value は初めの行の数。今の口は、鍵やトークンの欄もそのまま返す。直す時に伏せる。"
+  }
+}

@@ -1,0 +1,113 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "presence",
+ "title": "いまの居場所",
+ "about": "「いまここにいる」を、見せたい時だけグループの人に見せます。",
+ "address": "#presence",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"presence-list","why":"だれがどこにいるかを見て、会いに行きます。"},{"part":"presence-switch","why":"見せるかどうかを、自分で決めます。"}],
+ "parts": ["presence-list","presence-post","presence-switch"],
+ "reads": [
+  {
+   "op": "presence.list",
+   "level": "read",
+   "about": "同じグループの人の、いまの居場所",
+   "route": "GET /api/cocoiru/reports",
+   "planned": {"route":"GET /api/cocoiru/reports","why":"部品 (`@ludiars/schedula-module-cocoiru`) の名前は `package.json` にあるが、`src/app.ts` が登録していないので、口が無い。画面 (`frontend/src/pages/CocoiruPage.tsx`) だけが残っている。"},
+   "input": {},
+   "output": {
+    "reports": {"type":"array","text":"並び","required":true},
+    "reports[].buildingLabel": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "reports[].comment": {"type":"string","text":"文字","required":true},
+    "reports[].expiresAt": {"type":"string","text":"ISO 8601 の時刻","required":true},
+    "reports[].floorLabel": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "reports[].id": {"type":"string","text":"文字","required":true},
+    "reports[].isMine": {"type":"boolean","text":"真偽","required":true},
+    "reports[].source": {"type":"string","enum":["manual","wifi","gps","schedule"],"text":"`manual` `wifi` `gps` `schedule`","required":true},
+    "reports[].startedAt": {"type":"string","text":"ISO 8601 の時刻","required":true},
+    "reports[].userName": {"type":"string","text":"文字","required":false}
+   },
+   "empty": ["いまは、だれも出していません。"],
+   "errors": {"Authentication required":"ログインしてください。"},
+   "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。",
+   "parts": ["presence-list"]
+  },
+  {
+   "op": "presence.choice",
+   "level": "read",
+   "about": "居場所を見せるかどうかの、自分の決まり",
+   "route": "GET /api/cocoiru/opt-in",
+   "planned": {"route":"GET /api/cocoiru/opt-in","why":"部品 (`@ludiars/schedula-module-cocoiru`) の名前は `package.json` にあるが、`src/app.ts` が登録していないので、口が無い。画面 (`frontend/src/pages/CocoiruPage.tsx`) だけが残っている。"},
+   "input": {},
+   "output": {"defaultMinutes":{"type":"integer","text":"整数","required":true},"optIn":{"type":"boolean","text":"真偽","required":true}},
+   "empty": [],
+   "errors": {"Authentication required":"ログインしてください。"},
+   "note": "今の画面は秒で受けている。 形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。",
+   "parts": ["presence-post","presence-switch"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "presence.withdraw",
+   "level": "write",
+   "about": "出した居場所を取り下げる",
+   "route": "DELETE /api/cocoiru/reports/:id",
+   "planned": {"route":"DELETE /api/cocoiru/reports/:id","why":"部品 (`@ludiars/schedula-module-cocoiru`) の名前は `package.json` にあるが、`src/app.ts` が登録していないので、口が無い。画面 (`frontend/src/pages/CocoiruPage.tsx`) だけが残っている。"},
+   "input": {"id":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": false,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。"},
+   "note": "形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。",
+   "parts": ["presence-list"]
+  },
+  {
+   "op": "presence.switch",
+   "level": "human",
+   "about": "居場所を見せるか、やめる",
+   "route": "PUT /api/cocoiru/opt-in",
+   "planned": {"route":"PUT /api/cocoiru/opt-in","why":"部品 (`@ludiars/schedula-module-cocoiru`) の名前は `package.json` にあるが、`src/app.ts` が登録していないので、口が無い。画面 (`frontend/src/pages/CocoiruPage.tsx`) だけが残っている。"},
+   "input": {"optIn":{"type":"boolean","required":true,"from":["true","false"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。"},
+   "note": "やめると、いま出している居場所も全部消える。 形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。",
+   "parts": ["presence-switch"]
+  },
+  {
+   "op": "presence.save-minutes",
+   "level": "write",
+   "about": "ふだん何分見せるかを決める",
+   "route": "PUT /api/cocoiru/opt-in",
+   "planned": {"route":"PUT /api/cocoiru/opt-in","why":"部品 (`@ludiars/schedula-module-cocoiru`) の名前は `package.json` にあるが、`src/app.ts` が登録していないので、口が無い。画面 (`frontend/src/pages/CocoiruPage.tsx`) だけが残っている。"},
+   "input": {"defaultMinutes":{"type":"integer","required":true,"from":["入力欄「ふだん見せる長さ (分)」"]}},
+   "confirm": false,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。"},
+   "note": "1 から 720。 形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。",
+   "parts": ["presence-switch"]
+  },
+  {
+   "op": "presence.post",
+   "level": "human",
+   "about": "自分の居場所を、グループの人に見せる",
+   "route": "POST /api/cocoiru/reports",
+   "planned": {"route":"POST /api/cocoiru/reports","why":"部品 (`@ludiars/schedula-module-cocoiru`) の名前は `package.json` にあるが、`src/app.ts` が登録していないので、口が無い。画面 (`frontend/src/pages/CocoiruPage.tsx`) だけが残っている。"},
+   "input": {
+    "source": {"type":"string","enum":["manual","wifi"],"required":true,"from":["入力欄「決め方」"]},
+    "ssid": {"type":"string","maxLength":64,"required":false,"from":["入力欄「WiFi の名前」"]},
+    "buildingLabel": {"type":"string","maxLength":64,"required":false,"from":["入力欄「建物」"]},
+    "floorLabel": {"type":"string","maxLength":64,"required":false,"from":["入力欄「階」"]},
+    "comment": {"type":"string","maxLength":280,"required":false,"from":["入力欄「ひとこと」"]},
+    "minutes": {"type":"integer","required":true,"from":["入力欄「見せる長さ (分)」"]}
+   },
+   "confirm": true,
+   "output": {"expiresAt":{"type":"string","text":"ISO 8601 の時刻","required":true}},
+   "errors": {"Authentication required":"ログインしてください。","先に公開を ON にしてください":"先に、居場所を見せるようにしてください。","SSID を入力してください":"WiFi の名前を入れてください。","フロアを入力してください":"階を入れてください。"},
+   "note": "分は 1 から 720。いまの位置 (GPS) で出す分は、ブラウザから緯度と経度を取る部品が要るので、まだ入れていない。 形は、画面の型 (`frontend/src/lib/api-types.ts`) から写した。",
+   "parts": ["presence-post"]
+  }
+ ],
+ "links": ["#hub-more","#presence-floors"]
+}

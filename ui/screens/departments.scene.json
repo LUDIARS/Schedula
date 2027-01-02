@@ -1,0 +1,8 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "departments",
+  "title": "学科",
+  "needs": [{"part": "department-list", "why": "科目を入れる学科をそろえます。"}, {"part": "department-new", "why": "新しい学科を足します。"}],
+  "body": [{"type": "link", "label": "学校の時間割へ戻る", "go": "hub-school"}, {"type": "part", "part": "department-new"}, {"type": "part", "part": "department-list"}]
+}

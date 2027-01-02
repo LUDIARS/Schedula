@@ -1,0 +1,232 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "myplan-week",
+  "title": "週の決まりの曜日と時間",
+  "props": {"plan": {"type": "text"}},
+  "reads": {"plans": {"op": "myplans.list"}},
+  "words": {"pattern": {"basic": "ふだん", "special": "期間を決めた物"}},
+  "body": [
+    {
+      "type": "list",
+      "from": "$reads.plans.plans",
+      "key": "id",
+      "title": "{name}",
+      "where": {"path": "id", "is": "{$props.plan}"},
+      "empty": "この週の決まりは見つかりません。",
+      "badges": [
+        {"value": "{patternType|words:pattern}"},
+        {"value": "使っている", "tone": "good", "when": {"path": "isActive", "is": true}},
+        {"value": "止めてある", "tone": "soft", "when": {"path": "isActive", "is": false}}
+      ],
+      "body": [
+        {
+          "type": "text",
+          "value": "まだ何も入っていません。下で足してください。",
+          "tone": "soft",
+          "when": [
+            {"path": "weeklySchedule.0", "empty": true},
+            {"path": "weeklySchedule.1", "empty": true},
+            {"path": "weeklySchedule.2", "empty": true},
+            {"path": "weeklySchedule.3", "empty": true},
+            {"path": "weeklySchedule.4", "empty": true},
+            {"path": "weeklySchedule.5", "empty": true},
+            {"path": "weeklySchedule.6", "empty": true}
+          ]
+        },
+        {
+          "type": "section",
+          "title": "月曜",
+          "body": [
+            {
+              "type": "list",
+              "from": "weeklySchedule.0",
+              "key": "startTime",
+              "title": "{startTime}–{endTime} {title}",
+              "body": [
+                {
+                  "type": "action",
+                  "label": "外す",
+                  "op": "myplans.remove-slot",
+                  "input": {"id": "{$props.plan}", "day": "0", "startTime": "{startTime}", "title": "{title}"},
+                  "confirm": "月曜 {startTime}–{endTime} の「{title}」を外します。",
+                  "done": "外しました。"
+                }
+              ]
+            }
+          ],
+          "when": {"path": "weeklySchedule.0", "empty": false}
+        },
+        {
+          "type": "section",
+          "title": "火曜",
+          "body": [
+            {
+              "type": "list",
+              "from": "weeklySchedule.1",
+              "key": "startTime",
+              "title": "{startTime}–{endTime} {title}",
+              "body": [
+                {
+                  "type": "action",
+                  "label": "外す",
+                  "op": "myplans.remove-slot",
+                  "input": {"id": "{$props.plan}", "day": "1", "startTime": "{startTime}", "title": "{title}"},
+                  "confirm": "火曜 {startTime}–{endTime} の「{title}」を外します。",
+                  "done": "外しました。"
+                }
+              ]
+            }
+          ],
+          "when": {"path": "weeklySchedule.1", "empty": false}
+        },
+        {
+          "type": "section",
+          "title": "水曜",
+          "body": [
+            {
+              "type": "list",
+              "from": "weeklySchedule.2",
+              "key": "startTime",
+              "title": "{startTime}–{endTime} {title}",
+              "body": [
+                {
+                  "type": "action",
+                  "label": "外す",
+                  "op": "myplans.remove-slot",
+                  "input": {"id": "{$props.plan}", "day": "2", "startTime": "{startTime}", "title": "{title}"},
+                  "confirm": "水曜 {startTime}–{endTime} の「{title}」を外します。",
+                  "done": "外しました。"
+                }
+              ]
+            }
+          ],
+          "when": {"path": "weeklySchedule.2", "empty": false}
+        },
+        {
+          "type": "section",
+          "title": "木曜",
+          "body": [
+            {
+              "type": "list",
+              "from": "weeklySchedule.3",
+              "key": "startTime",
+              "title": "{startTime}–{endTime} {title}",
+              "body": [
+                {
+                  "type": "action",
+                  "label": "外す",
+                  "op": "myplans.remove-slot",
+                  "input": {"id": "{$props.plan}", "day": "3", "startTime": "{startTime}", "title": "{title}"},
+                  "confirm": "木曜 {startTime}–{endTime} の「{title}」を外します。",
+                  "done": "外しました。"
+                }
+              ]
+            }
+          ],
+          "when": {"path": "weeklySchedule.3", "empty": false}
+        },
+        {
+          "type": "section",
+          "title": "金曜",
+          "body": [
+            {
+              "type": "list",
+              "from": "weeklySchedule.4",
+              "key": "startTime",
+              "title": "{startTime}–{endTime} {title}",
+              "body": [
+                {
+                  "type": "action",
+                  "label": "外す",
+                  "op": "myplans.remove-slot",
+                  "input": {"id": "{$props.plan}", "day": "4", "startTime": "{startTime}", "title": "{title}"},
+                  "confirm": "金曜 {startTime}–{endTime} の「{title}」を外します。",
+                  "done": "外しました。"
+                }
+              ]
+            }
+          ],
+          "when": {"path": "weeklySchedule.4", "empty": false}
+        },
+        {
+          "type": "section",
+          "title": "土曜",
+          "body": [
+            {
+              "type": "list",
+              "from": "weeklySchedule.5",
+              "key": "startTime",
+              "title": "{startTime}–{endTime} {title}",
+              "body": [
+                {
+                  "type": "action",
+                  "label": "外す",
+                  "op": "myplans.remove-slot",
+                  "input": {"id": "{$props.plan}", "day": "5", "startTime": "{startTime}", "title": "{title}"},
+                  "confirm": "土曜 {startTime}–{endTime} の「{title}」を外します。",
+                  "done": "外しました。"
+                }
+              ]
+            }
+          ],
+          "when": {"path": "weeklySchedule.5", "empty": false}
+        },
+        {
+          "type": "section",
+          "title": "日曜",
+          "body": [
+            {
+              "type": "list",
+              "from": "weeklySchedule.6",
+              "key": "startTime",
+              "title": "{startTime}–{endTime} {title}",
+              "body": [
+                {
+                  "type": "action",
+                  "label": "外す",
+                  "op": "myplans.remove-slot",
+                  "input": {"id": "{$props.plan}", "day": "6", "startTime": "{startTime}", "title": "{title}"},
+                  "confirm": "日曜 {startTime}–{endTime} の「{title}」を外します。",
+                  "done": "外しました。"
+                }
+              ]
+            }
+          ],
+          "when": {"path": "weeklySchedule.6", "empty": false}
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "時間を足す",
+      "body": [
+        {
+          "type": "form",
+          "fields": [
+            {"name": "title", "label": "題名", "input": "text", "required": true, "max": 200, "hint": "例: 自習、アルバイト"},
+            {
+              "name": "day",
+              "label": "曜日",
+              "input": "select",
+              "required": true,
+              "value": "0",
+              "options": [
+                {"value": "0", "label": "月"},
+                {"value": "1", "label": "火"},
+                {"value": "2", "label": "水"},
+                {"value": "3", "label": "木"},
+                {"value": "4", "label": "金"},
+                {"value": "5", "label": "土"},
+                {"value": "6", "label": "日"}
+              ]
+            },
+            {"name": "startTime", "label": "始まる時刻", "input": "text", "required": true, "max": 5, "value": "09:00", "hint": "09:00 の形で入れます。"},
+            {"name": "endTime", "label": "終わる時刻", "input": "text", "required": true, "max": 5, "value": "10:00"}
+          ],
+          "submit": {"label": "足す", "op": "myplans.add-slot", "input": {"id": "{$props.plan}"}, "done": "足しました。"}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "course-new",
+  "title": "科目を足す所",
+  "reads": {"departments": {"op": "departments.list"}, "instructors": {"op": "instructors.list"}, "terms": {"op": "terms.list"}},
+  "body": [
+    {
+      "type": "fold",
+      "title": "科目を足す",
+      "body": [
+        {
+          "type": "form",
+          "fields": [
+            {"name": "name", "label": "科目の名前", "input": "text", "required": true, "hint": "例: プログラミングの基礎"},
+            {
+              "name": "departmentId",
+              "label": "おもな学科",
+              "input": "select",
+              "required": true,
+              "optionsFrom": {"from": "$reads.departments.departments", "value": "{id}", "label": "{name}"}
+            },
+            {
+              "name": "departmentIds",
+              "label": "一緒に受ける学科",
+              "input": "checks",
+              "optionsFrom": {"from": "$reads.departments.departments", "value": "{id}", "label": "{name}"},
+              "blank": [],
+              "hint": "合同の授業の時は、おもな学科も入れて全部選びます。"
+            },
+            {
+              "name": "instructorId",
+              "label": "講師",
+              "input": "select",
+              "optionsFrom": {"from": "$reads.instructors.instructors", "value": "{id}", "label": "{name}"},
+              "blank": null
+            },
+            {"name": "periods", "label": "続けるコマ数", "input": "number", "required": true, "value": 1, "hint": "1 以上"},
+            {
+              "name": "termId",
+              "label": "学期",
+              "input": "select",
+              "optionsFrom": {"from": "$reads.terms.terms", "value": "{id}", "label": "{name}"},
+              "blank": null
+            }
+          ],
+          "submit": {"label": "足す", "op": "courses.add", "look": "main", "done": "足しました。"}
+        }
+      ]
+    }
+  ]
+}

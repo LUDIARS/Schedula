@@ -1,0 +1,56 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "webhook-list",
+  "title": "通知を送る先",
+  "reads": {"hooks": {"op": "webhooks.list"}},
+  "words": {"platform": {"generic": "ふつうの Webhook", "slack": "Slack", "discord": "Discord", "line": "LINE"}, "method": {"webhook": "住所へ送る", "bot": "ボットが書き込む"}},
+  "body": [
+    {
+      "type": "list",
+      "from": "$reads.hooks.webhooks",
+      "key": "id",
+      "title": [{"when": {"path": "sendMethod", "is": "bot"}, "value": "チャンネル {channelId|or:決めていない}"}, "{url|truncate:30}"],
+      "empty": "送る先はまだありません。",
+      "badges": [
+        {"value": "{platform|words:platform}"},
+        {"value": "{sendMethod|words:method}", "tone": "soft"},
+        {"value": "使っている", "tone": "good", "when": {"path": "isActive", "is": true}},
+        {"value": "止まっている", "tone": "bad", "when": {"path": "isActive", "is": false}}
+      ],
+      "lines": [{"value": "続けて失敗した回数 {failCount}", "when": {"path": "failCount", "not": "0"}, "tone": "warn"}, "最後に届いた日時 {lastDeliveredAt|datetime|or:まだ無い}"],
+      "body": [
+        {
+          "type": "row",
+          "body": [
+            {"type": "text", "value": "時間割の確定", "tone": "accent", "when": {"path": "events", "has": "schedule.confirmed"}},
+            {"type": "text", "value": "授業の予定の変更", "tone": "accent", "when": {"path": "events", "has": "schedule.changed"}},
+            {"type": "text", "value": "予約の作成", "tone": "accent", "when": {"path": "events", "has": "reservation.created"}},
+            {"type": "text", "value": "予約の変更", "tone": "accent", "when": {"path": "events", "has": "reservation.updated"}},
+            {"type": "text", "value": "予約の取り消し", "tone": "accent", "when": {"path": "events", "has": "reservation.cancelled"}},
+            {"type": "text", "value": "予約の前の知らせ", "tone": "accent", "when": {"path": "events", "has": "reservation.reminder"}},
+            {"type": "text", "value": "予定のぶつかり", "tone": "accent", "when": {"path": "events", "has": "sync.conflict"}}
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {"type": "link", "label": "今の画面で鍵を作り直す", "screen": "/notifications"},
+            {
+              "type": "action",
+              "label": "消す",
+              "op": "webhooks.remove",
+              "input": {"id": "{id}"},
+              "look": "danger",
+              "confirm": "{platform|words:platform} ({url??channelId|truncate:30}) へ送るのをやめ、この送り先を消します。戻せません。",
+              "done": "消しました。",
+              "screen": "/notifications"
+            }
+          ]
+        }
+      ]
+    },
+    {"type": "link", "label": "今の画面で送る先を足す", "screen": "/notifications"},
+    {"type": "text", "value": "足す時と作り直す時は、1 度だけ鍵が見えます。鍵はこの画面に出さないので、今の画面で行ってください。送り先の住所も鍵の役をするので、頭だけを出しています。試しに送る事はできません。", "tone": "soft"}
+  ]
+}

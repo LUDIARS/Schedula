@@ -1,0 +1,73 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "vote-answers",
+  "title": "候補ごとの答え",
+  "props": {"vote": {"type": "text"}},
+  "reads": {"vote": {"op": "votes.show", "input": {"id": "{$props.vote}"}}, "tally": {"op": "votes.tally", "input": {"id": "{$props.vote}"}}},
+  "words": {
+    "mark": {"ok": "○", "maybe": "△", "ng": "×"},
+    "markTone": {"ok": "good", "maybe": "warn", "ng": "bad"},
+    "answer": {"ok": "○ 行ける", "maybe": "△ 分からない", "ng": "× 行けない"}
+  },
+  "body": [
+    {
+      "type": "action",
+      "label": "自分の予定から自動で答える",
+      "op": "votes.auto-answer",
+      "input": {"id": "{$props.vote}"},
+      "confirm": "自分の予定とグループの予定を見て、読める候補の全部に答えます。自分で入れた答えも書き直します。",
+      "done": "{$result.message}",
+      "when": {"path": "$reads.vote.event.status", "is": "open"}
+    },
+    {
+      "type": "list",
+      "from": "$reads.tally.candidates",
+      "key": "id",
+      "title": "{label}",
+      "empty": "候補がありません。",
+      "badges": [{"value": "○ {ok}", "tone": "good"}, {"value": "△ {maybe}", "tone": "warn"}, {"value": "× {ng}", "tone": "bad"}],
+      "lines": [{"value": [{"when": {"path": "mine", "empty": false}, "value": "自分の答え: {mine|words:answer}"}, "自分はまだ答えていません。"], "tone": "soft"}],
+      "body": [
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "action",
+              "label": "○ 行ける",
+              "op": "votes.answer",
+              "input": {"id": "{$props.vote}", "votes": [{"candidateId": "{id}", "answer": "ok"}]},
+              "done": "答えました。",
+              "when": {"path": "mine", "not": "ok"}
+            },
+            {
+              "type": "action",
+              "label": "△ 分からない",
+              "op": "votes.answer",
+              "input": {"id": "{$props.vote}", "votes": [{"candidateId": "{id}", "answer": "maybe"}]},
+              "done": "答えました。",
+              "when": {"path": "mine", "not": "maybe"}
+            },
+            {
+              "type": "action",
+              "label": "× 行けない",
+              "op": "votes.answer",
+              "input": {"id": "{$props.vote}", "votes": [{"candidateId": "{id}", "answer": "ng"}]},
+              "done": "答えました。",
+              "when": {"path": "mine", "not": "ng"}
+            }
+          ],
+          "when": {"path": "$reads.vote.event.status", "is": "open"}
+        },
+        {
+          "type": "list",
+          "from": "answers",
+          "key": "userId",
+          "title": "{name|or:名前が分からない人}",
+          "empty": "まだだれも答えていません。",
+          "badges": [{"value": "{answer|words:mark}", "tone": "{answer|words:markTone}"}, {"value": "自動", "tone": "soft", "when": {"path": "isAutoReply", "is": true}}]
+        }
+      ]
+    }
+  ]
+}

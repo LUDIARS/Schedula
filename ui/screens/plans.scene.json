@@ -1,0 +1,21 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "plans",
+  "title": "くり返しの予定",
+  "about": "決まった曜日と時限に、毎週の予定を入れる決まりです。",
+  "needs": [{"part": "plan-list", "why": "毎週の予定が、どの決まりから来ているかを見ます。"}, {"part": "plan-new", "why": "1 つずつ入れずに、毎週の予定をまとめて作ります。"}],
+  "body": [
+    {
+      "type": "row",
+      "body": [
+        {"type": "link", "label": "予定", "go": "calendar"},
+        {"type": "link", "label": "くり返し", "go": "plans"},
+        {"type": "link", "label": "重なり", "go": "conflicts"},
+        {"type": "link", "label": "Google カレンダー", "go": "google-calendar"}
+      ]
+    },
+    {"type": "part", "part": "plan-list"},
+    {"type": "part", "part": "plan-new"}
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "course-edit",
+  "title": "科目 1 つを直す所",
+  "props": {"course": {"type": "text"}},
+  "emits": {"removed": []},
+  "reads": {"courses": {"op": "courses.list"}, "departments": {"op": "departments.list"}, "instructors": {"op": "instructors.list"}, "terms": {"op": "terms.list"}},
+  "body": [
+    {
+      "type": "list",
+      "from": "$reads.courses.courses",
+      "key": "id",
+      "title": "{name}",
+      "where": {"path": "id", "is": "{$props.course}"},
+      "empty": "この科目は見つかりません。",
+      "body": [
+        {
+          "type": "form",
+          "fields": [
+            {"name": "name", "label": "科目の名前", "input": "text", "required": true, "value": "{name}"},
+            {
+              "name": "departmentIds",
+              "label": "受ける学科",
+              "input": "checks",
+              "required": true,
+              "optionsFrom": {"from": "$reads.departments.departments", "value": "{id}", "label": "{name}"},
+              "value": "{departmentIds}",
+              "hint": "初めの学科が、おもな学科になります。"
+            },
+            {
+              "name": "instructorId",
+              "label": "講師",
+              "input": "select",
+              "optionsFrom": {"from": "$reads.instructors.instructors", "value": "{id}", "label": "{name}"},
+              "value": "{instructorId}",
+              "blank": null
+            },
+            {"name": "periods", "label": "続けるコマ数", "input": "number", "required": true, "value": "{periods}", "hint": "1 以上"},
+            {
+              "name": "termId",
+              "label": "学期",
+              "input": "select",
+              "optionsFrom": {"from": "$reads.terms.terms", "value": "{id}", "label": "{name}"},
+              "value": "{termId}",
+              "blank": null
+            }
+          ],
+          "submit": {"label": "保存する", "op": "courses.save", "input": {"id": "{$props.course}"}, "look": "main", "done": "保存しました。"}
+        },
+        {
+          "type": "action",
+          "label": "消す",
+          "op": "courses.remove",
+          "input": {"id": "{$props.course}"},
+          "look": "danger",
+          "confirm": "科目「{name}」({departmentNames|join}) を消します。戻せません。",
+          "done": "消しました。",
+          "screen": "/schema-management",
+          "emit": {"event": "removed"}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "timetable-finish",
+  "title": "時間割を予定にする所",
+  "props": {"term": {"type": "text"}},
+  "reads": {"table": {"op": "timetable.show", "input": {"term": "{$props.term}"}}},
+  "body": [
+    {
+      "type": "section",
+      "title": "自分のくり返しの予定にする",
+      "body": [
+        {"type": "text", "value": "学科ごとに、自分の「くり返し」を作ります。"},
+        {
+          "type": "action",
+          "label": "くり返しにする",
+          "op": "timetable.decide",
+          "input": {"term": "{$props.term}"},
+          "look": "main",
+          "confirm": "置いた {$reads.table.counts.placed} 件の科目から、くり返しの予定を作ります。この学期の名前で前に作ったくり返しは、消してから作り直します。",
+          "done": "{$result.plansCreated} 件のくり返しを作りました。",
+          "screen": "/data-management",
+          "show": [{"type": "list", "from": "$result.results", "key": "departmentName", "title": "{departmentName}", "lines": ["{plansCreated} 件"]}],
+          "when": {"path": "$reads.table.placed", "empty": false}
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "グループの予定にする",
+      "body": [
+        {"type": "text", "value": "学科と同じ名前のグループの、毎週の予定に入れます。無いグループは作ります。"},
+        {
+          "type": "form",
+          "fields": [{"name": "label", "label": "付ける札", "input": "text", "hint": "例: 2027 前期。同じ札の予定は、消してから入れ直します。"}],
+          "submit": {
+            "label": "グループの予定にする",
+            "op": "timetable.publish",
+            "input": {"term": "{$props.term}"},
+            "confirm": "置いた {$reads.table.counts.placed} 件の科目を、学科のグループの予定に入れます。グループの全員に見えます。札「{$input.label|or:なし}」が同じ予定は、先に消します。",
+            "done": "{$result.schedulesCreated} 件の予定を入れ、{$result.groupsCreated} 個のグループを作りました。",
+            "screen": "/data-management"
+          },
+          "when": {"path": "$reads.table.placed", "empty": false}
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": "まだ何も置いていません。先に、時間割を作ってください。",
+      "tone": "warn",
+      "when": [{"path": "$reads.table", "empty": false}, {"path": "$reads.table.placed", "empty": true}]
+    }
+  ]
+}

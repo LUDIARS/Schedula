@@ -1,0 +1,82 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "event-list",
+  "title": "入れた予定の一覧",
+  "reads": {"events": {"op": "calendar.events"}},
+  "state": {"day": "", "made": ""},
+  "words": {
+    "day": {"0": "月", "1": "火", "2": "水", "3": "木", "4": "金", "5": "土", "6": "日"},
+    "period": {
+      "0": "1 限 (9:30–10:30)",
+      "1": "2 限 (10:30–11:30)",
+      "2": "3 限 (11:30–12:30)",
+      "3": "4 限 (12:30–13:30)",
+      "4": "5 限 (13:30–14:30)",
+      "5": "6 限 (14:30–15:30)",
+      "6": "7 限 (15:30–16:30)",
+      "7": "8 限 (16:30–17:30)",
+      "8": "9 限 (17:30–18:30)",
+      "9": "10 限 (18:30–19:30)",
+      "10": "11 限 (19:30–20:30)"
+    },
+    "kind": {"personal": "自分の予定", "event": "学校の行事", "school_event": "学校の行事"}
+  },
+  "body": [
+    {
+      "type": "row",
+      "body": [
+        {
+          "type": "filter",
+          "state": "day",
+          "label": "曜日",
+          "all": "すべて",
+          "options": [
+            {"value": "0", "label": "月"},
+            {"value": "1", "label": "火"},
+            {"value": "2", "label": "水"},
+            {"value": "3", "label": "木"},
+            {"value": "4", "label": "金"},
+            {"value": "5", "label": "土"},
+            {"value": "6", "label": "日"}
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "from": "$reads.events.events",
+      "key": "id",
+      "title": "{title}",
+      "where": {"path": "day", "is": "{$state.day}"},
+      "sort": [{"by": "day"}, {"by": "period"}],
+      "empty": "予定はありません。下の「予定を入れる」か、「くり返し」で入れてください。",
+      "badges": [
+        {"value": "{eventType|words:kind}"},
+        {"value": "くり返しから", "tone": "soft", "when": {"path": "planId", "empty": false}},
+        {"value": "自分だけに見える", "tone": "soft", "when": {"path": "isPrivate", "is": true}}
+      ],
+      "lines": [
+        "{day|words:day}曜 {period|words:period}",
+        {"value": "{startTime} から {endTime}", "when": {"path": "startTime", "empty": false}, "tone": "soft"},
+        {"value": "{description}", "when": {"path": "description", "empty": false}}
+      ],
+      "body": [
+        {
+          "type": "action",
+          "label": "消す",
+          "op": "calendar.remove-event",
+          "input": {"id": "{id}"},
+          "look": "danger",
+          "confirm": [
+            {"when": {"path": "planId", "empty": false}, "value": "「{title}」({day|words:day}曜 {period|words:period}) を消します。くり返しはそのまま残り、くり返しを直すと、また作られます。"},
+            "「{title}」({day|words:day}曜 {period|words:period}) を消します。戻せません。"
+          ],
+          "done": "消しました。",
+          "screen": "/calendar"
+        }
+      ]
+    },
+    {"type": "text", "value": "全部で {$reads.events.events|count} 件", "tone": "soft", "when": {"path": "$reads.events.events", "empty": false}}
+  ]
+}

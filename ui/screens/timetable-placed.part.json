@@ -1,0 +1,67 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "timetable-placed",
+  "title": "置いた科目",
+  "props": {"term": {"type": "text"}},
+  "reads": {"table": {"op": "timetable.show", "input": {"term": "{$props.term}"}}},
+  "words": {
+    "day": {"0": "月", "1": "火", "2": "水", "3": "木", "4": "金", "5": "土", "6": "日"},
+    "period": {
+      "0": "1 限 (9:30–10:30)",
+      "1": "2 限 (10:30–11:30)",
+      "2": "3 限 (11:30–12:30)",
+      "3": "4 限 (12:30–13:30)",
+      "4": "5 限 (13:30–14:30)",
+      "5": "6 限 (14:30–15:30)",
+      "6": "7 限 (15:30–16:30)",
+      "7": "8 限 (16:30–17:30)",
+      "8": "9 限 (17:30–18:30)",
+      "9": "10 限 (18:30–19:30)",
+      "10": "11 限 (19:30–20:30)"
+    }
+  },
+  "body": [
+    {
+      "type": "section",
+      "title": "置いた科目",
+      "body": [
+        {
+          "type": "list",
+          "from": "$reads.table.placed",
+          "key": "id",
+          "title": "{name}",
+          "sort": [{"by": "day"}, {"by": "startPeriod"}],
+          "empty": "まだ何も置いていません。",
+          "badges": [{"value": "{periods} コマ"}],
+          "lines": ["{day|words:day}曜 {startPeriod|words:period} から", "{departments|join}、{instructor|or:講師はまだ決めていない}"],
+          "body": [
+            {
+              "type": "fold",
+              "title": "動かす、外す",
+              "body": [
+                {"type": "text", "value": "ほかの科目がある所を選ぶと、入れ替わります。", "tone": "soft", "when": {"path": "spots", "empty": false}},
+                {"type": "text", "value": "動かせる所はありません。", "tone": "soft", "when": {"path": "spots", "empty": true}},
+                {
+                  "type": "form",
+                  "fields": [
+                    {
+                      "name": "spot",
+                      "label": "動かす先",
+                      "input": "select",
+                      "required": true,
+                      "optionsFrom": {"from": "spots", "value": "{value}", "label": "{label}"}
+                    }
+                  ],
+                  "submit": {"label": "決める", "op": "timetable.place", "input": {"term": "{$props.term}", "course": "{id}"}, "done": "決めました。"},
+                  "when": {"path": "spots", "empty": false}
+                },
+                {"type": "action", "label": "外す", "op": "timetable.remove", "input": {"term": "{$props.term}", "course": "{id}"}, "done": "外しました。"}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

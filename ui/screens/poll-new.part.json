@@ -1,0 +1,63 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "poll-new",
+  "title": "住所を配る日程調整を作る所",
+  "emits": {"made": ["poll"]},
+  "body": [
+    {
+      "type": "form",
+      "fields": [
+        {"name": "title", "label": "題名", "input": "text", "required": true, "max": 200, "hint": "例: 新年会の日"},
+        {"name": "description", "label": "説明", "input": "textarea", "max": 2000},
+        {"name": "creatorName", "label": "あなたの名前", "input": "text", "max": 100, "hint": "答える人に見えます。"},
+        {
+          "name": "candidates",
+          "label": "候補の日時",
+          "input": "textarea",
+          "required": true,
+          "max": 6000,
+          "hint": "1 行に 1 つ書きます。例: 1/20 18:00-20:00 第 1 候補。終わりと名前は無くてもかまいません。"
+        },
+        {"name": "deadline", "label": "答えの締め切り", "input": "datetime"},
+        {"name": "autoFinalize", "label": "締め切りの時に、いちばん行ける人の多い日に自動で決める", "input": "checkbox", "value": true, "blank": false},
+        {
+          "name": "reminders",
+          "label": "決まった日の前に知らせる時",
+          "input": "checks",
+          "options": [
+            {"value": "10", "label": "10 分前"},
+            {"value": "30", "label": "30 分前"},
+            {"value": "60", "label": "1 時間前"},
+            {"value": "180", "label": "3 時間前"},
+            {"value": "1440", "label": "前の日 (24 時間前)"},
+            {"value": "4320", "label": "3 日前"},
+            {"value": "10080", "label": "1 週間前"}
+          ],
+          "blank": [],
+          "hint": "Discord の送り先を、作った後に今の画面で入れた時だけ届きます。"
+        },
+        {"name": "calendarOwnerId", "label": "決まった日を予定に入れる人の ID", "input": "text", "hint": "分かる人だけ。空でかまいません。"},
+        {"name": "calendarGroupId", "label": "その予定を見せるグループの ID", "input": "text", "hint": "分かる人だけ。空でかまいません。"}
+      ],
+      "submit": {
+        "label": "作る",
+        "op": "polls.create",
+        "look": "main",
+        "confirm": "「{$input.title}」を作ります。住所を知っている人は、だれでも見て答えられます。",
+        "done": "作りました。次の住所を、答えてほしい人に送ってください。",
+        "show": [
+          {"type": "detail", "rows": [{"label": "配る住所", "value": "{$result.viewUrl}"}]},
+          {"type": "link", "label": "答える画面を開く", "to": "{$result.viewUrl}"},
+          {"type": "text", "value": "管理の画面は、このブラウザから開けます。", "tone": "soft"}
+        ],
+        "emit": {"event": "made", "with": {"poll": "{$result.publicId}"}}
+      }
+    },
+    {
+      "type": "section",
+      "title": "ほかの端末からも管理したい時",
+      "body": [{"type": "text", "value": "管理用の住所は、だれでも日程を変えられる鍵を含むので、ここには出しません。控えたい時は、今の画面で作ってください。"}, {"type": "link", "label": "今の画面で作る", "screen": "/poll/new"}]
+    }
+  ]
+}

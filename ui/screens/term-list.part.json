@@ -1,0 +1,45 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "term-list",
+  "title": "学期の一覧",
+  "reads": {"found": {"op": "terms.list"}},
+  "body": [
+    {
+      "type": "list",
+      "from": "$reads.found.terms",
+      "key": "id",
+      "title": "{name}",
+      "sort": [{"by": "startDate", "down": true}],
+      "empty": "学期はまだありません。",
+      "lines": ["{startDate} から {endDate}"],
+      "body": [
+        {
+          "type": "fold",
+          "title": "直す、消す",
+          "body": [
+            {
+              "type": "form",
+              "fields": [
+                {"name": "name", "label": "名前", "input": "text", "required": true, "hint": "例: 2027 年度の前期", "value": "{name}"},
+                {"name": "startDate", "label": "始まる日", "input": "date", "required": true, "value": "{startDate}"},
+                {"name": "endDate", "label": "終わる日", "input": "date", "required": true, "value": "{endDate}"}
+              ],
+              "submit": {"label": "保存する", "op": "terms.save", "input": {"id": "{id}"}, "done": "保存しました。"}
+            },
+            {
+              "type": "action",
+              "label": "消す",
+              "op": "terms.remove",
+              "input": {"id": "{id}"},
+              "look": "danger",
+              "confirm": "学期「{name}」({startDate} から {endDate}) と、この学期の時間割の置き方を消します。戻せません。",
+              "done": "消しました。",
+              "screen": "/schema-management"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "sync-google",
+ "title": "予定を Google へ送る",
+ "address": "#sync-google",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"google-sync","why":"送れる状態かを確かめて、まとめて送ります。"},{"part":"google-sync-logs","why":"失敗した物が無いかを見ます。"}],
+ "parts": ["google-sync","google-sync-logs"],
+ "reads": [
+  {
+   "op": "google-sync.state",
+   "level": "read",
+   "about": "Google カレンダーへ送る準備ができているか",
+   "route": "GET /api/integrations/google-calendar/status",
+   "input": {},
+   "output": {"connected":{"type":"boolean","text":"真偽","required":true},"hasWriteScope":{"type":"boolean","text":"真偽","required":true},"syncEnabled":{"type":"boolean","text":"真偽","required":true}},
+   "empty": [],
+   "errors": {"Authentication required":"ログインしてください。","User not found":"その人は見つかりません。"},
+   "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/google-calendar-sync.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["google-sync"]
+  },
+  {
+   "op": "calendar.events",
+   "level": "read",
+   "about": "自分で入れた予定と、くり返しから作られた予定",
+   "route": "GET /api/calendar/personal",
+   "input": {},
+   "output": {"events":{"type":"array","text":"並び","required":true}},
+   "empty": [],
+   "errors": {"Authentication required":"ログインしてください。","予定の取得に失敗しました":"予定を読めませんでした。少し待って、もう一度試してください。"},
+   "note": "day と period は 0 から数える (月曜が 0、9:30 からが 0)。",
+   "parts": ["google-sync"]
+  },
+  {
+   "op": "google-sync.logs",
+   "level": "read",
+   "about": "Google カレンダーへ送った記録",
+   "route": "GET /api/integrations/google-calendar/logs",
+   "input": {},
+   "output": {
+    "logs[].action": {"type":"string","text":"文字","required":true},
+    "logs[].createdAt": {"type":"string","text":"ISO 8601 の時刻","required":true},
+    "logs[].errorMessage": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "logs[].id": {"type":"string","text":"文字","required":true},
+    "logs[].status": {"type":"string","enum":["success","error"],"text":"`success` `error`","required":true}
+   },
+   "empty": ["まだ送っていません。"],
+   "errors": {"Authentication required":"ログインしてください。"},
+   "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/google-calendar-sync.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["google-sync-logs"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "google-sync.start",
+   "level": "human",
+   "about": "予定を Google カレンダーへ送れるようにする",
+   "route": "POST /api/integrations/google-calendar/enable",
+   "input": {},
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","書き込み権限が不足しています。Google Calendar連携を再設定してください。":"Google に書き込む許しがありません。一度外して、つなぎ直してください。"},
+   "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/google-calendar-sync.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["google-sync"]
+  },
+  {
+   "op": "google-sync.stop",
+   "level": "write",
+   "about": "Google カレンダーへ送るのを止める",
+   "route": "POST /api/integrations/google-calendar/disable",
+   "input": {},
+   "confirm": false,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。"},
+   "note": "口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/google-calendar-sync.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["google-sync"]
+  },
+  {
+   "op": "google-sync.send-all",
+   "level": "human",
+   "about": "自分の予定を全部 Google カレンダーへ送る",
+   "route": "POST /api/integrations/google-calendar/push-all",
+   "input": {},
+   "confirm": true,
+   "output": {
+    "created": {"type":"integer","text":"整数","required":true},
+    "errors": {"type":"integer","text":"整数","required":true},
+    "total": {"type":"integer","text":"整数","required":true},
+    "updated": {"type":"integer","text":"整数","required":true}
+   },
+   "errors": {"Authentication required":"ログインしてください。","Google認証が必要です":"Google の許しが切れています。つなぎ直してください。","書き込み権限が不足しています":"Google に書き込む許しがありません。一度外して、つなぎ直してください。"},
+   "note": "もう送った予定は書き直す。くり返しにはならず、次に来るその曜日の 1 回だけが入る。 口を持つのは別の部品 (`@ludiars/schedula-module-integrations`) で、ソースはこのリポに無い。形は、部品に分ける前のソース (コミット 5b4a1f8 の前の `modules/integrations/google-calendar-sync.ts`) と、`tests/api/` と画面の型から写した。",
+   "parts": ["google-sync"]
+  }
+ ],
+ "links": ["#google-calendar","#hub-more"]
+}

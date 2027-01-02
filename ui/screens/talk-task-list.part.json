@@ -1,0 +1,71 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "talk-task-list",
+  "title": "会話から作ったタスクの一覧",
+  "props": {"group": {"type": "text"}},
+  "emits": {"open": ["id"]},
+  "reads": {"tasks": {"op": "talk-tasks.list", "input": {"group": "{$props.group}", "status": "{$state.status}"}}},
+  "state": {"status": ""},
+  "words": {
+    "status": {"pending": "まだ", "in_progress": "進めている", "done": "終わった", "cancelled": "やめた"},
+    "statusTone": {"pending": "soft", "in_progress": "accent", "done": "good", "cancelled": "soft"},
+    "priority": {"low": "低い", "medium": "ふつう", "high": "高い", "critical": "急ぎ"},
+    "priorityTone": {"low": "soft", "medium": "plain", "high": "warn", "critical": "bad"},
+    "source": {"auto": "会話から自動で", "command": "コマンドで", "manual": "手で"}
+  },
+  "body": [
+    {
+      "type": "filter",
+      "state": "status",
+      "label": "進み具合",
+      "all": "すべて",
+      "options": [
+        {"value": "pending", "label": "まだ"},
+        {"value": "in_progress", "label": "進めている"},
+        {"value": "done", "label": "終わった"},
+        {"value": "cancelled", "label": "やめた"}
+      ]
+    },
+    {
+      "type": "list",
+      "from": "$reads.tasks.tasks",
+      "key": "id",
+      "title": "{title}",
+      "empty": "タスクはありません。",
+      "badges": [
+        {"value": "{status|words:status}", "tone": "{status|words:statusTone}"},
+        {"value": "{priority|words:priority}", "tone": "{priority|words:priorityTone}"},
+        {"value": "{source|words:source}", "tone": "soft"}
+      ],
+      "lines": [
+        {"value": "担当 {assigneeName}", "when": {"path": "assigneeName", "empty": false}},
+        {"value": "締め切り {dueDate|date}", "when": {"path": "dueDate", "empty": false}}
+      ],
+      "body": [
+        {
+          "type": "row",
+          "body": [
+            {"type": "link", "label": "開く", "emit": {"event": "open", "with": {"id": "{id}"}}},
+            {
+              "type": "action",
+              "label": "始める",
+              "op": "talk-tasks.set-status",
+              "input": {"group": "{$props.group}", "id": "{id}", "status": "in_progress"},
+              "done": "始めました。",
+              "when": {"path": "status", "is": "pending"}
+            },
+            {
+              "type": "action",
+              "label": "終わりにする",
+              "op": "talk-tasks.set-status",
+              "input": {"group": "{$props.group}", "id": "{id}", "status": "done"},
+              "done": "終わりにしました。",
+              "when": {"path": "status", "is": "in_progress"}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

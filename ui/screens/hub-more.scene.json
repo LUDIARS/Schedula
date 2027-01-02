@@ -1,0 +1,47 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "hub-more",
+  "title": "ほかの機能",
+  "about": "外のサービスとのつなぎと、学校で使う機能です。",
+  "body": [
+    {
+      "type": "grid",
+      "columns": 3,
+      "body": [
+        {
+          "type": "section",
+          "title": "外のサービス",
+          "body": [
+            {"type": "link", "label": "予定を Google へ送る", "go": "sync-google"},
+            {"type": "text", "value": "自分の予定を、まとめて入れます。", "tone": "soft"},
+            {"type": "link", "label": "予定を Notion へ送る", "go": "sync-notion"},
+            {"type": "text", "value": "送り先のデータベースを決めて送ります。", "tone": "soft"},
+            {"type": "link", "label": "外のアプリに出した鍵", "go": "api-keys"},
+            {"type": "text", "value": "鍵を止める、消す。", "tone": "soft"}
+          ]
+        },
+        {
+          "type": "section",
+          "title": "学校",
+          "body": [{"type": "link", "label": "学校の時間割", "go": "hub-school"}, {"type": "text", "value": "学科、講師、科目を登録し、時間割を作ります。管理者だけが使えます。", "tone": "soft"}]
+        },
+        {
+          "type": "section",
+          "title": "自分",
+          "body": [{"type": "link", "label": "プロフィール", "go": "profile"}, {"type": "text", "value": "名前と紹介、グループでの役割。", "tone": "soft"}]
+        }
+      ]
+    },
+    {
+      "type": "fold",
+      "title": "まだ動かない画面",
+      "body": [
+        {"type": "link", "label": "いまの居場所", "go": "presence"},
+        {"type": "text", "value": "サーバの側に、まだつながっていません。", "tone": "soft"},
+        {"type": "link", "label": "会話から作ったタスク", "go": "talk-tasks"},
+        {"type": "text", "value": "サーバの側は、別のサービスへ移りました。", "tone": "soft"}
+      ]
+    }
+  ]
+}

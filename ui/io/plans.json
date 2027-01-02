@@ -1,0 +1,79 @@
+{
+ "format": "schedula-ui-io/1",
+ "scene": "plans",
+ "title": "くり返しの予定",
+ "about": "決まった曜日と時限に、毎週の予定を入れる決まりです。",
+ "address": "#plans",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"plan-list","why":"毎週の予定が、どの決まりから来ているかを見ます。"},{"part":"plan-new","why":"1 つずつ入れずに、毎週の予定をまとめて作ります。"}],
+ "parts": ["plan-list","plan-new"],
+ "reads": [
+  {
+   "op": "calendar.plans",
+   "level": "read",
+   "about": "くり返しの決まり",
+   "route": "GET /api/calendar/plans",
+   "input": {},
+   "output": {
+    "plans[].days": {"type":"array","text":"整数の並び","required":true},
+    "plans[].description": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "plans[].duration": {"type":"integer","text":"整数","required":true},
+    "plans[].eventType": {"type":"string","text":"文字","required":true},
+    "plans[].id": {"type":"string","text":"文字","required":true},
+    "plans[].isActive": {"type":"boolean","text":"真偽","required":true},
+    "plans[].name": {"type":"string","text":"文字","required":true},
+    "plans[].startPeriod": {"type":"integer","text":"整数","required":true}
+   },
+   "empty": ["くり返しはありません。作ると、選んだ曜日と時限に予定が入ります。"],
+   "errors": {"Authentication required":"ログインしてください。"},
+   "parts": ["plan-list"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "calendar.switch-plan",
+   "level": "write",
+   "about": "くり返しを使うか、止める",
+   "route": "PUT /api/calendar/plans/:id",
+   "input": {"id":{"type":"string","required":true,"from":["{id}"]},"isActive":{"type":"boolean","required":true,"from":["false","true"]}},
+   "confirm": true,
+   "output": {"generatedEvents":{"type":"integer","text":"整数","required":true}},
+   "errors": {"Authentication required":"ログインしてください。","Plan not found":"そのくり返しは見つかりません。もう消されています。"},
+   "note": "止めると、ここから作られた予定が消える。使うに戻すと作り直す。",
+   "parts": ["plan-list"]
+  },
+  {
+   "op": "calendar.remove-plan",
+   "level": "human",
+   "about": "くり返しと、そこから作られた予定を消す",
+   "route": "DELETE /api/calendar/plans/:id",
+   "input": {"id":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {"Authentication required":"ログインしてください。","Plan not found":"そのくり返しは見つかりません。もう消されています。"},
+   "parts": ["plan-list"]
+  },
+  {
+   "op": "calendar.add-plan",
+   "level": "write",
+   "about": "くり返しを作り、予定を入れる",
+   "route": "POST /api/calendar/plans",
+   "input": {
+    "name": {"type":"string","required":true,"from":["入力欄「名前」"]},
+    "days": {"type":"array","items":{"type":"string"},"required":true,"from":["入力欄「曜日」"]},
+    "startPeriod": {"type":"string","enum":["0","1","2","3","4","5","6","7","8","9","10"],"required":true,"from":["入力欄「始まる時限」"]},
+    "duration": {"type":"string","enum":["1","2","3","4"],"required":true,"from":["入力欄「長さ」"]},
+    "eventType": {"type":"string","enum":["personal","event"],"required":true,"from":["入力欄「種類」"]},
+    "isPrivate": {"type":"boolean","required":true,"from":["入力欄「自分だけに見えるようにする」"]}
+   },
+   "confirm": false,
+   "output": {"generatedEvents":{"type":"integer","text":"整数","required":true}},
+   "errors": {"Authentication required":"ログインしてください。","name, days, startPeriod are required":"名前、曜日、始まる時限を入れてください。","days must contain values 0-6":"曜日を選び直してください。","startPeriod must be 0-10":"始まる時限を選び直してください。"},
+   "note": "今の口は days、startPeriod、duration を数で受ける。画面の選ぶ欄は文字を返すので、画面の口が数に直して渡す。もう予定がある所は飛ばす。",
+   "parts": ["plan-new"]
+  }
+ ],
+ "links": ["#calendar","#conflicts","#google-calendar","#plans"]
+}

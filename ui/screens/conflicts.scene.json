@@ -1,0 +1,20 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "conflicts",
+  "title": "重なっている予定",
+  "needs": [{"part": "conflict-list", "why": "どちらを動かすかを決めるために、重なりを全部見ます。"}],
+  "body": [
+    {
+      "type": "row",
+      "body": [
+        {"type": "link", "label": "予定", "go": "calendar"},
+        {"type": "link", "label": "くり返し", "go": "plans"},
+        {"type": "link", "label": "重なり", "go": "conflicts"},
+        {"type": "link", "label": "Google カレンダー", "go": "google-calendar"}
+      ]
+    },
+    {"type": "part", "part": "conflict-list"},
+    {"type": "row", "body": [{"type": "link", "label": "自分の予定を直す", "go": "calendar"}, {"type": "link", "label": "グループの予定を見る", "go": "groups"}]}
+  ]
+}

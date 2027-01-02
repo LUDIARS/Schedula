@@ -1,0 +1,8 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "presence-floors",
+  "title": "WiFi の名前と階の対応",
+  "needs": [{"part": "presence-floor-list", "why": "WiFi の名前から、何階にいるかが分かるようにします。"}],
+  "body": [{"type": "link", "label": "いまの居場所へ戻る", "go": "presence"}, {"type": "part", "part": "presence-floor-list"}]
+}

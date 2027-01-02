@@ -1,0 +1,22 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "google-event-list",
+  "title": "Google カレンダーの予定",
+  "reads": {"events": {"op": "calendar.google-events"}},
+  "body": [
+    {
+      "type": "section",
+      "title": "これから 7 日の予定",
+      "body": [
+        {
+          "type": "table",
+          "from": "$reads.events.events",
+          "key": "id",
+          "columns": [{"label": "題名", "value": "{title}"}, {"label": "始まり", "value": "{start|datetime}"}, {"label": "終わり", "value": "{end|datetime}"}],
+          "empty": "これから 7 日の予定はありません。"
+        }
+      ]
+    }
+  ]
+}

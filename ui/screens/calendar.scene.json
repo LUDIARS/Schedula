@@ -1,0 +1,21 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "calendar",
+  "title": "予定",
+  "about": "1 週間の、決まった曜日と時限の予定です。",
+  "needs": [{"part": "event-list", "why": "いつ何が入っているかを見て、要らない物を消します。"}, {"part": "event-new", "why": "空いている時限に予定を入れます。"}],
+  "body": [
+    {
+      "type": "row",
+      "body": [
+        {"type": "link", "label": "予定", "go": "calendar"},
+        {"type": "link", "label": "くり返し", "go": "plans"},
+        {"type": "link", "label": "重なり", "go": "conflicts"},
+        {"type": "link", "label": "Google カレンダー", "go": "google-calendar"}
+      ]
+    },
+    {"type": "part", "part": "event-list"},
+    {"type": "part", "part": "event-new"}
+  ]
+}
